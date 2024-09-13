@@ -34,3 +34,5 @@ Follow [conventional commit cheat sheet](https://www.conventionalcommits.org/en/
 - Linting and error detection: [SonarLint](https://www.sonarsource.com/products/sonarlint/)
     for detecting bugs, code smells, and security vulnerabilities in real-time as you write code. It performs static analysis and highlights issues like bad practices, potential bugs, and violations of code quality rules.
 - Collection of information and coverage of tests: [Jacoco](https://www.jacoco.org)
+- [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) plugin: To enforce conventional commit style and formatting
+
