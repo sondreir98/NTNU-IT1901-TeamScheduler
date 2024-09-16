@@ -10,15 +10,15 @@ Brukeren har behov for en ukeoversikt der brukeren kan fylle inn de tidsrommene 
 
 ### Viktig å kunne se:
 
-En oversikt over uken
-Oppdatert oversikt når man har fylt inn når man er ledig
-Oversikt over når de andre er ledige, og hvem disse er
+- En oversikt over uken
+- Oppdatert oversikt når man har fylt inn når man er ledig
+- Oversikt over når de andre er ledige, og hvem disse er
 
 ### Viktig å kunne gjøre:
 
-Logge seg inn på applikasjonen slik at den har en oversikt over hvem som fyller ut hva
-Fylle inn ledige tidspunkt
-Fjerne ledige tidspunkt
+- Logge seg inn på applikasjonen slik at den har en oversikt over hvem som fyller ut hva
+- Fylle inn ledige tidspunkt
+- Fjerne ledige tidspunkt
 
 ## Integrasjon med kalender-app (us-2)
 
@@ -28,9 +28,9 @@ Når det har oppstått et tidsrom hvor alle partene har mulighet til å møtes, 
 
 ### Viktig å kunne se:
 
-Informasjon om ekstern kalender-app i en viss form
-Tilbakemelding om at møteappen har eksportert en møtehendelse til en kalender-app
+- Informasjon om ekstern kalender-app i en viss form
+- Tilbakemelding om at møteappen har eksportert en møtehendelse til en kalender-app
 
 ### Viktig å kunne gjøre:
 
-Interaksjon med en form for funksjonalitet for eksport til en ekstern kalender-app
+- Interaksjon med en form for funksjonalitet for eksport til en ekstern kalender-app
