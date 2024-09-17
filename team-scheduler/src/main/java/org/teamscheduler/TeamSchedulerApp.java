@@ -16,10 +16,12 @@ public class TeamSchedulerApp extends Application {
     private static Scene scene;
 
     @Override
-    public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("primary"), 640, 480);
-        stage.setScene(scene);
-        stage.show();
+    public void start(Stage primaryStage) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/teamscheduler/primary.fxml"));
+        scene = new Scene(loader.load());
+        primaryStage.setScene(scene);
+        primaryStage.setTitle("Team Scheduler");
+        primaryStage.show();
     }
 
     static void setRoot(String fxml) throws IOException {
