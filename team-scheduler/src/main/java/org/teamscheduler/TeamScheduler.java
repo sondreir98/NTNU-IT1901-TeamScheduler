@@ -1,0 +1,76 @@
+package org.teamscheduler;
+
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.util.concurrent.TimeUnit;
+
+public class TeamScheduler implements TeamSchedulerInterface {
+    
+    private LocalDateTime startDate;
+    private LocalDateTime endDate;
+    private int groupSize;
+    private TimeUnit minimumMeetingDuration;
+    private TimeUnit maximumMeetingDuration;
+    private int meetingFrequency;
+    private int acceptableMinimumParticipants;
+
+    
+
+    @Override
+    public void switchToSecondary() throws IOException {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'switchToSecondary'");
+    }
+
+    @Override
+    public void initialize() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'initialize'");
+    }
+
+    @Override
+    public void handleAddCalendarStartDate() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'handleAddCalendarStartDate'");
+    }
+
+    @Override
+    public void handleAddCalendarEndDate() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'handleAddCalendarEndDate'");
+    }
+
+    @Override
+    public void handleAddMinimumMeetingDuration() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'handleAddMinimumMeetingDuration'");
+    }
+
+    @Override
+    public void handleAddMaximumMeetingDuration() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'handleAddMaximumMeetingDuration'");
+    }
+
+    @Override
+    public void handleAddMeetingFrequency(String option) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'handleAddMeetingFrequency'");
+    }
+
+    @Override
+    public void switchToPrimary() throws IOException {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'switchToPrimary'");
+    }
+
+    @Override
+    public void handleCreateEvent() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'handleCreateEvent'");
+    }
+    
+    public static void main(String[] args) {
+        System.out.println("Hello, Team Scheduler!");
+    }
+}
