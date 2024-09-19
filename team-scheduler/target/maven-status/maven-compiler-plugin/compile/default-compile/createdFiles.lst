@@ -1,0 +1,6 @@
+org\teamscheduler\PrimaryController.class
+module-info.class
+org\teamscheduler\TeamSchedulerApp.class
+org\teamscheduler\TeamSchedulerInterface.class
+org\teamscheduler\TeamScheduler.class
+org\teamscheduler\SecondaryController.class
