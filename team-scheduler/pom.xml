@@ -63,7 +63,8 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>org.teamscheduler.TeamSchedulerApp</mainClass>
-                    <moduleName>org.teamscheduler</moduleName>
+
+                    
                 </configuration>
             </plugin>
             <plugin>
