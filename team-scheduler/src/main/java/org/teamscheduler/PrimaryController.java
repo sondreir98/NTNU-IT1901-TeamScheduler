@@ -1,12 +1,19 @@
 package org.teamscheduler;
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDateTime;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 
 public class PrimaryController {
+
+    private TeamScheduler teamScheduler = new TeamScheduler();
+
+     public void setTeamScheduler(TeamScheduler teamScheduler) {
+        this.teamScheduler = teamScheduler;
+    }
 
     @FXML
     private void switchToSecondary() throws IOException {
@@ -20,8 +27,18 @@ public class PrimaryController {
 
     @FXML
     private void initialize() {
-        // TODO: Implement initialize
-        // Initialization logic, e.g., loading calendars
+        // Initialize, testdata for testing
+        Event event1 = new Event("TestEvent", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
+        teamScheduler.addEvent(event1);
+        updateCalendarView();
+    }
+
+
+    private void updateCalendarView() {
+        calendarListView.getItems().clear();
+        for (Event event : teamScheduler.getEvents()) {
+            calendarListView.getItems().add(event.toString());
+        }
     }
 
     @FXML
