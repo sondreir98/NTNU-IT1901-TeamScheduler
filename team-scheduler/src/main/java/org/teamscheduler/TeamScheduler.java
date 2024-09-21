@@ -2,6 +2,8 @@ package org.teamscheduler;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 public class TeamScheduler implements TeamSchedulerInterface {
@@ -13,6 +15,31 @@ public class TeamScheduler implements TeamSchedulerInterface {
     private TimeUnit maximumMeetingDuration;
     private int meetingFrequency;
     private int acceptableMinimumParticipants;
+
+
+      //lagre events
+    private List<Event> events = new ArrayList<>();
+
+    // legge til
+    public void addEvent(Event event) {
+        events.add(event);
+    }
+
+    
+    public void removeEvent(Event event) {
+        events.remove(event);
+    }
+
+    public List<Event> getEvents() {
+        return events;
+    }
+
+     // printe alle events (for testing)
+     public void printEvents() {
+        for (Event event : events) {
+            System.out.println(event);
+        }
+    }
 
     
 
