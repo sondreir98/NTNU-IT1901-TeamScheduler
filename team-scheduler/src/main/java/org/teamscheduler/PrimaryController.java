@@ -1,20 +1,23 @@
 package org.teamscheduler;
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 
 public class PrimaryController {
 
     private TeamScheduler teamScheduler = new TeamScheduler();
 
-     public void setTeamScheduler(TeamScheduler teamScheduler) {
+    public void setTeamScheduler(TeamScheduler teamScheduler) {
         this.teamScheduler = teamScheduler;
+        updateCalendarView();
     }
-
     @FXML
     private void switchToSecondary() throws IOException {
         TeamSchedulerApp.setRoot("secondary");
@@ -26,8 +29,20 @@ public class PrimaryController {
     private Button findMeetingButton;
 
     @FXML
+    private TextField eventNameField;
+
+    @FXML
+    private DatePicker eventStartDatePicker;
+
+    @FXML
+    private DatePicker eventEndDatePicker;
+
+    @FXML
     private void initialize() {
         // Initialize, testdata for testing
+        if (teamScheduler == null) {
+            teamScheduler = new TeamScheduler();
+        }
         Event event1 = new Event("TestEvent", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
         teamScheduler.addEvent(event1);
         updateCalendarView();
@@ -35,11 +50,53 @@ public class PrimaryController {
 
 
     private void updateCalendarView() {
-        calendarListView.getItems().clear();
-        for (Event event : teamScheduler.getEvents()) {
-            calendarListView.getItems().add(event.toString());
+        if (calendarListView != null) {
+            calendarListView.getItems().clear();
+            for (Event event : teamScheduler.getEvents()) {
+                calendarListView.getItems().add(event.toString());
+            }
+        } else {
+            System.out.println("calendarListView is null/empty");
         }
     }
+
+    @FXML
+    private void handleAddEvent() {
+        String eventName = eventNameField.getText();
+        LocalDate startDate = eventStartDatePicker.getValue();
+        LocalDate endDate = eventEndDatePicker.getValue();
+
+        if (eventName == null || eventName.isEmpty() || startDate == null || endDate == null) {
+            System.out.println("Please fill all the fields.");
+            return;
+        }
+
+        // Convert localdate to localdatetime
+        LocalDateTime startDateTime = startDate.atStartOfDay();
+        LocalDateTime endDateTime = endDate.atStartOfDay();
+
+        // adding
+        Event newEvent = new Event(eventName, startDateTime, endDateTime);
+        teamScheduler.addEvent(newEvent);
+        updateCalendarView();
+
+        // Clear field after add
+        eventNameField.clear();
+        eventStartDatePicker.setValue(null);
+        eventEndDatePicker.setValue(null);
+    }
+
+    @FXML
+    private void handleRemoveEvent() {
+        int selectedIndex = calendarListView.getSelectionModel().getSelectedIndex();
+        if (selectedIndex >= 0) {
+            teamScheduler.getEvents().remove(selectedIndex);
+            updateCalendarView();
+        } else {
+            System.out.println("Choose an event to remove");
+        }
+    }
+
 
     @FXML
     private void handleAddCalendarStartDate() {
