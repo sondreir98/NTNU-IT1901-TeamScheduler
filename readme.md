@@ -1,6 +1,6 @@
 # TeamScheduler
 
-[Open in Eclipse Che](https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457/tree/master?devfile=devfile.yaml)
+[Open in Eclipse Che](https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457)
 
 ## Folder Structure and Project Setup
 
