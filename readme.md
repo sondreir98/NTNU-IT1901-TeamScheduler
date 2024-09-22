@@ -25,12 +25,22 @@ TeamScheduler is a calendar management application that allows users to manage t
    - Check availability for scheduling meetings or events.
    - Manage permissions for who can view your calendar.
 
-## Project Build
+# System Requirements
 
-- Single module JavaFX project witn Maven 3.9.9.
-- Styling and formating: [Google Java Format](https://android.googlesource.com/platform/external/google-java-format/+/a221d169c2f0097df4a7859790cb53f6d40a84cf/README.md)
-  Enforces a coherent style according to Google’s Java style guide. Does not preform static analysis.
-- Linting and error detection: [SonarLint](https://www.sonarsource.com/products/sonarlint/)
-  for detecting bugs, code smells, and security vulnerabilities in real-time as you write code. It performs static analysis and highlights issues like bad practices, potential bugs, and violations of code quality rules.
-- Collection of information and coverage of tests: [Jacoco](https://www.jacoco.org)
-- [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) plugin: To enforce conventional commit style and formatting
+## To run and build this project, the following software is required:
+
+### Java
+
+- Version: 11 or higher
+
+### Maven
+
+- Version: 3.6.3 or higher
+
+### Dependencies
+
+- JavaFX 17.0.12
+- JUnit Jupiter 5.8.1
+- Mockito 3.12.4
+
+For more detailed information on how to install these dependencies, please refer to the `pom.xml` file in the project.
