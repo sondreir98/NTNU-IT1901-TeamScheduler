@@ -1,4 +1,5 @@
 org\teamscheduler\Event.class
+org\teamscheduler\StorageHandler.class
 org\teamscheduler\PrimaryController.class
 module-info.class
 org\teamscheduler\TeamSchedulerApp.class

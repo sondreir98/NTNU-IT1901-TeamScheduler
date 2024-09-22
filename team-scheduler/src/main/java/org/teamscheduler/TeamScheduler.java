@@ -19,6 +19,14 @@ public class TeamScheduler implements TeamSchedulerInterface {
 
       //lagre events
     private List<Event> events = new ArrayList<>();
+    private StorageHandler storageHandler;
+
+    public TeamScheduler() {
+        events = new ArrayList<>();
+        storageHandler = new StorageHandler();
+        loadEvents(); // når vi starter skal denne runne
+    }
+
 
     // legge til
     public void addEvent(Event event) {
@@ -40,6 +48,27 @@ public class TeamScheduler implements TeamSchedulerInterface {
             System.out.println(event);
         }
     }
+
+    public void saveEvents() throws IOException {
+        storageHandler.saveEvents(events);
+    }
+
+    public void saveEvents(String filePath) throws IOException {
+        storageHandler.saveEvents(events, filePath);
+    }
+
+    public void clearEvents() {
+        events.clear();
+    }
+
+    public void loadEvents() {
+        events = storageHandler.loadEvents();
+    }
+
+    public void loadEvents(String filePath) throws IOException, ClassNotFoundException {
+        events = storageHandler.loadEvents(filePath);
+    }
+
 
     
 

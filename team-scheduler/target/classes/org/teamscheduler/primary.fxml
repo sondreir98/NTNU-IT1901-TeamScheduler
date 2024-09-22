@@ -11,7 +11,7 @@
 
 <VBox alignment="CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.teamscheduler.PrimaryController">
    <children>
-      <Label text="Calendar Management" />
+      <Label text="Calendar" />
       
       <!-- legge til event form-->
       <HBox spacing="10.0">
@@ -26,6 +26,16 @@
       
       <!-- ListView som viser events -->
       <ListView fx:id="calendarListView" prefHeight="200.0" prefWidth="400.0"/>
+
+      <!-- filhandling -->
+      <HBox spacing="10.0">
+         <children>
+            <Button text="Save Events to File" onAction="#handleSaveEvents"/>
+            <Button text="Load Events from File" onAction="#handleLoadEvents"/>
+            <Button text="Clear Events" onAction="#handleClearEvents"/>
+         </children>
+      </HBox>
+
       
       <!-- bytt til secondary-->
       <Button fx:id="primaryButton" text="Switch to Secondary" onAction="#switchToSecondary"/>
