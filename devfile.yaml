@@ -50,5 +50,11 @@ commands:
         kind: run
         isDefault: true
       label: Run JavaFX Application
+  - id: changedir
+    exec:
+      component: todolist
+      commandLine: cd todolist
+      label: change directory
+
 
 
