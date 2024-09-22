@@ -6,10 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
-public class TeamSchedulerTest {
+class TeamSchedulerTest {
 
     @Test
-    public void testAddEvent() {
+    void testAddEvent() {
         TeamScheduler scheduler = new TeamScheduler();
         Event event = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
         scheduler.addEvent(event);
@@ -19,7 +19,7 @@ public class TeamSchedulerTest {
     }
 
     @Test
-    public void testRemoveEvent() {
+    void testRemoveEvent() {
         TeamScheduler scheduler = new TeamScheduler();
         Event event = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
         scheduler.addEvent(event);
@@ -29,7 +29,7 @@ public class TeamSchedulerTest {
     }
 
     @Test
-    public void testGetEvents() {
+    void testGetEvents() {
         TeamScheduler scheduler = new TeamScheduler();
         Event event1 = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
         Event event2 = new Event("Workshop", LocalDateTime.now().plusDays(1), LocalDateTime.now().plusDays(1).plusHours(1));
