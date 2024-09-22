@@ -37,24 +37,13 @@ commands:
   - id: build
     exec:
       component: team-scheduler
-      commandLine: mvn clean install
-      group:
-        kind: build
-        isDefault: true
+      commandLine: cd team-scheduler && mvn clean install
       label: Build Project
   - id: run
     exec:
       component: team-scheduler
-      commandLine: mvn javafx:run
-      group:
-        kind: run
-        isDefault: true
+      commandLine: cd team-scheduler && mvn javafx:run
       label: Run JavaFX Application
-  - id: changedir
-    exec:
-      component: team-scheduler
-      commandLine: cd team-scheduler
-      label: change directory
 
 
 
