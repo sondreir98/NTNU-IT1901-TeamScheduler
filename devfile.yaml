@@ -8,7 +8,7 @@ components:
       memoryLimit: 3Gi
       mountSources: true
       endpoints:
-         - exposure: public
+        - exposure: public
           name: 6080-tcp-desktop-ui
           protocol: https
           targetPort: 6080
@@ -50,4 +50,5 @@ commands:
         kind: run
         isDefault: true
       label: Run JavaFX Application
+
 
