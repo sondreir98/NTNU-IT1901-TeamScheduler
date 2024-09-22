@@ -1,0 +1,35 @@
+schemaVersion: 2.1.0
+metadata:
+  name: team-scheduler
+projects:
+  - name: team-scheduler
+    source:
+      location: "https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457.git"
+      type: git
+components:
+  - name: maven
+    container:
+      image: "maven:3.8.4-openjdk-11"
+      memoryLimit: 3Gi
+      mountSources: true
+      endpoints:
+        - name: "maven"
+          targetPort: 8080
+          exposure: public
+commands:
+  - id: build
+    exec:
+      component: maven
+      commandLine: "mvn clean install"
+      group:
+        kind: build
+        isDefault: true
+      label: "Build Project"
+  - id: run
+    exec:
+      component: maven
+      commandLine: "mvn javafx:run"
+      group:
+        kind: run
+        isDefault: true
+      label: "Run JavaFX Application"

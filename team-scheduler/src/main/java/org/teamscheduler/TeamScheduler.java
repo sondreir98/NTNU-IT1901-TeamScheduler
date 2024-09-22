@@ -21,10 +21,17 @@ public class TeamScheduler implements TeamSchedulerInterface {
     private List<Event> events = new ArrayList<>();
     private StorageHandler storageHandler;
 
+
     public TeamScheduler() {
+        this(true); 
+    }
+
+    public TeamScheduler(boolean loadFromFile) {
         events = new ArrayList<>();
         storageHandler = new StorageHandler();
-        loadEvents(); // når vi starter skal denne runne
+        if (loadFromFile) {
+            loadEvents();
+        }
     }
 
 

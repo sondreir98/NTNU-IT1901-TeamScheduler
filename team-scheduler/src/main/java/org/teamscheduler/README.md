@@ -1,25 +1,38 @@
-# Team Scheduler Application
+# TeamScheduler
 
-This iteration of the Team Scheduler application is designed to help teams easily schedule and manage events. The app allows users to create events with specific start and end times, and to remove events of choice. The user can also save the calendar for future use. The project aims to streamline the scheduling process for teams by providing an intuitive interface for managing events and finding common free time.
+## Link to user stories: [brukerhistorier](../../../../../../docs/release1/brukerhistorier.md)
 
-## Features
+## Link to a more detailed summary of this first iteration: [Iteration1](../../../../../../docs/release1/Iteration1.md)
 
-- Event Creation: Users can add events to the calendar with a title, start time, and end time.
-- Event Management: Easily view, edit, and remove events from the calendar.
-- Calendar Overview: Display a list of scheduled events.
-- Save calendar as a .dat file for future use.
+## Vision of the App
 
-## Interface
+TeamScheduler is a calendar management application designed to help users manage their personal calendars, plan events in advance, and coordinate schedules with other users. The application aims to simplify event planning and avoid scheduling conflicts by providing a clear and user-friendly interface.
 
-View how we plan the interface on looking here [interface_iteration_1](../../../../docs/release1/interface_iteration_1.png).
+## Key Features
 
-## User stories
+- **Manage Personal Calendar:**
 
-For the user stories we have implemented some of the features, but we still have some remaining. The remaining features will be implemented in future iterations
-For more details, read the [brukerhistorier](../../../../docs/release1/brukerhistorier.md).
+  - View, add, update, or delete personal events.
+  - Set notifications for upcoming events.
+  - View calendar overview for day, week, or month.
 
-## How to Use
+- **Plan Events Ahead:**
 
-- Create an Event: Enter the event name, select the start date and end date from the date pickers, and click "Add Event" to add it to the calendar.
-- View Events: The event list shows all upcoming events. You can scroll through and view the details of each event.
-- Remove Events: Select an event from the list and click "Remove Event" to delete it from the calendar.
+  - Add detailed event information such as date, time, description, and location.
+  - View available time slots to avoid double-booking.
+  - Set up and manage recurring events.
+
+- **Coordinate with Others:**
+  - View shared calendars from other users (with permission).
+  - Check availability for scheduling meetings or events.
+  - Manage permissions for who can view your calendar.
+
+## Illustrative Screenshot
+
+### Here is a screenshot of how we envision the app: ![calendarexample](../../../../../../docs/release1/images/calendarexample.png)
+
+## User Story we focused on for this sprint (User 1):
+
+**As a user, I want to add and remove events to my personal calendar so that I can keep track of my schedule and avoid overlapping appointments.**
+
+This feature allows users to input event details such as name and date, and view them in a structured calendar format.

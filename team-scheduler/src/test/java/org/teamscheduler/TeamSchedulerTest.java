@@ -10,7 +10,7 @@ class TeamSchedulerTest {
 
     @Test
     void testAddEvent() {
-        TeamScheduler scheduler = new TeamScheduler();
+        TeamScheduler scheduler = new TeamScheduler(false);
         Event event = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
         scheduler.addEvent(event);
 
@@ -20,7 +20,7 @@ class TeamSchedulerTest {
 
     @Test
     void testRemoveEvent() {
-        TeamScheduler scheduler = new TeamScheduler();
+        TeamScheduler scheduler = new TeamScheduler(false);
         Event event = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
         scheduler.addEvent(event);
         scheduler.removeEvent(event);
@@ -30,7 +30,7 @@ class TeamSchedulerTest {
 
     @Test
     void testGetEvents() {
-        TeamScheduler scheduler = new TeamScheduler();
+        TeamScheduler scheduler = new TeamScheduler(false);
         Event event1 = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
         Event event2 = new Event("Workshop", LocalDateTime.now().plusDays(1), LocalDateTime.now().plusDays(1).plusHours(1));
         scheduler.addEvent(event1);

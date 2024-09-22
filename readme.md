@@ -1,46 +1,53 @@
 # TeamScheduler
 
-[Open in Eclipse Che](https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457)
+[Open in Eclipse Che](https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457/tree/master?devfile=devfile.yaml)
 
-## Project Description
+## Folder Structure and Project Setup
 
-TeamScheduler is a calendar management application that allows users to manage their personal calendars, plan events ahead of time, and coordinate schedules with other users. The application aims to simplify event planning and avoid scheduling conflicts by providing a clear and user-friendly interface.
+The coding project is contained within the `team-scheduler` directory inside the repository. This folder includes all the source code, resources, and configuration files necessary for building and running the application. Here's an overview of the main folders and their purpose:
 
-## Key Features
+- `team-scheduler/src/main`: Contains the main source code for the application, including Java classes and resources.
+  - `java`: Java source files.
+  - `resources`: Application resources like FXML files, icons, etc.
+- `team-scheduler/src/test`: Contains the test source code.
+  - `java`: Test classes using JUnit and Mockito.
+- `team-scheduler/pom.xml`: Maven configuration file with project dependencies and build plugins.
 
-1. **Manage Personal Calendar:**
+## Requirements
 
-   - View, add, update, or delete personal events.
-   - Set notifications for upcoming events.
-   - View calendar overview for day, week, or month.
+### Prerequisites
 
-2. **Plan Events Ahead:**
+To build and run this project, ensure you have the following installed:
 
-   - Add detailed event information including date, time, description, and location.
-   - View available time slots to avoid double-booking.
-   - Set and manage recurring events.
+- **Java:** OpenJDK 11
+- **Maven:** Version 3.8.0 or higher
 
-3. **Coordinate with Others:**
-   - View shared calendars from other users (with permission).
-   - Check availability for scheduling meetings or events.
-   - Manage permissions for who can view your calendar.
+### Key Dependencies and Tools
 
-# System Requirements
+- **Java**
 
-## To run and build this project, the following software is required:
+  - Java version: OpenJDK 11 (target and source for compiling)
 
-### Java
+- **JavaFX**
 
-- Version: 11 or higher
+  - JavaFX version: 17.0.12
+  - JavaFX is used for building the user interface of the application.
 
-### Maven
+- **Testing Frameworks**
+  - JUnit version: 5.8.1
+  - JUnit is used for unit testing the application.
+  - Mockito version: 3.12.4
+  - Mockito is used for mocking during testing.
 
-- Version: 3.6.3 or higher
+### Plugins
 
-### Dependencies
-
-- JavaFX 17.0.12
-- JUnit Jupiter 5.8.1
-- Mockito 3.12.4
-
-For more detailed information on how to install these dependencies, please refer to the `pom.xml` file in the project.
+- **Maven Compiler Plugin:** 3.8.0
+  - Ensures that the project is compiled with Java 11.
+- **JavaFX Maven Plugin:** 0.0.8
+  - This plugin simplifies the execution of JavaFX applications within Maven.
+- **Jacoco Maven Plugin:** 0.8.7
+  - This plugin is used for code coverage during tests.
+- **SpotBugs Maven Plugin:** 4.4.2.2
+  - SpotBugs is a static analysis tool used to find bugs in Java code.
+- **PMD Maven Plugin:** 3.14.0
+  - PMD is used for source code analysis and checking for issues such as unused variables, empty catch blocks, etc.
