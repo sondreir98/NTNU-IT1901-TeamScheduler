@@ -19,13 +19,6 @@ public class TeamScheduler implements TeamSchedulerInterface {
 
       //lagre events
     private List<Event> events = new ArrayList<>();
-    private StorageHandler storageHandler;
-
-    public TeamScheduler() {
-        events = new ArrayList<>();
-        storageHandler = new StorageHandler();
-        loadEvents(); // når vi starter skal denne runne
-    }
 
     // legge til
     public void addEvent(Event event) {
@@ -35,26 +28,6 @@ public class TeamScheduler implements TeamSchedulerInterface {
     
     public void removeEvent(Event event) {
         events.remove(event);
-    }
-
-    public void saveEvents() throws IOException {
-        storageHandler.saveEvents(events);
-    }
-
-    public void saveEvents(String filePath) throws IOException {
-        storageHandler.saveEvents(events, filePath);
-    }
-
-    public void clearEvents() {
-        events.clear();
-    }
-
-    public void loadEvents() {
-        events = storageHandler.loadEvents();
-    }
-
-    public void loadEvents(String filePath) throws IOException, ClassNotFoundException {
-        events = storageHandler.loadEvents(filePath);
     }
 
     public List<Event> getEvents() {
@@ -70,31 +43,17 @@ public class TeamScheduler implements TeamSchedulerInterface {
 
     
 
-
-
-
-
-
-
-
-
-
-
-
-
-    @Override
-    public void initialize() {
-        // Implementation of the initialize method.
-        // Add any required initialization logic here.
-        // For example, loading initial events or setting default values.
-    }
-
     @Override
     public void switchToSecondary() throws IOException {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'switchToSecondary'");
     }
 
+    @Override
+    public void initialize() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'initialize'");
+    }
 
     @Override
     public void handleAddCalendarStartDate() {

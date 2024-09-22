@@ -26,17 +26,6 @@
       
       <!-- ListView som viser events -->
       <ListView fx:id="calendarListView" prefHeight="200.0" prefWidth="400.0"/>
-
-      
-   <!-- filhandling -->
-      <HBox spacing="10.0">
-         <children>
-            <Button text="Save Events to File" onAction="#handleSaveEvents"/>
-            <Button text="Load Events from File" onAction="#handleLoadEvents"/>
-            <Button text="Clear Events" onAction="#handleClearEvents"/>
-         </children>
-      </HBox>
-
       
       <!-- bytt til secondary-->
       <Button fx:id="primaryButton" text="Switch to Secondary" onAction="#switchToSecondary"/>
@@ -44,7 +33,4 @@
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
    </padding>
-
-
 </VBox>
-
