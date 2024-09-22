@@ -1,13 +1,17 @@
 package org.teamscheduler;
 
 import java.time.LocalDateTime;
+import java.io.Serializable;
+import java.time.format.DateTimeFormatter;
 
-public class Event {
+public class Event implements Serializable {
+
     private String eventName;
-    private LocalDateTime startDateTime;
-    private LocalDateTime endDateTime;
+    private transient LocalDateTime startDateTime;
+    private transient LocalDateTime endDateTime;
     private String description;
     private String location;
+
 
     public Event(String eventName, LocalDateTime startDateTime, LocalDateTime endDateTime) {
         this.eventName = eventName;
