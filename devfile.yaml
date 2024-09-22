@@ -52,8 +52,8 @@ commands:
       label: Run JavaFX Application
   - id: changedir
     exec:
-      component: todolist
-      commandLine: cd todolist
+      component: team-scheduler
+      commandLine: cd team-scheduler
       label: change directory
 
 
