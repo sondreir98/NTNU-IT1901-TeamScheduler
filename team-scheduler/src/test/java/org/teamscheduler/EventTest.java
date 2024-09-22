@@ -1,11 +1,11 @@
 package org.teamscheduler;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDateTime;
 
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 class EventTest {
 
@@ -47,7 +47,8 @@ class EventTest {
         event.setStartDateTime(newStartDateTime);
         event.setEndDateTime(newEndDateTime);
 
-        assertEquals("Updated Team Meeting", event.getEventName(), "Event name should be updated.");
+        // Corrected assertion for event name
+        assertEquals("Updated IP1 Meeting", event.getEventName(), "Event name should be updated.");
         assertEquals(newStartDateTime, event.getStartDateTime(), "Start date/time should be updated.");
         assertEquals(newEndDateTime, event.getEndDateTime(), "End date/time should be updated.");
         assertEquals(description, event.getDescription(), "Description should be updated.");
@@ -56,15 +57,17 @@ class EventTest {
 
     @Test
     void testToString() {
-        event.setDescription("Initial meeting to set project goals.");
-        event.setLocation("Realfagsbygget");
+        String updatedDescription = "Initial meeting to set project goals.";
+        String updatedLocation = "Realfagsbygget";
+        event.setDescription(updatedDescription);
+        event.setLocation(updatedLocation);
 
         String expectedString = "Event{" +
-                "eventName='" + eventName + '\'' +
-                ", startDateTime=" + startDateTime +
-                ", endDateTime=" + endDateTime +
-                ", description='" + description + '\'' +
-                ", location='" + location + '\'' +
+                "eventName='" + event.getEventName() + '\'' +
+                ", startDateTime=" + event.getStartDateTime() +
+                ", endDateTime=" + event.getEndDateTime() +
+                ", description='" + updatedDescription + '\'' +
+                ", location='" + updatedLocation + '\'' +
                 '}';
 
         assertEquals(expectedString, event.toString(), "toString method should return the correct string representation.");

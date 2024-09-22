@@ -1,4 +1,0 @@
---patch-module
-org.teamscheduler=_
---add-reads
-org.teamscheduler=ALL-UNNAMED
