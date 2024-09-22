@@ -1,7 +1,8 @@
-module gr2457.teamscheduler {
+module org.teamscheduler {
     requires javafx.controls;
     requires javafx.fxml;
 
     opens org.teamscheduler to javafx.fxml;
+
     exports org.teamscheduler;
 }
