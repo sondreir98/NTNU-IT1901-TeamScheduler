@@ -1,35 +1,49 @@
 schemaVersion: 2.1.0
 metadata:
   name: team-scheduler
-projects:
-  - name: team-scheduler
-    source:
-      location: "https://gitlab+deploy-token-356:gldt-z2aJQxByCy19eaT8-RhX@gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457.git"
-      type: git
 components:
-  - name: maven
+  - name: team-scheduler
     container:
-      image: "maven:3.8.4-openjdk-11"
+      image: adrianstoica/it1901:latest
       memoryLimit: 3Gi
       mountSources: true
       endpoints:
-        - name: "maven"
+        - exposure: public
+          name: 6080-tcp-desktop-ui
+          protocol: https
+          targetPort: 6080
+        - exposure: public
+          name: 3000-tcp
+          protocol: http
+          targetPort: 3000
+        - exposure: public
+          name: 5900-tcp
+          protocol: http
+          targetPort: 5900
+        - exposure: public
+          name: 5901-tcp
+          protocol: http
+          targetPort: 5901
+        - exposure: public
+          name: 8080-tcp
+          protocol: http
           targetPort: 8080
-          exposure: public
+        - exposure: public
+          name: 5500-tcp
+          protocol: http
+          targetPort: 5500
+
 commands:
   - id: build
     exec:
-      component: maven
-      commandLine: "mvn clean install"
-      group:
-        kind: build
-        isDefault: true
-      label: "Build Project"
+      component: team-scheduler
+      commandLine: cd team-scheduler && mvn clean install
+      label: Build Project
   - id: run
     exec:
-      component: maven
-      commandLine: "mvn javafx:run"
-      group:
-        kind: run
-        isDefault: true
-      label: "Run JavaFX Application"
+      component: team-scheduler
+      commandLine: cd team-scheduler && mvn javafx:run
+      label: Run JavaFX Application
+
+
+
