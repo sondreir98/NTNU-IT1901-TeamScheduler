@@ -8,6 +8,7 @@ import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class StorageHandler {
 
     public void saveEvents(List<Event> events, String filePath) throws IOException {
