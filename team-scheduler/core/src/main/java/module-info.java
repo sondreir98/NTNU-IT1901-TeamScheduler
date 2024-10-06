@@ -1,4 +1,4 @@
 module org.teamscheduler.core {
-    exports org.teamscheduler;
+    exports org.teamscheduler.core;
     
 }

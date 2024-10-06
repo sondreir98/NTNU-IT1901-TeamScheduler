@@ -1,6 +1,6 @@
 /*team-scheduler/ui/src/main/java/org/teamscheduler/PrimaryController.java */
 
-package org.teamscheduler;
+package org.teamscheduler.ui;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;

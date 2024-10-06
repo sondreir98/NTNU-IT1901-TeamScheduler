@@ -1,4 +1,4 @@
-package org.teamscheduler;
+package org.teamscheduler.core;
 
 import java.io.IOException;
 

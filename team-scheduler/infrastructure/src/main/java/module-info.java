@@ -3,5 +3,5 @@ module org.teamscheduler.infrastructure {
     
     requires org.teamscheduler.core;
 
-    exports org.teamscheduler;
+    exports org.teamscheduler.infrastructure;
 }

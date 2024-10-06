@@ -1,4 +1,4 @@
-package org.teamscheduler;
+package org.teamscheduler.core;
 
 import java.time.LocalDateTime;
 import java.io.Serializable;

@@ -1,4 +1,4 @@
-package org.teamscheduler;
+package org.teamscheduler.infrastructure;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
