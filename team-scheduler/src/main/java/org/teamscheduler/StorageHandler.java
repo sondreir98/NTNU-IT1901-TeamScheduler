@@ -1,38 +1,39 @@
 package org.teamscheduler;
 
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import java.io.File;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
 public class StorageHandler {
+    private ObjectMapper objectMapper = new ObjectMapper();
+
+    public StorageHandler() {
+        // Register the JavaTimeModule to handle Java 8 date/time types
+        objectMapper.registerModule(new JavaTimeModule());
+    }
 
     public void saveEvents(List<Event> events, String filePath) throws IOException {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filePath))) {
-            oos.writeObject(events);
-        }
+        objectMapper.writeValue(new File(filePath), events);
     }
 
-    @SuppressWarnings("unchecked")
-    public List<Event> loadEvents(String filePath) throws IOException, ClassNotFoundException {
-        List<Event> events;
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filePath))) {
-            events = (List<Event>) ois.readObject();
-        }
-        return events;
+    public List<Event> loadEvents(String filePath) throws IOException {
+        return objectMapper.readValue(new File(filePath), new TypeReference<List<Event>>() {
+        });
     }
 
+    // Optional default file (if no specific file is provided)
     public void saveEvents(List<Event> events) throws IOException {
-        saveEvents(events, "events.ser");
+        saveEvents(events, "events.json");
     }
 
     public List<Event> loadEvents() {
         try {
-            return loadEvents("events.ser");
-        } catch (IOException | ClassNotFoundException e) {
+            return loadEvents("events.json");
+        } catch (IOException e) {
             e.printStackTrace();
             return new ArrayList<>();
         }
