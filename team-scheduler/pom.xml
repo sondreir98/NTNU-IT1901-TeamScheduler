@@ -4,21 +4,45 @@
 
     <groupId>org.teamscheduler</groupId>
     <artifactId>team-scheduler</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>team-scheduler</name>
+    <description>A tool to find time available times in multible calendars</description>
     <packaging>pom</packaging>
+
+    	<developers>
+		<developer>
+			<name>Jesper Seip</name>
+			<email>jespese@ntnu.no</email>
+			<url>https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457?new</url>
+		</developer>
+		<developer>
+			<name>Birk</name>
+			<email>blbystro@ntnu.no</email>
+		</developer>
+		<developer>
+			<name>Sondre</name>
+			<email>sondreir@ntnu.no</email>
+		</developer>
+		<developer/>
+	</developers>
+	<scm>
+		<connection>scm:git:https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457.git</connection>
+		<developerConnection>scm:git:https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457.git</developerConnection>
+		<url>https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457</url>
+		<tag>HEAD</tag>
+	</scm>
 
     <modules>
         <module>core</module>
         <module>ui</module>
         <module>infrastructure</module>
+        <module>application</module>
     </modules>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
+        <java.version>17</java.version>
         <javafx.version>17.0.12</javafx.version>
-        <maven.test.skip>false</maven.test.skip>
     </properties>
 
     <dependencyManagement>
@@ -39,10 +63,7 @@
                 <artifactId>javafx-fxml</artifactId>
                 <version>${javafx.version}</version>
             </dependency>
-            <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter</artifactId>
-            </dependency>
+            
             <dependency>
                 <groupId>org.junit.jupiter</groupId>
                 <artifactId>junit-jupiter-api</artifactId>
@@ -79,14 +100,11 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>org.teamscheduler.TeamSchedulerApp</mainClass>  
+                    <mainClass>org.teamscheduler.ui.TeamSchedulerApp</mainClass>  
                 </configuration>
             </plugin>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <version>3.1.4</version> 
-            </plugin>
+
+           
             <!--
             <plugin>
                 <groupId>org.jacoco</groupId>

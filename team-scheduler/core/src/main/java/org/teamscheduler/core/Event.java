@@ -2,7 +2,6 @@ package org.teamscheduler.core;
 
 import java.time.LocalDateTime;
 import java.io.Serializable;
-import java.time.format.DateTimeFormatter;
 
 
 public class Event implements Serializable {

@@ -6,16 +6,14 @@
     <parent>
           <groupId>org.teamscheduler</groupId>
           <artifactId>team-scheduler</artifactId>
-          <version>1.0-SNAPSHOT</version>
+          <version>0.0.1-SNAPSHOT</version>
     </parent>
 
     <groupId>org.teamscheduler</groupId>
     <artifactId>core</artifactId>
-    <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
+        
     </properties>
 
 </project>

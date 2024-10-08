@@ -1,4 +1,4 @@
-package org.teamscheduler;
+package org.teamscheduler.core;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.teamscheduler.Event;
+import org.teamscheduler.core.Event;
 
 class EventTest {
 
