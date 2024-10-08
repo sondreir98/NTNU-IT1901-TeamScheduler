@@ -1,4 +1,4 @@
-package org.teamscheduler.infrastructure;
+package org.teamscheduler.ui;
 
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -7,6 +7,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.List;
+//import org.teamscheduler.core.Event;
+
 import org.teamscheduler.core.Event;
 
 
