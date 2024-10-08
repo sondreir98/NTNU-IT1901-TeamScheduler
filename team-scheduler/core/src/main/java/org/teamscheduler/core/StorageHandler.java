@@ -1,4 +1,4 @@
-package org.teamscheduler.ui;
+package org.teamscheduler.core;
 
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -7,12 +7,10 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.List;
-//import org.teamscheduler.core.Event;
-
-import org.teamscheduler.core.Event;
 
 
-public class StorageHandler {
+
+public class StorageHandler implements StorageService {
 
     public void saveEvents(List<Event> events, String filePath) throws IOException {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filePath))) {

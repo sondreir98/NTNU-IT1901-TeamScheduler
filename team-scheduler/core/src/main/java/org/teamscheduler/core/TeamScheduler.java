@@ -1,0 +1,76 @@
+package org.teamscheduler.core;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+
+
+public class TeamScheduler implements SchedulerService {
+    
+
+
+      //lagre events
+    private List<Event> events = new ArrayList<>();
+    private StorageService storageService;
+
+
+    public TeamScheduler() {
+        this(true); 
+    }
+
+    public TeamScheduler(boolean loadFromFile) {
+        events = new ArrayList<>();
+        storageService = new StorageHandler();
+        if (loadFromFile) {
+            loadEvents();
+        }
+    }
+
+
+    // legge til
+    public void addEvent(Event event) {
+        events.add(event);
+    }
+
+    
+    public void removeEvent(Event event) {
+        events.remove(event);
+    }
+
+    public List<Event> getEvents() {
+        return events;
+    }
+
+     // printe alle events (for testing)
+     public void printEvents() {
+        for (Event event : events) {
+            System.out.println(event);
+        }
+    }
+
+    public void saveEvents() throws IOException {
+        storageService.saveEvents(events);
+    }
+
+    public void saveEvents(String filePath) throws IOException {
+        storageService.saveEvents(events, filePath);
+    }
+
+    public void clearEvents() {
+        events.clear();
+    }
+
+    public void loadEvents() {
+        events = storageService.loadEvents();
+    }
+
+    public void loadEvents(String filePath) throws IOException, ClassNotFoundException {
+        events = storageService.loadEvents(filePath);
+    }
+
+    
+    public static void main(String[] args) {
+        System.out.println("Hello, Team Scheduler!");
+    }
+}

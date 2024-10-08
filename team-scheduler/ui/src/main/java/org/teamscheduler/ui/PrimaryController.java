@@ -6,6 +6,10 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import org.teamscheduler.core.Event;
+import org.teamscheduler.core.SchedulerService;
+import org.teamscheduler.core.TeamScheduler;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
@@ -16,15 +20,30 @@ import java.io.File;
 
 public class PrimaryController {
 
-    private TeamScheduler teamScheduler = new TeamScheduler();
+    private SchedulerService schedulerService;
 
-    public void setTeamScheduler(TeamScheduler teamScheduler) {
-        this.teamScheduler = teamScheduler;
+   public void setSchedulerService(SchedulerService schedulerService) {
+        this.schedulerService = schedulerService;
         updateCalendarView();
     }
+
+    @FXML
+    private void initialize() {
+        if (schedulerService == null) {
+            schedulerService = new TeamScheduler(); // Or inject it
+        }
+        try {
+            schedulerService.loadEvents();
+            updateCalendarView();
+        } catch (Exception e) {
+            System.out.println("No saved events found.");
+        }
+    }
+
+
     @FXML
     private void switchToSecondary() throws IOException {
-        TeamSchedulerApp.setRoot("secondary");
+        TeamSchedulerApp.setRoot("/secondary");
     }
     @FXML
     private ListView<String> calendarListView;
@@ -41,26 +60,13 @@ public class PrimaryController {
     @FXML
     private DatePicker eventEndDatePicker;
 
-    @FXML
-    private void initialize() {
-        // Initialize, testdata for testing
-        if (teamScheduler == null) {
-            teamScheduler = new TeamScheduler();
-        }
-        try {
-            teamScheduler.loadEvents();
-            updateCalendarView();
-        } catch (Exception e) {
-            System.out.println("No saved events found.");
-        }
 
-    }
 
 
     private void updateCalendarView() {
         if (calendarListView != null) {
             calendarListView.getItems().clear();
-            for (Event event : teamScheduler.getEvents()) {
+            for (Event event : schedulerService.getEvents()) {
                 calendarListView.getItems().add(event.toString());
             }
         } else {
@@ -69,7 +75,7 @@ public class PrimaryController {
     }
 
     @FXML
-    private void handleAddEvent() {
+    private void handleAddEvent() throws Exception {
         String eventName = eventNameField.getText();
         LocalDate startDate = eventStartDatePicker.getValue();
         LocalDate endDate = eventEndDatePicker.getValue();
@@ -85,13 +91,13 @@ public class PrimaryController {
 
         // adding
         Event newEvent = new Event(eventName, startDateTime, endDateTime);
-        teamScheduler.addEvent(newEvent);
+        schedulerService.addEvent(newEvent);
         updateCalendarView();
 
         try {
-            teamScheduler.saveEvents();
+            schedulerService.saveEvents();
             } 
-        catch (Exception e) {
+        catch (IOException e) {
             showErrorAlert("Save error", "Couldnt save the events: " + e.getMessage());
             }
 
@@ -103,14 +109,14 @@ public class PrimaryController {
     }
 
     @FXML
-    private void handleRemoveEvent() {
+    private void handleRemoveEvent() throws Exception {
         int selectedIndex = calendarListView.getSelectionModel().getSelectedIndex();
         if (selectedIndex >= 0) {
-            teamScheduler.getEvents().remove(selectedIndex);
+            schedulerService.getEvents().remove(selectedIndex);
             updateCalendarView();
             try {
-                teamScheduler.saveEvents();
-            } catch (Exception e) {
+                schedulerService.saveEvents();
+            } catch (IOException e) {
                 showErrorAlert("Save error", "Couldnt save the evetns " + e.getMessage());
             }
 
@@ -120,7 +126,7 @@ public class PrimaryController {
     }
 
     @FXML
-    private void handleAddCalendarFromFile() {
+    private void handleAddCalendarFromFile() throws IOException, ClassNotFoundException {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load Events");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar Files", "*.dat"));
@@ -128,9 +134,9 @@ public class PrimaryController {
 
         if (file != null) {
             try {
-                teamScheduler.loadEvents(file.getAbsolutePath());
+                schedulerService.loadEvents(file.getAbsolutePath());
                 updateCalendarView();
-            } catch (IOException | ClassNotFoundException e) {
+            } catch (IOException e) {
                 showErrorAlert("Load Error", "Could not load events: " + e.getMessage());
             }
         }
@@ -145,7 +151,7 @@ public class PrimaryController {
 
         if (file != null) {
             try {
-                teamScheduler.saveEvents(file.getAbsolutePath());
+                schedulerService.saveEvents(file.getAbsolutePath());
                 System.out.println("Events saved to " + file.getAbsolutePath());
             } catch (IOException e) {
                 showErrorAlert("Save Error", "douldnt save to: " + e.getMessage());
@@ -162,7 +168,7 @@ public class PrimaryController {
 
         if (file != null) {
             try {
-                teamScheduler.loadEvents(file.getAbsolutePath());
+                schedulerService.loadEvents(file.getAbsolutePath());
                 updateCalendarView(); 
                 System.out.println("Events loaded from " + file.getAbsolutePath());
             } catch (IOException | ClassNotFoundException e) {
@@ -173,10 +179,10 @@ public class PrimaryController {
 
     @FXML
     private void handleClearEvents() {
-        teamScheduler.clearEvents();
+        schedulerService.clearEvents();
         updateCalendarView();
         try {
-            teamScheduler.saveEvents();
+            schedulerService.saveEvents();
         } catch (Exception e) {
             showErrorAlert("Svae error", "Couldnt save event: " + e.getMessage());
         }

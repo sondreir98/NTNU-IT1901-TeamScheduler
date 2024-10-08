@@ -2,6 +2,9 @@ package org.teamscheduler.ui;
 
 import java.io.IOException;
 
+import org.teamscheduler.core.SchedulerService;
+import org.teamscheduler.core.TeamScheduler;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -14,17 +17,17 @@ import javafx.stage.Stage;
 public class TeamSchedulerApp extends Application {
 
     private static Scene scene;
-    private static TeamScheduler teamScheduler; // Domenelogikk 
+    private static SchedulerService scheduler; // Domenelogikk 
 
     @Override
     public void start(Stage primaryStage) throws IOException {
-        teamScheduler = new TeamScheduler();
+        scheduler = new TeamScheduler();
         
         // Set up the FXMLLoader and inject the domain logic into the controller
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/teamscheduler/primary.fxml"));
         Parent root = loader.load();
         PrimaryController controller = loader.getController();
-        controller.setTeamScheduler(teamScheduler); // Pass domain logic to controller
+        controller.setSchedulerService(scheduler); // Pass domain logic to controller
 
         // Set up the scene
         scene = new Scene(root);
@@ -47,7 +50,7 @@ public class TeamSchedulerApp extends Application {
     }
 
     // Getter for domain logic (if needed)
-    public static TeamScheduler getTeamScheduler() {
-        return teamScheduler;
+    public static SchedulerService getScheduler() {
+        return scheduler;
     }
 }
