@@ -1,4 +1,5 @@
 package org.teamscheduler;
+
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDate;
@@ -20,10 +21,12 @@ public class PrimaryController {
         this.teamScheduler = teamScheduler;
         updateCalendarView();
     }
+
     @FXML
     private void switchToSecondary() throws IOException {
         TeamSchedulerApp.setRoot("secondary");
     }
+
     @FXML
     private ListView<String> calendarListView;
 
@@ -53,7 +56,6 @@ public class PrimaryController {
         }
 
     }
-
 
     private void updateCalendarView() {
         if (calendarListView != null) {
@@ -88,11 +90,9 @@ public class PrimaryController {
 
         try {
             teamScheduler.saveEvents();
-            } 
-        catch (Exception e) {
+        } catch (Exception e) {
             showErrorAlert("Save error", "Couldnt save the events: " + e.getMessage());
-            }
-
+        }
 
         // Clear field after add
         eventNameField.clear();
@@ -112,7 +112,7 @@ public class PrimaryController {
                 showErrorAlert("Save error", "Couldnt save the evetns " + e.getMessage());
             }
 
-        }   else {
+        } else {
             System.out.println("Choose an event to remove");
         }
     }
@@ -121,7 +121,7 @@ public class PrimaryController {
     private void handleAddCalendarFromFile() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load Events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar Files", "*.dat"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
         File file = fileChooser.showOpenDialog(null);
 
         if (file != null) {
@@ -138,7 +138,7 @@ public class PrimaryController {
     private void handleSaveEvents() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Save Events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.dat"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
         File file = fileChooser.showSaveDialog(null);
 
         if (file != null) {
@@ -155,13 +155,13 @@ public class PrimaryController {
     private void handleLoadEvents() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.dat"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON Files", "*.json"));
         File file = fileChooser.showOpenDialog(null);
 
         if (file != null) {
             try {
                 teamScheduler.loadEvents(file.getAbsolutePath());
-                updateCalendarView(); 
+                updateCalendarView();
                 System.out.println("Events loaded from " + file.getAbsolutePath());
             } catch (IOException | ClassNotFoundException e) {
                 showErrorAlert("Load Error", "Couldnt load events: " + e.getMessage());
@@ -184,8 +184,6 @@ public class PrimaryController {
         System.out.println(title + ": " + message);
     }
 
-
-
     @FXML
     private void handleAddCalendarStartDate() {
         // TODO: Implement selectCalendarStartDate
@@ -198,8 +196,9 @@ public class PrimaryController {
         // Logic to select end date for calendar
     }
     // Users must be able to add the following constraints to the meeting:
-    // group size, start date, end date, minimum meeting duration, and maximum meeting duration, meeting freqency
-    // Additional parameters: addAcceptableMinimumParticipants 
+    // group size, start date, end date, minimum meeting duration, and maximum
+    // meeting duration, meeting freqency
+    // Additional parameters: addAcceptableMinimumParticipants
 
     @FXML
     private void handleAddMinimumMeetingDuration() {
@@ -216,7 +215,8 @@ public class PrimaryController {
     @FXML
     private void handleAddMeetingFrequency(String option) {
         // TODO: Implement handleAddMeetingFrequency
-        // Parameter for how often the meeting should occur and how many meetings should be scheduled
+        // Parameter for how often the meeting should occur and how many meetings should
+        // be scheduled
     }
 
     @FXML
@@ -225,7 +225,6 @@ public class PrimaryController {
         // Parameter for the algorithm to find common free time
         // The acceptable minimum number of participants for the meeting
     }
-    
 
     @FXML
     private void handleAddCalendarFromURL(URL url) {
@@ -245,6 +244,3 @@ public class PrimaryController {
         // Logic to find common free time
     }
 }
-
-
-
