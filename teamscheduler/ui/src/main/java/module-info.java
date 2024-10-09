@@ -4,5 +4,4 @@ module teamscheduler.ui {
     requires javafx.fxml;
 
     opens ui to javafx.graphics, javafx.fxml;
-    
 }
