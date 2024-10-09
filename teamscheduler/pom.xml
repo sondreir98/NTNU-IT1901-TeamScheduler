@@ -136,6 +136,30 @@
                         <failOnViolation>false</failOnViolation> <!-- bytt dennne til true når alt er good-->
                     </configuration>
                 </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-enforcer-plugin</artifactId>
+                    <version>3.3.0</version> <!-- Use the latest stable version -->
+                    <executions>
+                        <execution>
+                            <id>enforce-rules</id>
+                            <goals>
+                                <goal>enforce</goal>
+                            </goals>
+                            <configuration>
+                                <rules>
+                                    <!-- Enforce Java version compatibility -->
+                                    <requireJavaVersion>
+                                        <version>[17,18)</version>
+                                    </requireJavaVersion>
+                                    <!-- Check for dependency convergence -->
+                                    <dependencyConvergence />
+                                </rules>
+                                <failFast>true</failFast>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
 
                 <!-- Maven Checkstyle Plugin -->
                 <!--<plugin>
