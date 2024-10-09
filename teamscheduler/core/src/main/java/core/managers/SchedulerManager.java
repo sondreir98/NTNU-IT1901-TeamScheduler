@@ -1,18 +1,22 @@
-package core;
+package core.managers;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TeamScheduler implements SchedulerService {
+import core.services.SchedulerService;
+import core.services.StorageService;
+import core.models.Event;
+
+public class SchedulerManager implements SchedulerService {
     private List<Event> events;
     private StorageService storageService;
 
-    public TeamScheduler(StorageService storageService) {
+    public SchedulerManager(StorageService storageService) {
         this(storageService, true);
     }
 
-    public TeamScheduler(StorageService storageService, boolean loadFromFile) {
+    public SchedulerManager(StorageService storageService, boolean loadFromFile) {
         this.events = new ArrayList<>();
         this.storageService = storageService;
         if (loadFromFile) {

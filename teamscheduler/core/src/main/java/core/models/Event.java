@@ -1,4 +1,4 @@
-package core;
+package core.models;
 
 import java.time.LocalDateTime;
 import java.io.Serializable;

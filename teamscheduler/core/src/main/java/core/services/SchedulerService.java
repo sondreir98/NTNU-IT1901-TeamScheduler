@@ -1,8 +1,10 @@
 //teamscheduler/core/src/main/java/core/SchedulerService.java
-package core;
+package core.services;
 
 import java.io.IOException;
 import java.util.List;
+
+import core.models.Event;
 
 public interface SchedulerService {
     void addEvent(Event event);

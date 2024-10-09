@@ -1,5 +1,4 @@
-//teamscheduler/persistence/src/main/java/persistence/StorageHandler.java
-package persistence;
+package persistence.implementations;
 
 import java.io.File;
 import java.io.IOException;
@@ -11,14 +10,12 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.databind.type.CollectionType;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
-import core.Event;
-import core.StorageService;
-
-
+import core.services.StorageService;
+import core.models.Event;
+//import persistence.mappers.EventMapper; ?
 
 
 public class StorageHandler implements StorageService {
-    
     
     //Maybe this path should be relative?
     private static final String DEFAULT_FILE_PATH = "events.json";
@@ -105,4 +102,3 @@ public class StorageHandler implements StorageService {
     }
     */
 }
-

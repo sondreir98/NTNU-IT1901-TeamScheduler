@@ -1,4 +1,4 @@
-package ui;
+package ui.application;
 
 import java.io.IOException;
 
@@ -8,10 +8,11 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import core.SchedulerService;
-import core.StorageService;
-import core.TeamScheduler;
-import persistence.StorageHandler;
+import core.managers.SchedulerManager;
+import core.services.SchedulerService;
+import core.services.StorageService;
+import persistence.implementations.StorageHandler;
+import ui.controllers.TeamSchedulerController;
 
 
 /**
@@ -25,7 +26,7 @@ public class TeamSchedulerApp extends Application {
     @Override
     public void start(Stage primaryStage) throws IOException {
         StorageService storageService = new StorageHandler();
-        scheduler = new TeamScheduler(storageService);
+        scheduler = new SchedulerManager(storageService);
         
         // Set up the FXMLLoader and inject the domain logic into the controller
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/ui/TeamScheduler.fxml"));
@@ -41,7 +42,7 @@ public class TeamSchedulerApp extends Application {
         primaryStage.show();
     }
 
-    static void setRoot(String fxml) throws IOException {
+    public static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
     }
 

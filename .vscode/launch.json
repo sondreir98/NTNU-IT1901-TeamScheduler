@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "TeamSchedulerApp",
+            "request": "launch",
+            "mainClass": "teamscheduler.ui/ui.TeamSchedulerApp",
+            "projectName": "ui-module"
+        },
+        {
+            "type": "java",
             "name": "TeamScheduler",
             "request": "launch",
             "mainClass": "org.teamscheduler.core/org.teamscheduler.core.TeamScheduler",
