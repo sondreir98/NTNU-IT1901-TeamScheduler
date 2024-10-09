@@ -1,0 +1,200 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>jesobi</groupId>
+    <artifactId>teamscheduler</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>team-scheduler</name>
+    <description>A tool to find time available times in multible calendars</description>
+    <packaging>pom</packaging>
+
+    	<developers>
+		<developer>
+			<name>Jesper Seip</name>
+			<email>jespese@ntnu.no</email>
+			<url>https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457?new</url>
+		</developer>
+		<developer>
+			<name>Birk</name>
+			<email>blbystro@ntnu.no</email>
+		</developer>
+		<developer>
+			<name>Sondre</name>
+			<email>sondreir@ntnu.no</email>
+		</developer>
+		<developer/>
+	</developers>
+	<scm>
+		<connection>scm:git:https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457.git</connection>
+		<developerConnection>scm:git:https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457.git</developerConnection>
+		<url>https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457</url>
+		<tag>HEAD</tag>
+	</scm>
+
+    <modules>
+        <module>core</module>
+        <module>ui</module>
+    </modules>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <java.version>17</java.version>
+
+        <!-- For ui dependecies-->
+        <javafx.version>17.0.12</javafx.version>
+        <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
+
+        <!-- For core dependencies: prev 5.8.1 -->
+        <junit.version>5.10.0</junit.version>
+        <mockito.version>5.14.1</mockito.version>
+        
+        <!-- Plugin versions -->
+        <maven.compiler.plugin.version>3.8.1</maven.compiler.plugin.version>
+        <maven.pmd.plugin.version>3.14.0</maven.pmd.plugin.version>
+        <maven.checkstyle.plugin.version>3.1.2</maven.checkstyle.plugin.version>
+        <maven.surefire.plugin.version>3.1.2</maven.surefire.plugin.version>
+
+        
+        <!-- Set to false to run tests -->
+        <skipTests>true</skipTests>
+    </properties>
+
+    <dependencyManagement>
+        <!-- Uncomment to use checkstyle -->
+        <dependencies>
+            <dependency>
+                <groupId>com.puppycrawl.tools</groupId>
+                <artifactId>checkstyle</artifactId>
+                <version>6.4.1</version>
+            </dependency>
+            
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-api</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-engine</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-params</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <!-- Mockito -->
+                    
+             <!-- https://mvnrepository.com/artifact/org.mockito/mockito-core -->
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-core</artifactId>
+                <version>${mockito.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+    
+    <build>
+        <pluginManagement>
+            <plugins>
+                
+                <!-- Maven compiler plugin -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${maven.compiler.plugin.version}</version>
+                    <configuration>
+                        <release>${java.version}</release>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven.surefire.plugin.version}</version>
+                    <configuration>
+                        <skipTests>${skipTests}</skipTests>
+                    </configuration>
+                </plugin>
+
+                
+                <!-- Maven PMD Plugin -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-pmd-plugin</artifactId>
+                    <version>${maven.pmd.plugin.version}</version>
+                    <configuration>
+                        <rulesets>
+                            <ruleset>pmd-rules.xml</ruleset> <!-- sett ruleset-->
+                        </rulesets>
+                        <failOnViolation>false</failOnViolation> <!-- bytt dennne til true når alt er good-->
+                    </configuration>
+                </plugin>
+
+                <!-- Maven Checkstyle Plugin -->
+                <!--<plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-checkstyle-plugin</artifactId>
+                    <version>${maven.checkstyle.plugin.version}</version>
+                    <executions>
+                        <execution>
+                        <phase>validate</phase> 
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        </execution>
+                    </executions>
+                    <configuration>
+                        <configuration>
+                            <configLocation>google_checks.xml</configLocation> 
+                            <encoding>UTF-8</encoding>
+                            <consoleOutput>true</consoleOutput>
+                            <failsOnError>true</failsOnError>
+                        </configuration>
+                        <encoding>UTF-8</encoding>
+                        <consoleOutput>true</consoleOutput>
+                        <failsOnError>true</failsOnError> 
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>com.github.spotbugs</groupId>
+                    <artifactId>spotbugs-maven-plugin</artifactId>
+                    <version>4.4.2.2</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>check</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>0.8.7</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>prepare-agent</goal>
+                            </goals>
+                        </execution>
+                        <execution>
+                            <id>report</id>
+                            <phase>test</phase>
+                            <goals>
+                                <goal>report</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>-->
+                
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
