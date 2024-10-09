@@ -14,6 +14,7 @@
     <groupId>jesobi</groupId>
     <artifactId>ui-module</artifactId>
     <packaging>jar</packaging>
+    <name>ui-module</name>
 
     
     <properties>

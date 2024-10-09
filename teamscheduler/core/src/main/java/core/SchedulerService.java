@@ -1,3 +1,4 @@
+//teamscheduler/core/src/main/java/core/SchedulerService.java
 package core;
 
 import java.io.IOException;
@@ -12,5 +13,4 @@ public interface SchedulerService {
     void clearEvents();
     void loadEvents() throws Exception;
     void loadEvents(String filePath) throws IOException, ClassNotFoundException;
-
 }

@@ -4,22 +4,17 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-
-
 public class TeamScheduler implements SchedulerService {
-    
-      //lagre events
-    private List<Event> events = new ArrayList<>();
+    private List<Event> events;
     private StorageService storageService;
 
-
-    public TeamScheduler() {
-        this(true); 
+    public TeamScheduler(StorageService storageService) {
+        this(storageService, true);
     }
 
-    public TeamScheduler(boolean loadFromFile) {
-        events = new ArrayList<>();
-        storageService = new StorageHandler();
+    public TeamScheduler(StorageService storageService, boolean loadFromFile) {
+        this.events = new ArrayList<>();
+        this.storageService = storageService;
         if (loadFromFile) {
             loadEvents();
         }
@@ -34,19 +29,12 @@ public class TeamScheduler implements SchedulerService {
     public void removeEvent(Event event) {
         events.remove(event);
     }
-    
+
     @Override
     public List<Event> getEvents() {
         return events;
     }
 
-     // printe alle events (for testing)
-    public void printEvents() {
-        for (Event event : events) {
-            System.out.println(event);
-        }
-    }
-    
     @Override
     public void saveEvents() throws IOException {
         storageService.saveEvents(events);
@@ -64,11 +52,16 @@ public class TeamScheduler implements SchedulerService {
 
     @Override
     public void loadEvents() {
-        events = storageService.loadEvents();
+        try {
+            events = storageService.loadEvents();
+        } catch (IOException e) {
+            e.printStackTrace();
+            events = new ArrayList<>();
+        }
     }
 
     @Override
-    public void loadEvents(String filePath) throws IOException, ClassNotFoundException {
+    public void loadEvents(String filePath) throws IOException {
         events = storageService.loadEvents(filePath);
     }
 

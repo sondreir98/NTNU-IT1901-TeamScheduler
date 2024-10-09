@@ -12,6 +12,7 @@
 
     <groupId>jesobi</groupId>
     <artifactId>core-module</artifactId>
+    <name>core-module</name>
     <packaging>jar</packaging>
     
 
