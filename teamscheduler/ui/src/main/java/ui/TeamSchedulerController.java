@@ -8,7 +8,6 @@ import java.time.LocalDateTime;
 
 import core.Event;
 import core.SchedulerService;
-import core.TeamScheduler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
@@ -22,22 +21,14 @@ public class TeamSchedulerController {
     private SchedulerService schedulerService;
 
    public void setSchedulerService(SchedulerService schedulerService) {
+        if (schedulerService == null) {
+            throw new IllegalArgumentException("SchedulerService cannot be null");
+        }
         this.schedulerService = schedulerService;
         updateCalendarView();
     }
 
-    @FXML
-    private void initialize() {
-        if (schedulerService == null) {
-            schedulerService = new TeamScheduler(); // Or inject it
-        }
-        try {
-            schedulerService.loadEvents();
-            updateCalendarView();
-        } catch (Exception e) {
-            System.out.println("No saved events found.");
-        }
-    }
+  
 
 
     @FXML

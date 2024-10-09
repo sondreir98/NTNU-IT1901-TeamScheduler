@@ -20,7 +20,7 @@ import core.StorageService;
 public class StorageHandler implements StorageService {
     
     
-    //TODO: Maybe this path should be relative?
+    //Maybe this path should be relative?
     private static final String DEFAULT_FILE_PATH = "events.json";
     private final ObjectMapper mapper;
     
