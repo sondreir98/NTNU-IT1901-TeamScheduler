@@ -24,7 +24,7 @@ public class TeamSchedulerApp extends Application {
         scheduler = new TeamScheduler();
         
         // Set up the FXMLLoader and inject the domain logic into the controller
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/primary.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("primary.fxml"));
         Parent root = loader.load();
         
         PrimaryController controller = loader.getController();
