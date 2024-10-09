@@ -17,7 +17,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import java.io.File;
 
-public class PrimaryController {
+public class TeamSchedulerController {
 
     private SchedulerService schedulerService;
 
@@ -41,8 +41,8 @@ public class PrimaryController {
 
 
     @FXML
-    private void switchToSecondary() throws IOException {
-        TeamSchedulerApp.setRoot("/secondary");
+    private void switchToAbout() throws IOException {
+        TeamSchedulerApp.setRoot("About");
     }
     @FXML
     private ListView<String> calendarListView;

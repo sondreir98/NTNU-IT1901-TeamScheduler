@@ -23,10 +23,10 @@ public class TeamSchedulerApp extends Application {
         scheduler = new TeamScheduler();
         
         // Set up the FXMLLoader and inject the domain logic into the controller
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("primary.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/ui/TeamScheduler.fxml"));
         Parent root = loader.load();
         
-        PrimaryController controller = loader.getController();
+        TeamSchedulerController controller = loader.getController();
         controller.setSchedulerService(scheduler); // Pass domain logic to controller
 
         // Set up the scene
@@ -41,7 +41,7 @@ public class TeamSchedulerApp extends Application {
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(TeamSchedulerApp.class.getResource(fxml + ".fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(TeamSchedulerApp.class.getResource("/ui/" + fxml + ".fxml"));
         return fxmlLoader.load();
     }
 
