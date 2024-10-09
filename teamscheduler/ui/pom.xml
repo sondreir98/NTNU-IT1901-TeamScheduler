@@ -30,6 +30,13 @@
                 <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
+        <!-- Persistence Module Dependency -->
+        <dependency>
+            <groupId>jesobi</groupId>
+            <artifactId>persistence-module</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
