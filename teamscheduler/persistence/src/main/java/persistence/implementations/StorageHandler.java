@@ -12,7 +12,8 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import core.services.StorageService;
 import core.models.Event;
-//import persistence.mappers.EventMapper; ?
+// TODO: remove dependency on core.models.Event by using EventMapper
+//import persistence.mappers.EventMapper;
 
 
 public class StorageHandler implements StorageService {
@@ -34,20 +35,18 @@ public class StorageHandler implements StorageService {
         mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     }
 
-    /**
-     * Save events to a file
-     * @param events List of events to save
-     * 
-     */
+   
     @Override
     public void saveEvents(List<Event> events, String filePath) throws IOException {
         mapper.writerWithDefaultPrettyPrinter().writeValue(new File(filePath), events);
     }
 
+   
     @Override
     public void saveEvents(List<Event> events) throws IOException {
         saveEvents(events, DEFAULT_FILE_PATH);
     }
+
 
     @Override
     public List<Event> loadEvents(String filePath) throws IOException {
@@ -58,47 +57,10 @@ public class StorageHandler implements StorageService {
         CollectionType listType = mapper.getTypeFactory().constructCollectionType(List.class, Event.class);
         return mapper.readValue(file, listType);
     }
-
+  
     @Override
     public List<Event> loadEvents() throws IOException {
         return loadEvents(DEFAULT_FILE_PATH);
     }
 
-
-
-    //old saveEvents
-    /**
-    public void saveEvents(List<Event> events, String filePath) throws IOException {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(filePath))) {
-            oos.writeObject(events);
-        }
-    }
-    
-    public void saveEvents(List<Event> events) throws IOException {
-        saveEvents(events, "events.ser");
-    }
-    */
-    
-
-    //old loadEvents
-    /**
-    @SuppressWarnings("unchecked")
-    public List<Event> loadEvents(String filePath) throws IOException, ClassNotFoundException {
-        List<Event> events;
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(filePath))) {
-            events = (List<Event>) ois.readObject();
-        }
-        return events;
-    }
-    
-    
-    public List<Event> loadEvents() {
-        try {
-            return loadEvents("events.ser");
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
-    }
-    */
 }

@@ -2,25 +2,25 @@ package persistence.mappers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import core.models.Event;
+import core.services.Mapper;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
+ * This class is currently not in use.
+ * We can use this in the future when we want to decouple the persistence layer from the core layer.
+ * 
  * A utility class to map between Event objects and JSON strings for persistence.
+ * This class can be used to convert Event objects to JSON strings and vice versa.
+ * It uses the Jackson library to perform the conversion.
+ * 
  */
-public class EventMapper {
+public class EventMapper implements Mapper {
 
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
-    /**
-     * Converts a list of Event objects to a JSON string.
-     * 
-     * @param events the list of events to convert
-     * @return the JSON representation of the events
-     * @throws IOException if conversion fails
-     */
+    @Override
     public static String toJson(List<Event> events) throws IOException {
         return objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(events);
     }
