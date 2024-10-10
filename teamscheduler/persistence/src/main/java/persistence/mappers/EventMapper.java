@@ -21,7 +21,7 @@ public class EventMapper implements Mapper {
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
-    public static String toJson(List<Event> events) throws IOException {
+    public String toJson(List<Event> events) throws IOException {
         return objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(events);
     }
 
@@ -32,7 +32,7 @@ public class EventMapper implements Mapper {
      * @return a list of Event objects
      * @throws IOException if conversion fails
      */
-    public static List<Event> fromJson(String json) throws IOException {
+    public List<Event> fromJson(String json) throws IOException {
         return objectMapper.readValue(json, objectMapper.getTypeFactory().constructCollectionType(List.class, Event.class));
     }
 
@@ -43,7 +43,7 @@ public class EventMapper implements Mapper {
      * @return the JSON representation of the event
      * @throws IOException if conversion fails
      */
-    public static String toJson(Event event) throws IOException {
+    public String toJson(Event event) throws IOException {
         return objectMapper.writeValueAsString(event);
     }
 
@@ -54,7 +54,7 @@ public class EventMapper implements Mapper {
      * @return the Event object
      * @throws IOException if conversion fails
      */
-    public static Event fromJsonSingle(String json) throws IOException {
+    public Event fromJsonSingle(String json) throws IOException {
         return objectMapper.readValue(json, Event.class);
     }
 }
