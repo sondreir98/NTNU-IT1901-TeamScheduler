@@ -2,7 +2,6 @@ package persistence.mappers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import core.models.Event;
-import core.services.Mapper;
 
 import java.io.IOException;
 import java.util.List;
@@ -16,12 +15,18 @@ import java.util.List;
  * It uses the Jackson library to perform the conversion.
  * 
  */
-public class EventMapper implements Mapper {
+public class EventMapper {
 
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
-    @Override
-    public static String toJson(List<Event> events) throws IOException {
+    /**
+     * Converts a list of Event objects to a JSON string.
+     * 
+     * @param events the list of events to convert
+     * @return the JSON representation of the events
+     * @throws IOException if conversion fails
+     */
+    public String toJson(List<Event> events) throws IOException {
         return objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(events);
     }
 
@@ -32,7 +37,7 @@ public class EventMapper implements Mapper {
      * @return a list of Event objects
      * @throws IOException if conversion fails
      */
-    public static List<Event> fromJson(String json) throws IOException {
+    public List<Event> fromJson(String json) throws IOException {
         return objectMapper.readValue(json, objectMapper.getTypeFactory().constructCollectionType(List.class, Event.class));
     }
 
@@ -43,7 +48,7 @@ public class EventMapper implements Mapper {
      * @return the JSON representation of the event
      * @throws IOException if conversion fails
      */
-    public static String toJson(Event event) throws IOException {
+    public String toJson(Event event) throws IOException {
         return objectMapper.writeValueAsString(event);
     }
 
@@ -54,7 +59,7 @@ public class EventMapper implements Mapper {
      * @return the Event object
      * @throws IOException if conversion fails
      */
-    public static Event fromJsonSingle(String json) throws IOException {
+    public Event fromJsonSingle(String json) throws IOException {
         return objectMapper.readValue(json, Event.class);
     }
 }
