@@ -21,7 +21,7 @@ public class TeamSchedulerController {
 
     private SchedulerService schedulerService;
 
-   public void setSchedulerService(SchedulerService schedulerService) {
+    public void setSchedulerService(SchedulerService schedulerService) {
         if (schedulerService == null) {
             throw new IllegalArgumentException("SchedulerService cannot be null");
         }
@@ -29,13 +29,11 @@ public class TeamSchedulerController {
         updateCalendarView();
     }
 
-  
-
-
     @FXML
     private void switchToAbout() throws IOException {
         TeamSchedulerApp.setRoot("ui/About");
     }
+
     @FXML
     private ListView<String> calendarListView;
 
@@ -50,9 +48,6 @@ public class TeamSchedulerController {
 
     @FXML
     private DatePicker eventEndDatePicker;
-
-
-
 
     private void updateCalendarView() {
         if (calendarListView != null) {
@@ -87,11 +82,9 @@ public class TeamSchedulerController {
 
         try {
             schedulerService.saveEvents();
-            } 
-        catch (IOException e) {
+        } catch (IOException e) {
             showErrorAlert("Save error", "Couldnt save the events: " + e.getMessage());
-            }
-
+        }
 
         // Clear field after add
         eventNameField.clear();
@@ -111,7 +104,7 @@ public class TeamSchedulerController {
                 showErrorAlert("Save error", "Couldnt save the evetns " + e.getMessage());
             }
 
-        }   else {
+        } else {
             System.out.println("Choose an event to remove");
         }
     }
@@ -120,7 +113,7 @@ public class TeamSchedulerController {
     private void handleAddCalendarFromFile() throws IOException, ClassNotFoundException {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load Events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar Files", "*.dat"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar Files", "*.json"));
         File file = fileChooser.showOpenDialog(null);
 
         if (file != null) {
@@ -137,7 +130,7 @@ public class TeamSchedulerController {
     private void handleSaveEvents() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Save Events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.dat"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.json"));
         File file = fileChooser.showSaveDialog(null);
 
         if (file != null) {
@@ -154,13 +147,13 @@ public class TeamSchedulerController {
     private void handleLoadEvents() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.dat"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.json"));
         File file = fileChooser.showOpenDialog(null);
 
         if (file != null) {
             try {
                 schedulerService.loadEvents(file.getAbsolutePath());
-                updateCalendarView(); 
+                updateCalendarView();
                 System.out.println("Events loaded from " + file.getAbsolutePath());
             } catch (IOException | ClassNotFoundException e) {
                 showErrorAlert("Load Error", "Couldnt load events: " + e.getMessage());
@@ -183,6 +176,3 @@ public class TeamSchedulerController {
         System.out.println(title + ": " + message);
     }
 }
-
-
-

@@ -7,7 +7,6 @@ import java.time.LocalDateTime;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-
 class EventTest {
 
     private Event event;
@@ -28,7 +27,8 @@ class EventTest {
     @Test
     void testConstructorAndGetters() {
         assertEquals(eventName, event.getEventName(), "Event name should match the constructor parameter.");
-        assertEquals(startDateTime, event.getStartDateTime(), "Start date/time should match the constructor parameter.");
+        assertEquals(startDateTime, event.getStartDateTime(),
+                "Start date/time should match the constructor parameter.");
         assertEquals(endDateTime, event.getEndDateTime(), "End date/time should match the constructor parameter.");
 
         assertNull(event.getDescription(), "Description should be null initially.");
@@ -71,7 +71,8 @@ class EventTest {
                 ", location='" + updatedLocation + '\'' +
                 '}';
 
-        assertEquals(expectedString, event.toString(), "toString method should return the correct string representation.");
+        assertEquals(expectedString, event.toString(),
+                "toString method should return the correct string representation.");
     }
 
     @Test
