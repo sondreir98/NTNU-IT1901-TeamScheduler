@@ -2,7 +2,7 @@ package persistence.mappers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import core.models.Event;
-import core.services.Mapper;
+//import core.services.Mapper;
 
 import java.io.IOException;
 import java.util.List;

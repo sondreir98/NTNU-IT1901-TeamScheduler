@@ -33,7 +33,7 @@
       <ListView fx:id="calendarListView" prefHeight="200.0" prefWidth="400.0"/>
       
       <!-- bytt til secondary-->
-      <Button fx:id="primaryButton" text="Switch to Secondary" onAction="#switchToSecondary"/>
+      <Button fx:id="primaryButton" text="Switch to Secondary" onAction="#switchToAbout"/>
    </children>
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
