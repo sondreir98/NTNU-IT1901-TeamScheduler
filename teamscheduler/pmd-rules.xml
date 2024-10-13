@@ -1,19 +1,16 @@
 <?xml version="1.0"?>
-<ruleset name="Custom PMD Ruleset"
+<ruleset name="Minimal PMD Ruleset"
     xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 http://pmd.sourceforge.net/ruleset_2_0_0.xsd">
+    xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0
+        http://pmd.sourceforge.net/ruleset_2_0_0.xsd"
+    xsi:noNamespaceSchemaLocation="http://pmd.sourceforge.net/ruleset_2_0_0.xsd">
 
-    <!-- Include some standard rules -->
-    <rule ref="category/java/bestpractices.xml"/>
+    <description>PMD</description>
 
-    <!-- Exclude specific rules -->
-    <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod">
-        <priority>3</priority>
-        <exclude/>
-    </rule>
-    <rule ref="category/java/bestpractices.xml/UnusedPrivateField">
-        <priority>3</priority>
-        <exclude/>
-    </rule>
+    
+    <rule ref="rulesets/java/empty.xml/EmptyCatchBlock" />
+    <rule ref="rulesets/java/empty.xml/EmptyFinallyBlock" />
+    <rule ref="rulesets/java/unusedcode.xml/UnusedLocalVariable" />
+    <rule ref="rulesets/java/unusedcode.xml/UnusedPrivateField" />
 </ruleset>

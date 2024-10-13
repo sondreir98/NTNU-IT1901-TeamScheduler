@@ -30,7 +30,7 @@ public class TeamSchedulerController {
     }
 
     @FXML
-    private void switchToAbout() throws IOException {
+    void switchToAbout() throws IOException {
         TeamSchedulerApp.setRoot("ui/About");
     }
 
@@ -38,16 +38,43 @@ public class TeamSchedulerController {
     private ListView<String> calendarListView;
 
     @FXML
-    private Button findMeetingButton;
+    ListView<String> calendarListView;
 
     @FXML
-    private TextField eventNameField;
+    Button findMeetingButton;
 
     @FXML
-    private DatePicker eventStartDatePicker;
+    TextField eventNameField;
 
     @FXML
-    private DatePicker eventEndDatePicker;
+    DatePicker eventStartDatePicker;
+
+    @FXML
+    DatePicker eventEndDatePicker;
+
+    public void setEventNameField(TextField eventNameField) {
+        this.eventNameField = eventNameField;
+    }
+
+    public void setEventStartDatePicker(DatePicker eventStartDatePicker) {
+        this.eventStartDatePicker = eventStartDatePicker;
+    }
+
+    public void setEventEndDatePicker(DatePicker eventEndDatePicker) {
+        this.eventEndDatePicker = eventEndDatePicker;
+    }
+
+    public void setCalendarListView(ListView<String> calendarListView) {
+        this.calendarListView = calendarListView;
+    }
+
+    public void handleAddEventForTesting() throws Exception {
+        handleAddEvent();
+    }
+
+    public void handleRemoveEventForTesting() throws Exception {
+        handleRemoveEvent();
+    }
 
     private void updateCalendarView() {
         if (calendarListView != null) {
