@@ -12,10 +12,10 @@ import persistence.mappers.EventMapper;
 public class StorageHandler implements StorageService {
 
     private static final String DEFAULT_FILE_PATH = "events.json";
-    private final EventMapper eventMapper; // Add EventMapper instance
+    
 
     public StorageHandler() {
-        this.eventMapper = new EventMapper(); 
+    
     }
 
     @Override
