@@ -21,7 +21,7 @@ public class TeamSchedulerController {
 
     private SchedulerService schedulerService;
 
-   public void setSchedulerService(SchedulerService schedulerService) {
+    public void setSchedulerService(SchedulerService schedulerService) {
         if (schedulerService == null) {
             throw new IllegalArgumentException("SchedulerService cannot be null");
         }
@@ -29,13 +29,11 @@ public class TeamSchedulerController {
         updateCalendarView();
     }
 
-  
-
-
     @FXML
     void switchToAbout() throws IOException {
         TeamSchedulerApp.setRoot("ui/About");
     }
+
     @FXML
     ListView<String> calendarListView;
 
@@ -51,23 +49,22 @@ public class TeamSchedulerController {
     @FXML
     DatePicker eventEndDatePicker;
 
-   
     public void setEventNameField(TextField eventNameField) {
         this.eventNameField = eventNameField;
     }
 
-    
-   
     public void setEventStartDatePicker(DatePicker eventStartDatePicker) {
         this.eventStartDatePicker = eventStartDatePicker;
     }
 
-   
+    public void setEventEndDatePicker(DatePicker eventEndDatePicker) {
+        this.eventEndDatePicker = eventEndDatePicker;
+    }
+
     public void setCalendarListView(ListView<String> calendarListView) {
         this.calendarListView = calendarListView;
     }
 
-   
     public void handleAddEventForTesting() throws Exception {
         handleAddEvent();
     }
@@ -75,10 +72,6 @@ public class TeamSchedulerController {
     public void handleRemoveEventForTesting() throws Exception {
         handleRemoveEvent();
     }
-    
-
-
-
 
     private void updateCalendarView() {
         if (calendarListView != null) {
@@ -113,11 +106,9 @@ public class TeamSchedulerController {
 
         try {
             schedulerService.saveEvents();
-            } 
-        catch (IOException e) {
+        } catch (IOException e) {
             showErrorAlert("Save error", "Couldnt save the events: " + e.getMessage());
-            }
-
+        }
 
         // Clear field after add
         eventNameField.clear();
@@ -137,7 +128,7 @@ public class TeamSchedulerController {
                 showErrorAlert("Save error", "Couldnt save the evetns " + e.getMessage());
             }
 
-        }   else {
+        } else {
             System.out.println("Choose an event to remove");
         }
     }
@@ -186,7 +177,7 @@ public class TeamSchedulerController {
         if (file != null) {
             try {
                 schedulerService.loadEvents(file.getAbsolutePath());
-                updateCalendarView(); 
+                updateCalendarView();
                 System.out.println("Events loaded from " + file.getAbsolutePath());
             } catch (IOException | ClassNotFoundException e) {
                 showErrorAlert("Load Error", "Couldnt load events: " + e.getMessage());
@@ -209,6 +200,3 @@ public class TeamSchedulerController {
         System.out.println(title + ": " + message);
     }
 }
-
-
-

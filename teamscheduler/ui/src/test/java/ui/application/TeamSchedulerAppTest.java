@@ -22,10 +22,17 @@ public class TeamSchedulerAppTest extends ApplicationTest {
     }
 
     @Test
-    public void testAppStarts() {
+    public void testAppStarts() throws IOException {
         assertDoesNotThrow(() -> {
-            Stage stage = new Stage();
-            new TeamSchedulerApp().start(stage);
+            interact(() -> {
+                Stage stage = new Stage();
+                try {
+                    new TeamSchedulerApp().start(stage);
+                } catch (IOException e) {
+                    fail("IOException was thrown: " + e.getMessage());
+                }
+            });
         });
     }
+
 }

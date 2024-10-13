@@ -24,7 +24,7 @@ public class AboutControllerTest {
     public void testSwitchToPrimary() {
         // Mock static TeamSchedulerApp.setRoot
         try (var mockedApp = mockStatic(TeamSchedulerApp.class)) {
-            mockedApp.when(() -> TeamSchedulerApp.setRoot(Mockito.anyString())).thenReturn(null);
+            mockedApp.when(() -> TeamSchedulerApp.setRoot(Mockito.anyString())).then(invocation -> null); // plassholder
 
             // Verifiserer at ingen unntak blir kastet
             assertDoesNotThrow(() -> controller.switchToPrimary());
