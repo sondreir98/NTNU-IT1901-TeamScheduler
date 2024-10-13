@@ -2,7 +2,8 @@ package core.models;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
-
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Event implements Serializable {
     private String eventName;
@@ -11,11 +12,16 @@ public class Event implements Serializable {
     private String description;
     private String location;
 
-     // Standardkonstruktør
+    // Default constructor
     public Event() {
     }
 
-    public Event(String eventName, LocalDateTime startDateTime, LocalDateTime endDateTime) {
+    // Constructor with parameters for JSON deserialization
+    @JsonCreator
+    public Event(
+            @JsonProperty("eventName") String eventName,
+            @JsonProperty("startDateTime") LocalDateTime startDateTime,
+            @JsonProperty("endDateTime") LocalDateTime endDateTime) {
         this.eventName = eventName;
         this.startDateTime = startDateTime;
         this.endDateTime = endDateTime;

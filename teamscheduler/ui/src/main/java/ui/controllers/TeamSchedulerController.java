@@ -35,6 +35,9 @@ public class TeamSchedulerController {
     }
 
     @FXML
+    private ListView<String> calendarListView;
+
+    @FXML
     ListView<String> calendarListView;
 
     @FXML
@@ -137,7 +140,7 @@ public class TeamSchedulerController {
     private void handleAddCalendarFromFile() throws IOException, ClassNotFoundException {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load Events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar Files", "*.dat"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar Files", "*.json"));
         File file = fileChooser.showOpenDialog(null);
 
         if (file != null) {
@@ -154,7 +157,7 @@ public class TeamSchedulerController {
     private void handleSaveEvents() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Save Events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.dat"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.json"));
         File file = fileChooser.showSaveDialog(null);
 
         if (file != null) {
@@ -171,7 +174,7 @@ public class TeamSchedulerController {
     private void handleLoadEvents() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.dat"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.json"));
         File file = fileChooser.showOpenDialog(null);
 
         if (file != null) {
