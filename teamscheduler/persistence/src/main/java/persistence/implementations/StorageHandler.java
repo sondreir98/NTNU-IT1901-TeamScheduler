@@ -15,12 +15,12 @@ public class StorageHandler implements StorageService {
     private final EventMapper eventMapper; // Add EventMapper instance
 
     public StorageHandler() {
-        this.eventMapper = new EventMapper(); // Initialize EventMapper
+        this.eventMapper = new EventMapper(); 
     }
 
     @Override
     public void saveEvents(List<Event> events, String filePath) throws IOException {
-        String json = eventMapper.toJson(events); // Use EventMapper to convert events to JSON
+        String json = EventMapper.toJson(events); // Use EventMapper to convert events to JSON
         File file = new File(filePath);
         // Write JSON to file
         java.nio.file.Files.writeString(file.toPath(), json);
@@ -38,7 +38,7 @@ public class StorageHandler implements StorageService {
             return new ArrayList<>();
         }
         String json = java.nio.file.Files.readString(file.toPath()); // Read JSON from file
-        return eventMapper.fromJson(json); // Use EventMapper to convert JSON to events
+        return EventMapper.fromJson(json); // Use EventMapper to convert JSON to events
     }
 
     @Override
