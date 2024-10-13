@@ -8,27 +8,6 @@
             "type": "java",
             "name": "TeamSchedulerApp",
             "request": "launch",
-            "mainClass": "teamscheduler.ui/ui.application.TeamSchedulerApp",
-            "projectName": "ui-module"
-        },
-        {
-            "type": "java",
-            "name": "EventMapper",
-            "request": "launch",
-            "mainClass": "teamscheduler.persistence/persistence.mappers.EventMapper",
-            "projectName": "persistence"
-        },
-        {
-            "type": "java",
-            "name": "EventMapperTest",
-            "request": "launch",
-            "mainClass": "teamscheduler.persistence/persistence.mappers.EventMapperTest",
-            "projectName": "persistence"
-        },
-        {
-            "type": "java",
-            "name": "TeamSchedulerApp",
-            "request": "launch",
             "mainClass": "teamscheduler.ui/ui.TeamSchedulerApp",
             "projectName": "ui-module"
         },
