@@ -13,15 +13,8 @@ public class SchedulerManager implements SchedulerService {
     private StorageService storageService;
 
     public SchedulerManager(StorageService storageService) {
-        this(storageService, true);
-    }
-
-    public SchedulerManager(StorageService storageService, boolean loadFromFile) {
         this.events = new ArrayList<>();
         this.storageService = storageService;
-        if (loadFromFile) {
-            loadEvents();
-        }
     }
 
     @Override
@@ -40,36 +33,25 @@ public class SchedulerManager implements SchedulerService {
     }
 
     @Override
-    public void saveEvents() throws IOException {
-        storageService.saveEvents(events);
-    }
-
-    @Override
-    public void saveEvents(String filePath) throws IOException {
-        storageService.saveEvents(events, filePath);
-    }
-
-    @Override
     public void clearEvents() {
         events.clear();
     }
 
     @Override
-    public void loadEvents() {
-        try {
-            events = storageService.loadEvents();
-        } catch (IOException e) {
-            e.printStackTrace();
-            events = new ArrayList<>();
+    public void syncWithStorage(boolean loadFromFile) {
+        if (loadFromFile) {
+            try {
+                events = storageService.loadEvents();
+            } catch (IOException e) {
+                e.printStackTrace();
+                events = new ArrayList<>();
+            }
+        } else {
+            try {
+                storageService.saveEvents(events);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
-    }
-
-    @Override
-    public void loadEvents(String filePath) throws IOException {
-        events = storageService.loadEvents(filePath);
-    }
-
-    public static void main(String[] args) {
-        System.out.println("Hello, Team Scheduler!");
     }
 }

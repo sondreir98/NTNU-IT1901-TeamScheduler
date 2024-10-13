@@ -1,18 +1,48 @@
 //teamscheduler/core/src/main/java/core/SchedulerService.java
 package core.services;
 
-import java.io.IOException;
 import java.util.List;
 
 import core.models.Event;
 
+
+ /**
+ * Service for managing events.
+ * Focuses only on adding, removing, clearing, and providing access to events.
+ * @see Event
+ * 
+ * For saving and loading events, see {@link StorageService}.
+ */
 public interface SchedulerService {
-    void addEvent(Event event);
-    void removeEvent(Event event);
+
+    /**
+     * Get the list of events
+     * @return List of events
+     */
     List<Event> getEvents();
-    void saveEvents() throws Exception;
-    void saveEvents(String filePath) throws IOException;
+
+    /**
+     * Add an event to the list of events
+     * @param event
+     */
+    void addEvent(Event event);
+
+    /**
+     * Remove an event from the list of events
+     * @param event
+     */
+    void removeEvent(Event event);
+
+    /**
+     * Clear the list of events
+     */
     void clearEvents();
-    void loadEvents() throws Exception;
-    void loadEvents(String filePath) throws IOException, ClassNotFoundException;
+
+    /**
+     * Synchronize the list of events with the storage (load/save).
+     * This method will leverage StorageService.
+     */
+    void syncWithStorage(boolean loadFromFile);
+
+  
 }
