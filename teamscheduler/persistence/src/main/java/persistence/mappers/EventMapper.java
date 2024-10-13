@@ -1,11 +1,12 @@
 package persistence.mappers;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import core.models.Event;
-//import core.services.Mapper;
-
 import java.io.IOException;
 import java.util.List;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
+import core.models.Event;
 
 /**
  * This class is currently not in use.
@@ -19,6 +20,10 @@ import java.util.List;
 public class EventMapper {
 
     private static final ObjectMapper objectMapper = new ObjectMapper();
+
+    static {
+        objectMapper.registerModule(new JavaTimeModule()); // Registrer JavaTimeModule for LocalDateTime-støtte
+    }
 
     /**
      * Converts a list of Event objects to a JSON string.

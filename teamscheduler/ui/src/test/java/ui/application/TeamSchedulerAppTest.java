@@ -1,0 +1,31 @@
+package ui.application;
+
+import java.io.IOException;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.fail;
+import org.junit.jupiter.api.Test;
+import org.testfx.framework.junit5.ApplicationTest;
+
+import javafx.stage.Stage;
+
+public class TeamSchedulerAppTest extends ApplicationTest {
+
+    @Override
+    public void start(Stage stage) throws IOException {
+        try {
+            new TeamSchedulerApp().start(stage);
+        } catch (IOException e) {
+            e.printStackTrace();
+            fail("IOException was thrown");
+        }
+    }
+
+    @Test
+    public void testAppStarts() {
+        assertDoesNotThrow(() -> {
+            Stage stage = new Stage();
+            new TeamSchedulerApp().start(stage);
+        });
+    }
+}

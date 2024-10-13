@@ -60,7 +60,7 @@
 
         
         <!-- Set to false to run tests -->
-        <skipTests>true</skipTests>
+        <skipTests>false</skipTests>
     </properties>
 
     <dependencyManagement>
@@ -144,9 +144,6 @@
                         </execution>
                     </executions>
                     <configuration>
-                        <rulesets>
-                            <ruleset>pmd-rules.xml</ruleset>
-                        </rulesets>
                         <failOnViolation>false</failOnViolation> <!-- Gir fleksibilitet, ingen build-feil -->
                     </configuration>
                 </plugin>
@@ -191,7 +188,9 @@
                         </execution>
                     </executions>
                     <configuration>
-                        <configLocation>google_checks.xml</configLocation> <!-- or a minimal custom config -->
+                        <configLocation>google_checks.xml</configLocation>
+                        
+                        <encoding>UTF-8</encoding>
                         <consoleOutput>true</consoleOutput>
                         <failOnViolation>false</failOnViolation>
                     </configuration>

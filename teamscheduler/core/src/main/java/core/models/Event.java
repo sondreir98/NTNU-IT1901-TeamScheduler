@@ -11,6 +11,10 @@ public class Event implements Serializable {
     private String description;
     private String location;
 
+     // Standardkonstruktør
+    public Event() {
+    }
+
     public Event(String eventName, LocalDateTime startDateTime, LocalDateTime endDateTime) {
         this.eventName = eventName;
         this.startDateTime = startDateTime;
