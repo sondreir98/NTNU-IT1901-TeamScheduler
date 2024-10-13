@@ -5,5 +5,5 @@ module teamscheduler.ui {
     requires javafx.fxml;
 
     opens ui.controllers to javafx.graphics, javafx.fxml;
-    // exports ui.application;?
+    exports ui.application;
 }
