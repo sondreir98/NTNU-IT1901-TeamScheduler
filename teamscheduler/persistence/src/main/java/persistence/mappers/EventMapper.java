@@ -1,49 +1,71 @@
 package persistence.mappers;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
-import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
-import core.models.Event;
-
 import java.io.IOException;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
+import core.models.Event;
+
+/**
+ * This class is currently not in use.
+ * We can use this in the future when we want to decouple the persistence layer from the core layer.
+ * 
+ * A utility class to map between Event objects and JSON strings for persistence.
+ * This class can be used to convert Event objects to JSON strings and vice versa.
+ * It uses the Jackson library to perform the conversion.
+ * 
+ */
 public class EventMapper {
 
     private static final ObjectMapper objectMapper = new ObjectMapper();
-    private static final DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm");
 
     static {
-        JavaTimeModule javaTimeModule = new JavaTimeModule();
-        javaTimeModule.addSerializer(LocalDateTime.class, new LocalDateTimeSerializer(dateTimeFormatter));
-        javaTimeModule.addDeserializer(LocalDateTime.class, new LocalDateTimeDeserializer(dateTimeFormatter));
-
-        objectMapper.registerModule(javaTimeModule);
-        objectMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+        objectMapper.registerModule(new JavaTimeModule()); // Registrer JavaTimeModule for LocalDateTime-støtte
     }
 
-    // Serialize a list of events to JSON
-    public static String toJson(List<Event> events) throws IOException {
+    /**
+     * Converts a list of Event objects to a JSON string.
+     * 
+     * @param events the list of events to convert
+     * @return the JSON representation of the events
+     * @throws IOException if conversion fails
+     */
+    public String toJson(List<Event> events) throws IOException {
         return objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(events);
     }
 
-    // Deserialize a list of events from JSON
-    public static List<Event> fromJson(String json) throws IOException {
-        return objectMapper.readValue(json,
-                objectMapper.getTypeFactory().constructCollectionType(List.class, Event.class));
+    /**
+     * Converts a JSON string to a list of Event objects.
+     * 
+     * @param json the JSON string representing events
+     * @return a list of Event objects
+     * @throws IOException if conversion fails
+     */
+    public List<Event> fromJson(String json) throws IOException {
+        return objectMapper.readValue(json, objectMapper.getTypeFactory().constructCollectionType(List.class, Event.class));
     }
 
-    // Serialize a single event to JSON
-    public static String toJson(Event event) throws IOException {
+    /**
+     * Converts a single Event object to a JSON string.
+     * 
+     * @param event the event to convert
+     * @return the JSON representation of the event
+     * @throws IOException if conversion fails
+     */
+    public String toJson(Event event) throws IOException {
         return objectMapper.writeValueAsString(event);
     }
 
-    // Deserialize a single event from JSON
-    public static Event fromJsonSingle(String json) throws IOException {
+    /**
+     * Converts a JSON string to a single Event object.
+     * 
+     * @param json the JSON string representing an event
+     * @return the Event object
+     * @throws IOException if conversion fails
+     */
+    public Event fromJsonSingle(String json) throws IOException {
         return objectMapper.readValue(json, Event.class);
     }
 }
