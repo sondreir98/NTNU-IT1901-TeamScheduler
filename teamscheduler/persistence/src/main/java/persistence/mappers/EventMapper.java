@@ -9,6 +9,11 @@ import core.models.Event;
 import java.io.IOException;
 import java.util.List;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
+import core.models.Event;
+
 /**
  * This class is currently not in use.
  * We can use this in the future when we want to decouple the persistence layer
@@ -26,7 +31,7 @@ public class EventMapper {
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
     static {
-        objectMapper.registerModule(new JavaTimeModule());
+        objectMapper.registerModule(new JavaTimeModule()); // Registrer JavaTimeModule for LocalDateTime-støtte
     }
 
     /**
