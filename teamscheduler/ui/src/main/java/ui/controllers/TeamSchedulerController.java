@@ -35,9 +35,6 @@ public class TeamSchedulerController {
     }
 
     @FXML
-    private ListView<String> calendarListView;
-
-    @FXML
     ListView<String> calendarListView;
 
     @FXML
