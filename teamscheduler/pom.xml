@@ -57,6 +57,7 @@
         <maven.surefire.plugin.version>3.1.2</maven.surefire.plugin.version>
         <maven.spotbugs.plugin.version>4.4.2.2</maven.spotbugs.plugin.version>
         <maven.jacoco.plugin.version>0.8.7</maven.jacoco.plugin.version>
+        <maven.enforcer.plugin.version>3.4.1</maven.enforcer.plugin.version>
 
         
         <!-- Set to false to run tests -->
@@ -152,7 +153,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-enforcer-plugin</artifactId>
-                    <version>3.3.0</version> <!-- Use the latest stable version -->
+                    <version>${maven.enforcer.plugin.version}</version> <!-- Use the latest stable version -->
                     <executions>
                         <execution>
                             <id>enforce-rules</id>
@@ -163,7 +164,7 @@
                                 <rules>
                                     <!-- Enforce Java version compatibility -->
                                     <requireJavaVersion>
-                                        <version>[17,18)</version>
+                                        <version>[17,21]</version>
                                     </requireJavaVersion>
                                     <!-- Check for dependency convergence -->
                                     <dependencyConvergence />
