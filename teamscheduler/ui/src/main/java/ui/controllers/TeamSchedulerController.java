@@ -11,11 +11,14 @@ import core.models.Event;
 import core.services.SchedulerService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import ui.application.TeamSchedulerApp;
+import ui.utils.QuarterHourProvider;
+import ui.validators.UiValidator;
 
 public class TeamSchedulerController {
 
@@ -30,15 +33,19 @@ public class TeamSchedulerController {
     }
 
     @FXML
+    public void initialize() {
+        QuarterHourProvider.populateComboBoxes(eventStartTimeComboBox, eventEndTimeComboBox);
+        updateCalendarView();
+    }
+
+    @FXML
     void switchToAbout() throws IOException {
         TeamSchedulerApp.setRoot("ui/About");
     }
 
     @FXML
-    private ListView<String> calendarListView;
+    public ListView<String> calendarListView;
 
-    @FXML
-    ListView<String> calendarListView;
 
     @FXML
     Button findMeetingButton;
@@ -51,7 +58,15 @@ public class TeamSchedulerController {
 
     @FXML
     DatePicker eventEndDatePicker;
+   
+    @FXML
+    ComboBox<String> eventStartTimeComboBox;
+   
+    @FXML
+    ComboBox<String> eventEndTimeComboBox;
 
+
+    // Getters and setters for testing
     public void setEventNameField(TextField eventNameField) {
         this.eventNameField = eventNameField;
     }
@@ -99,10 +114,23 @@ public class TeamSchedulerController {
         }
 
         // Convert localdate to localdatetime
-        LocalDateTime startDateTime = startDate.atStartOfDay();
-        LocalDateTime endDateTime = endDate.atStartOfDay();
+        LocalDateTime startDateTime = eventStartTimeComboBox.getValue() != null
+                ? LocalDateTime.of(startDate, LocalDateTime.parse(eventStartTimeComboBox.getValue()).toLocalTime())
+                : startDate.atStartOfDay();
 
-        // adding
+        LocalDateTime endDateTime = eventEndTimeComboBox.getValue() != null
+                ? LocalDateTime.of(endDate, LocalDateTime.parse(eventEndTimeComboBox.getValue()).toLocalTime())
+                : endDate.atStartOfDay();
+
+        try {
+            UiValidator.validateEventTimes(startDateTime, endDateTime);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            System.out.println("Please select an end time at least 15 minutes after the start time.");
+            return;
+        }
+
+        
         Event newEvent = new Event(eventName, startDateTime, endDateTime);
         schedulerService.addEvent(newEvent);
         updateCalendarView();
@@ -201,5 +229,9 @@ public class TeamSchedulerController {
 
     private void showErrorAlert(String title, String message) {
         System.out.println(title + ": " + message);
+    }
+
+    public ListView<String> getCalendarListView() {
+        return calendarListView;
     }
 }

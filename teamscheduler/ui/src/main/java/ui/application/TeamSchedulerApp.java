@@ -35,7 +35,8 @@ public class TeamSchedulerApp extends Application {
         TeamSchedulerController controller = loader.getController();
         controller.setSchedulerService(scheduler); // Pass domain logic to controller
 
-        
+
+
         scene = new Scene(root);
         primaryStage.setScene(scene);
         primaryStage.setTitle("Team Scheduler");

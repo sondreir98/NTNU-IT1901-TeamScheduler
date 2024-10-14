@@ -22,8 +22,16 @@
       <HBox spacing="10.0">
          <children>
             <TextField fx:id="eventNameField" promptText="Event Name"/>
+            
             <DatePicker fx:id="eventStartDatePicker" promptText="Start Date"/>
+            <ComboBox fx:id="eventStartTimeComboBox" layoutX="20" layoutY="60">
+             
+            <!-- Event start date and start time options on the form: LocalDate (yyyy-mm-dd) and LocalTime (hh:mm) -->
             <DatePicker fx:id="eventEndDatePicker" promptText="End Date"/>
+            <ComboBox fx:id="eventEndTimeComboBox" layoutX="20" layoutY="60">
+         
+            </ComboBox>
+            <!-- Event end date and end time options on the form: LocalDate (yyyy-mm-dd) and LocalTime (hh:mm) -->
             <Button text="Add Event" onAction="#handleAddEvent"/>
             <Button text="Remove Selected Event" onAction="#handleRemoveEvent"/>
          </children>
