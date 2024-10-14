@@ -104,4 +104,5 @@ class EventTest {
         event.setLocation(null);
         assertNull(event.getLocation(), "Location should be null after setting it to null.");
     }
+
 }

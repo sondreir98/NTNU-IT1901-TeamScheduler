@@ -16,7 +16,7 @@ public class EventMapperTest {
     public void testToJsonSingleEvent() throws IOException {
         // Arrange
         Event event = new Event("Meeting", LocalDateTime.of(2024, 10, 13, 14, 0),
-                LocalDateTime.of(2024, 10, 13, 15, 0));
+                LocalDateTime.of(2024, 10, 13, 15, 15));
         event.setDescription("Team Meeting");
         event.setLocation("Office");
 
@@ -26,7 +26,7 @@ public class EventMapperTest {
         // Assert
         assertTrue(json.contains("Meeting"));
         assertTrue(json.contains("2024-10-13T14:00"));
-        assertTrue(json.contains("2024-10-13T15:00"));
+        assertTrue(json.contains("2024-10-13T15:15"));
         assertTrue(json.contains("Team Meeting"));
         assertTrue(json.contains("Office"));
     }
@@ -38,7 +38,7 @@ public class EventMapperTest {
         {
           "eventName": "Meeting",
           "startDateTime": "2024-10-13T14:00",
-          "endDateTime": "2024-10-13T15:00",
+          "endDateTime": "2024-10-13T15:15",
           "description": "Team Meeting",
           "location": "Office"
         }
@@ -50,7 +50,7 @@ public class EventMapperTest {
         // Assert
         assertEquals("Meeting", event.getEventName());
         assertEquals(LocalDateTime.of(2024, 10, 13, 14, 0), event.getStartDateTime());
-        assertEquals(LocalDateTime.of(2024, 10, 13, 15, 0), event.getEndDateTime());
+        assertEquals(LocalDateTime.of(2024, 10, 13, 15, 15), event.getEndDateTime());
         assertEquals("Team Meeting", event.getDescription());
         assertEquals("Office", event.getLocation());
     }
@@ -87,15 +87,15 @@ public class EventMapperTest {
         [
           {
             "eventName": "Meeting",
-            "startDateTime": "2024-10-13T14:00:00",
-            "endDateTime": "2024-10-13T15:00:00",
+            "startDateTime": "2024-10-13T14:00",
+            "endDateTime": "2024-10-13T15:00",
             "description": "Team Meeting",
             "location": "Office"
           },
           {
             "eventName": "Workshop",
-            "startDateTime": "2024-10-14T10:00:00",
-            "endDateTime": "2024-10-14T12:00:00",
+            "startDateTime": "2024-10-14T10:00",
+            "endDateTime": "2024-10-14T12:00",
             "description": "Skill Workshop",
             "location": "Conference Room"
           }
@@ -122,6 +122,7 @@ public class EventMapperTest {
         assertEquals("Skill Workshop", event2.getDescription());
         assertEquals("Conference Room", event2.getLocation());
     }
+
 
     
 }
