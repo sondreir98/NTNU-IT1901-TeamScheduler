@@ -29,8 +29,6 @@ teamscheduler/
 │   │   │   │       ├── services/
 │   │   │   │       │   ├── SchedulerService.java
 │   │   │   │       │   └── StorageService.java
-│   │   │   │       ├── utils/
-│   │   │   │       └── validators/
 │   │   └── test/
 │   │       └── java/
 │   │           └── core/
@@ -60,13 +58,9 @@ teamscheduler/
 │   │   │   │   └── ui/
 │   │   │   │       ├── application/
 │   │   │   │       │   └── TeamSchedulerApp.java
-│   │   │   │       ├── controllers/
-│   │   │   │       │   ├── AboutController.java
-│   │   │   │       │   └── TeamSchedulerController.java
-│   │   │   │       ├── utils/
-│   │   │   │       │   └── QuarterHourProvider.java
-│   │   │   │       └── validators/
-│   │   │   │           └── UiValidator.java
+│   │   │   │       └── controllers/
+│   │   │   │           ├── AboutController.java
+│   │   │   │           └── TeamSchedulerController.java
 │   │   └── test/
 │   │       └── java/
 │   │           └── ui/
@@ -195,7 +189,6 @@ The core module encapsulates the essential business logic and models of the appl
     SchedulerService.java: Handles scheduling-related logic, such as finding available times in multiple calendars.
     StorageService.java: Provides an interface for saving and loading event-related data, abstracting away persistence specifics.
     Event.java: Represents the core model of the application (an event with properties like name, time, and description).
-    Validators and Utils: Offer utility functions and validation logic to ensure that business rules are followed.
 
 2. Persistence Layer (Data Storage)
 
@@ -209,8 +202,7 @@ The persistence module handles all aspects of saving and loading data, using Jac
 The ui module is responsible for the JavaFX-based user interface. It interacts with the core layer through SchedulerManager to perform business operations.
 
     TeamSchedulerApp.java: The main entry point for the JavaFX application.
-    Controllers: Handle the interaction between the UI and the business logic. The controllers communicate with SchedulerManager to perform tasks such as scheduling events or loading existing ones.
-    QuarterHourProvider.java: Utility class for providing quarter-hour time intervals in UI elements.
+    Controllers: Handle the interaction between the UI and the business logic. The controllers communicate with SchedulerManager to perform tasks such as creating events or loading existing ones.
 
 Interaction Between Layers
 
