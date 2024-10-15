@@ -10,8 +10,8 @@ Each event in the JSON file is represented as an object with the following field
 [
   {
     "eventName": "exampleEvent",
-    "startDateTime": [2024, 10, 8, 0, 0],
-    "endDateTime": [2024, 10, 10, 0, 0],
+    "startDateTime": "2024-10-13T00:00:00",
+    "endDateTime": "2024-10-17T00:00:00",
     "description": null,
     "location": null
   }
@@ -21,8 +21,8 @@ Each event in the JSON file is represented as an object with the following field
 ## Field Descriptions
 
 - eventName: A string representing the name of the event. This field is mandatory.
-- startDateTime: An array representing the start date and time of the event, formatted as ´[year, month, day, hour, minute]´. This field is mandatory.
-- endDateTime: An array representing the end date and time of the event, formatted as ´[year, month, day, hour, minute]´. This field is mandatory.
+- startDateTime: Using the ISO 8601 standard and representing the start date and time of the event, formatted as `YYYY-MM-DDTHH:MM:SS`. This field is mandatory.
+- endDateTime: Using the ISO 8601 standard and representing the start date and time of the event, formatted as `YYYY-MM-DDTHH:MM:SS`. This field is mandatory.
 - description: A string providing additional details about the event. This field is optional and can be `null`.
 - location: A string indicating where the event will take place. This field is optional and can also be `null`.
 
