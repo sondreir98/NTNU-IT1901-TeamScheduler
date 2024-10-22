@@ -7,6 +7,7 @@ module teamscheduler.ui {
     exports ui.application;
     exports ui.controllers;
 
-    opens ui.controllers to javafx.graphics, javafx.fxml;
-
+    opens ui.controllers to
+            javafx.graphics,
+            javafx.fxml;
 }

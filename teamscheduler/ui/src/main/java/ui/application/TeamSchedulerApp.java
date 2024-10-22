@@ -1,41 +1,36 @@
+/* (C)2024 */
 package ui.application;
 
+import core.managers.SchedulerManager;
+import core.services.SchedulerService;
+import core.services.StorageService;
 import java.io.IOException;
-
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-
-import core.managers.SchedulerManager;
-import core.services.SchedulerService;
-import core.services.StorageService;
 import persistence.implementations.StorageHandler;
 import ui.controllers.TeamSchedulerController;
 
-
-/**
- * JavaFX App
- */
+/** JavaFX App */
 public class TeamSchedulerApp extends Application {
 
     private static Scene scene;
-    private static SchedulerService scheduler; // Domenelogikk 
+    private static SchedulerService scheduler; // Domenelogikk
 
     @Override
     public void start(Stage primaryStage) throws IOException {
         StorageService storageService = new StorageHandler();
         scheduler = new SchedulerManager(storageService);
-        
+
         // Set up the FXMLLoader and inject the domain logic into the controller
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/ui/TeamScheduler.fxml"));
         Parent root = loader.load();
-        
+
         TeamSchedulerController controller = loader.getController();
         controller.setSchedulerService(scheduler); // Pass domain logic to controller
 
-        
         scene = new Scene(root);
         primaryStage.setScene(scene);
         primaryStage.setTitle("Team Scheduler");
@@ -47,7 +42,8 @@ public class TeamSchedulerApp extends Application {
     }
 
     private static Parent loadFXML(String fxml) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(TeamSchedulerApp.class.getResource("/ui/" + fxml + ".fxml"));
+        FXMLLoader fxmlLoader =
+                new FXMLLoader(TeamSchedulerApp.class.getResource("/ui/" + fxml + ".fxml"));
         return fxmlLoader.load();
     }
 

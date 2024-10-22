@@ -1,12 +1,12 @@
+/* (C)2024 */
 package core.managers;
 
+import core.models.Event;
+import core.services.SchedulerService;
+import core.services.StorageService;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
-import core.services.SchedulerService;
-import core.services.StorageService;
-import core.models.Event;
 
 public class SchedulerManager implements SchedulerService {
     private List<Event> events;

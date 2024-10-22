@@ -4,6 +4,7 @@
     "http://checkstyle.sourceforge.net/dtds/configuration_1_3.dtd">
 <module name="Checker">
     <module name="TreeWalker">
+        <property name="config" value="google_checks.xml"/>
         <!-- Kun enkle regler, fjernet indentering og linjelengde -->
         <module name="WhitespaceAfter"/>
         <module name="WhitespaceAround"/>

@@ -52,11 +52,11 @@
         
         <!-- Plugin versions -->
         <maven.compiler.plugin.version>3.8.1</maven.compiler.plugin.version>
-        <maven.pmd.plugin.version>3.14.0</maven.pmd.plugin.version>
-        <maven.checkstyle.plugin.version>3.1.2</maven.checkstyle.plugin.version>
+        <maven.pmd.plugin.version>3.15.0</maven.pmd.plugin.version>
         <maven.surefire.plugin.version>3.1.2</maven.surefire.plugin.version>
         <maven.spotbugs.plugin.version>4.4.2.2</maven.spotbugs.plugin.version>
         <maven.jacoco.plugin.version>0.8.7</maven.jacoco.plugin.version>
+        <maven.checkstyle.plugin.version>3.5.0</maven.checkstyle.plugin.version>
 
         
         <!-- Set to false to run tests -->
@@ -90,8 +90,8 @@
                 <version>${junit.version}</version>
                 <scope>test</scope>
             </dependency>
-            <!-- Mockito -->
-                    
+
+            <!-- Mockito -->        
             <!-- https://mvnrepository.com/artifact/org.mockito/mockito-core -->
             <dependency>
                 <groupId>org.mockito</groupId>
@@ -123,7 +123,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>${maven.surefire.plugin.version}</version>
+                    <version>3.5.0</version>
                     <configuration>
                         <skipTests>${skipTests}</skipTests>
                     </configuration>
@@ -134,7 +134,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-pmd-plugin</artifactId>
-                    <version>${maven.pmd.plugin.version}</version>
+                    <version>3.25.0</version>
                     <executions>
                         <execution>
                             <phase>validate</phase>
@@ -152,7 +152,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-enforcer-plugin</artifactId>
-                    <version>3.3.0</version> <!-- Use the latest stable version -->
+                    <version>3.5.0</version> <!-- Use the latest stable version -->
                     <executions>
                         <execution>
                             <id>enforce-rules</id>
@@ -178,7 +178,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-checkstyle-plugin</artifactId>
-                    <version>${maven.checkstyle.plugin.version}</version>
+                    <version>3.5.0</version>
                     <executions>
                         <execution>
                             <phase>validate</phase>
@@ -233,6 +233,60 @@
                             <goals>
                                 <goal>report</goal>
                             </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+
+                <plugin>
+                    <groupId>com.diffplug.spotless</groupId>
+                    <artifactId>spotless-maven-plugin</artifactId>
+                    <version>2.43.0</version>
+                    <configuration>
+                        <!-- optional: limit format enforcement to just the files changed by this feature branch -->
+                        
+                        <formats>
+                        <!-- you can define as many formats as you want, each is independent -->
+                            <format>
+                                <!-- define the files to apply to -->
+                                <includes>
+                                    <include>.gitattributes</include>
+                                    <include>.gitignore</include>
+                                </includes>
+                                <!-- define the steps to apply to those files -->
+                                <trimTrailingWhitespace/>
+                                <endWithNewline/>
+                                <indent>
+                                    <tabs>true</tabs>
+                                    <spacesPerTab>4</spacesPerTab>
+                                </indent>
+                            </format>
+                        </formats>
+                        <!-- define a language-specific format -->
+                        <java>
+                        <!-- no need to specify files, inferred automatically, but you can if you want -->
+
+                        <!-- apply a specific flavor of google-java-format and reflow long strings -->
+                        <googleJavaFormat>
+                            <version>1.17.0</version>
+                            <style>AOSP</style>
+                            <reflowLongStrings>true</reflowLongStrings>
+                        </googleJavaFormat>
+
+                        <!-- make sure every file has the following copyright header.
+                            optionally, Spotless can set copyright years by digging
+                            through git history (see "license" section below) -->
+                        <licenseHeader>
+                            <content>/* (C)$YEAR */</content>  <!-- or <file>${project.basedir}/license-header</file> -->
+                        </licenseHeader>
+                        </java>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <goals>
+                            <goal>check</goal>
+                            <goal>apply</goal>
+                            </goals>
+                            <phase>compile</phase>
                         </execution>
                     </executions>
                 </plugin>

@@ -1,14 +1,12 @@
-/*team-scheduler/ui/src/main/java/org/teamscheduler/PrimaryController.java */
-
+/* (C)2024 */
 package ui.controllers;
 
+import core.models.Event;
+import core.services.SchedulerService;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-
-import core.models.Event;
-import core.services.SchedulerService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
@@ -34,20 +32,15 @@ public class TeamSchedulerController {
         TeamSchedulerApp.setRoot("ui/About");
     }
 
-    @FXML
-    ListView<String> calendarListView;
+    @FXML ListView<String> calendarListView;
 
-    @FXML
-    Button findMeetingButton;
+    @FXML Button findMeetingButton;
 
-    @FXML
-    TextField eventNameField;
+    @FXML TextField eventNameField;
 
-    @FXML
-    DatePicker eventStartDatePicker;
+    @FXML DatePicker eventStartDatePicker;
 
-    @FXML
-    DatePicker eventEndDatePicker;
+    @FXML DatePicker eventEndDatePicker;
 
     public void setEventNameField(TextField eventNameField) {
         this.eventNameField = eventNameField;
@@ -137,7 +130,9 @@ public class TeamSchedulerController {
     private void handleAddCalendarFromFile() throws IOException, ClassNotFoundException {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load Events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar Files", "*.json"));
+        fileChooser
+                .getExtensionFilters()
+                .add(new FileChooser.ExtensionFilter("Calendar Files", "*.json"));
         File file = fileChooser.showOpenDialog(null);
 
         if (file != null) {
@@ -154,7 +149,9 @@ public class TeamSchedulerController {
     private void handleSaveEvents() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Save Events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.json"));
+        fileChooser
+                .getExtensionFilters()
+                .add(new FileChooser.ExtensionFilter("Calendar files", "*.json"));
         File file = fileChooser.showSaveDialog(null);
 
         if (file != null) {
@@ -171,7 +168,9 @@ public class TeamSchedulerController {
     private void handleLoadEvents() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load events");
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.json"));
+        fileChooser
+                .getExtensionFilters()
+                .add(new FileChooser.ExtensionFilter("Calendar files", "*.json"));
         File file = fileChooser.showOpenDialog(null);
 
         if (file != null) {

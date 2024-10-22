@@ -1,7 +1,7 @@
+/* (C)2024 */
 package ui.controllers;
 
 import java.io.IOException;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import ui.application.TeamSchedulerApp;
@@ -13,14 +13,9 @@ public class AboutController {
         TeamSchedulerApp.setRoot("ui/TeamScheduler");
     }
 
-     @FXML
-    public TextField eventNameField;
-
+    @FXML public TextField eventNameField;
 
     public void setEventNameField(TextField eventNameField) {
         this.eventNameField = eventNameField;
     }
-
 }
-
-

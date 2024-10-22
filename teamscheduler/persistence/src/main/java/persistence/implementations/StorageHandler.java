@@ -1,12 +1,12 @@
+/* (C)2024 */
 package persistence.implementations;
 
+import core.models.Event;
+import core.services.StorageService;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
-import core.models.Event;
-import core.services.StorageService;
 import persistence.mappers.EventMapper;
 
 public class StorageHandler implements StorageService {

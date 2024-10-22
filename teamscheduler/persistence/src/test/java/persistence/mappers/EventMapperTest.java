@@ -1,13 +1,14 @@
+/* (C)2024 */
 package persistence.mappers;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import core.models.Event;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import core.models.Event;
 
 public class EventMapperTest {
 
@@ -20,7 +21,11 @@ public class EventMapperTest {
 
     @Test
     public void testToJsonAndFromJsonSingleEvent() throws IOException {
-        Event event = new Event("Meeting", LocalDateTime.of(2024, 10, 20, 10, 0), LocalDateTime.of(2024, 10, 20, 12, 0));
+        Event event =
+                new Event(
+                        "Meeting",
+                        LocalDateTime.of(2024, 10, 20, 10, 0),
+                        LocalDateTime.of(2024, 10, 20, 12, 0));
 
         String json = eventMapper.toJson(event);
         Event deserializedEvent = eventMapper.fromJsonSingle(json);
@@ -30,9 +35,12 @@ public class EventMapperTest {
 
     @Test
     public void testToJsonAndFromJsonList() throws IOException {
-        List<Event> events = List.of(
-            new Event("Meeting", LocalDateTime.of(2024, 10, 20, 10, 0), LocalDateTime.of(2024, 10, 20, 12, 0))
-        );
+        List<Event> events =
+                List.of(
+                        new Event(
+                                "Meeting",
+                                LocalDateTime.of(2024, 10, 20, 10, 0),
+                                LocalDateTime.of(2024, 10, 20, 12, 0)));
 
         String json = eventMapper.toJson(events);
         List<Event> deserializedEvents = eventMapper.fromJson(json);

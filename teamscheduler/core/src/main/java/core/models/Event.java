@@ -1,9 +1,10 @@
+/* (C)2024 */
 package core.models;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.io.Serializable;
+import java.time.LocalDateTime;
 
 public class Event implements Serializable {
     private String eventName;
@@ -13,8 +14,7 @@ public class Event implements Serializable {
     private String location;
 
     // Default constructor
-    public Event() {
-    }
+    public Event() {}
 
     // Constructor with parameters for JSON deserialization
     @JsonCreator
@@ -70,12 +70,20 @@ public class Event implements Serializable {
 
     @Override
     public String toString() {
-        return "Event{" +
-                "eventName='" + eventName + '\'' +
-                ", startDateTime=" + startDateTime +
-                ", endDateTime=" + endDateTime +
-                ", description='" + description + '\'' +
-                ", location='" + location + '\'' +
-                '}';
+        return "Event{"
+                + "eventName='"
+                + eventName
+                + '\''
+                + ", startDateTime="
+                + startDateTime
+                + ", endDateTime="
+                + endDateTime
+                + ", description='"
+                + description
+                + '\''
+                + ", location='"
+                + location
+                + '\''
+                + '}';
     }
 }

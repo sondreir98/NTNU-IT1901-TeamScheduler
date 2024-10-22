@@ -1,9 +1,9 @@
+/* (C)2024 */
 package core.models;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDateTime;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,10 +26,18 @@ class EventTest {
 
     @Test
     void testConstructorAndGetters() {
-        assertEquals(eventName, event.getEventName(), "Event name should match the constructor parameter.");
-        assertEquals(startDateTime, event.getStartDateTime(),
+        assertEquals(
+                eventName,
+                event.getEventName(),
+                "Event name should match the constructor parameter.");
+        assertEquals(
+                startDateTime,
+                event.getStartDateTime(),
                 "Start date/time should match the constructor parameter.");
-        assertEquals(endDateTime, event.getEndDateTime(), "End date/time should match the constructor parameter.");
+        assertEquals(
+                endDateTime,
+                event.getEndDateTime(),
+                "End date/time should match the constructor parameter.");
 
         assertNull(event.getDescription(), "Description should be null initially.");
         assertNull(event.getLocation(), "Location should be null initially.");
@@ -50,7 +58,8 @@ class EventTest {
 
         // Corrected assertion for event name
         assertEquals("Updated IP1 Meeting", event.getEventName(), "Event name should be updated.");
-        assertEquals(newStartDateTime, event.getStartDateTime(), "Start date/time should be updated.");
+        assertEquals(
+                newStartDateTime, event.getStartDateTime(), "Start date/time should be updated.");
         assertEquals(newEndDateTime, event.getEndDateTime(), "End date/time should be updated.");
         assertEquals(description, event.getDescription(), "Description should be updated.");
         assertEquals(location, event.getLocation(), "Location should be updated.");
@@ -63,15 +72,26 @@ class EventTest {
         event.setDescription(updatedDescription);
         event.setLocation(updatedLocation);
 
-        String expectedString = "Event{" +
-                "eventName='" + event.getEventName() + '\'' +
-                ", startDateTime=" + event.getStartDateTime() +
-                ", endDateTime=" + event.getEndDateTime() +
-                ", description='" + updatedDescription + '\'' +
-                ", location='" + updatedLocation + '\'' +
-                '}';
+        String expectedString =
+                "Event{"
+                        + "eventName='"
+                        + event.getEventName()
+                        + '\''
+                        + ", startDateTime="
+                        + event.getStartDateTime()
+                        + ", endDateTime="
+                        + event.getEndDateTime()
+                        + ", description='"
+                        + updatedDescription
+                        + '\''
+                        + ", location='"
+                        + updatedLocation
+                        + '\''
+                        + '}';
 
-        assertEquals(expectedString, event.toString(),
+        assertEquals(
+                expectedString,
+                event.toString(),
                 "toString method should return the correct string representation.");
     }
 
@@ -84,13 +104,16 @@ class EventTest {
     @Test
     void testSetStartDateTimeNull() {
         event.setStartDateTime(null);
-        assertNull(event.getStartDateTime(), "Start date/time should be null after setting it to null.");
+        assertNull(
+                event.getStartDateTime(),
+                "Start date/time should be null after setting it to null.");
     }
 
     @Test
     void testSetEndDateTimeNull() {
         event.setEndDateTime(null);
-        assertNull(event.getEndDateTime(), "End date/time should be null after setting it to null.");
+        assertNull(
+                event.getEndDateTime(), "End date/time should be null after setting it to null.");
     }
 
     @Test
