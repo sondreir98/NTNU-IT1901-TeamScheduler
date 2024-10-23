@@ -28,7 +28,7 @@ public class TeamSchedulerController {
     }
 
     @FXML
-    void switchToAbout() throws IOException {
+            void switchToAbout() throws IOException {
         TeamSchedulerApp.setRoot("ui/About");
     }
 
