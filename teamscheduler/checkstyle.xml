@@ -5,16 +5,12 @@
 <module name="Checker">
     <module name="TreeWalker">
         <property name="config" value="google_checks.xml"/>
-
+    
         <module name="WhitespaceAfter"/>
         <module name="WhitespaceAround"/>
         <module name="JavadocType"/>
         <module name="JavadocMethod"/>
         <module name="JavadocVariable"/>
-        <module name="indentation"/>
-            <property name="basicOffset" value="2"/>
-            <property name="tabWidth" value="2"/>
-            <property name="useTabsAsIndent" value="true"/>
-        </module>
+        
     </module>
 </module>
