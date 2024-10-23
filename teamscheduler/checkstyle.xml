@@ -11,5 +11,9 @@
         <module name="JavadocType"/>
         <module name="JavadocMethod"/>
         <module name="JavadocVariable"/>
+        <module name="indentation"/>
+            <property name="basicOffset" value="2"/>
+            <property name="tabWidth" value="2"/>
+        </module>
     </module>
 </module>

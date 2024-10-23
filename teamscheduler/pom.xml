@@ -249,15 +249,15 @@
                             <format>
                                 <!-- define the files to apply to -->
                                 <includes>
-                                    <include>.gitattributes</include>
-                                    <include>.gitignore</include>
+                                    <include>src/*/java/**/*.java</include>
                                 </includes>
                                 <!-- define the steps to apply to those files -->
                                 <trimTrailingWhitespace/>
                                 <endWithNewline/>
                                 <indent>
-                                    <tabs>true</tabs>
-                                    <spacesPerTab>4</spacesPerTab>
+                                    <tabs>false</tabs>
+                                    <spaces>true</spaces>
+                                    <spacesPerTab>2</spacesPerTab>
                                 </indent>
                             </format>
                         </formats>
