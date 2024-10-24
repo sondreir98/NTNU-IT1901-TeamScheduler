@@ -12,7 +12,7 @@ The project is contained within the `teamscheduler` directory inside the reposit
 
 
 ### Folder Structure:
-For further details about the architecture, see [Layered Architecture Overview] later in this document.
+For further details about the architecture, see [Layered Architecture Overview](#layered-architecture-overview) later in this document, or see [Architecture Documentation](./teamscheduler/architecture.md) section in the teamscheduler directory.
 
 ```
 teamscheduler/
