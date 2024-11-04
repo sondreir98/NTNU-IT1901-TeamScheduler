@@ -6,7 +6,7 @@
     <artifactId>teamscheduler</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>team-scheduler</name>
-    <description>A tool to find time available times in multible calendars</description>
+    <description>A tool to find time available times in multiple calendars</description>
     <packaging>pom</packaging>
 
     <developers>
@@ -33,9 +33,9 @@
     </scm>
 
     <modules>
-        <module>core</module>
-        <module>ui</module>
-        <module>persistence</module>
+        <module>team-scheduler-domain</module>
+        <module>team-scheduler-ui</module>
+        <module>team-scheduler-persistence</module>
     </modules>
 
     <properties>
@@ -46,7 +46,7 @@
         <javafx.version>17.0.12</javafx.version>
         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
 
-        <!-- For core dependencies: prev 5.8.1 -->
+        <!-- For domain dependencies: prev 5.8.1 -->
         <junit.version>5.10.0</junit.version>
         <mockito.version>5.14.1</mockito.version>
         
