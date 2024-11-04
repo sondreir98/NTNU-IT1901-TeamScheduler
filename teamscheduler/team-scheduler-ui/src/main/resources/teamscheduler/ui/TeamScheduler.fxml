@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<VBox alignment="CENTER" spacing="10.0" 
+   xmlns="http://javafx.com/javafx/8.0.171" 
+   xmlns:fx="http://javafx.com/fxml/1" 
+   fx:controller="teamscheduler.ui.controllers.TeamSchedulerController"
+>
+
+   <children>
+      <Label text="Calendar Management" />
+      
+      <!-- legge til event form-->
+      <HBox spacing="10.0">
+         <children>
+            <TextField fx:id="eventNameField" promptText="Event Name"/>
+            <DatePicker fx:id="eventStartDatePicker" promptText="Start Date"/>
+            <DatePicker fx:id="eventEndDatePicker" promptText="End Date"/>
+            <Button text="Add Event" onAction="#handleAddEvent"/>
+            <Button text="Remove Selected Event" onAction="#handleRemoveEvent"/>
+         </children>
+      </HBox>
+
+      <!-- ListView som viser events -->
+      <ListView fx:id="calendarListView" prefHeight="200.0" prefWidth="400.0"/>
+
+      <!-- filhandling -->
+      <HBox spacing="10.0">
+         <children>
+            <Button text="Save Events to File" onAction="#handleSaveEvents"/>
+            <Button text="Load Events from File" onAction="#handleLoadEvents"/>
+            <Button text="Clear Events" onAction="#handleClearEvents"/>
+         </children>
+      </HBox>
+      
+      <!-- bytt til secondary-->
+      <Button fx:id="primaryButton" text="Switch to Secondary" onAction="#switchToAbout"/>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+   </padding>
+</VBox>
