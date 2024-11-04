@@ -16,13 +16,13 @@
     <packaging>jar</packaging>
     <name>ui-module</name>
 
-    
+
     <properties>
         <javafx.version>17.0.12</javafx.version>
         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
     </properties>
 
-    <dependencies>    
+    <dependencies>
         <!-- domain dependency -->
         <dependency>
             <groupId>jesobi</groupId>
@@ -119,7 +119,7 @@
             </plugin>
 
             <!-- Compiler Plugin -->
-            
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -129,7 +129,8 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <argLine>
-                        --add-opens teamscheduler.ui.application/ui=ALL-UNNAMED --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
+                        --add-opens teamscheduler.ui.application/ui=ALL-UNNAMED --add-exports
+                        javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
                     </argLine>
                 </configuration>
             </plugin>

@@ -1,13 +1,13 @@
 package teamscheduler.ui.controllers;
 
+import javafx.scene.control.TextField;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import teamscheduler.ui.application.TeamSchedulerApp;
-import javafx.scene.control.TextField;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.mockStatic;
 
 public class AboutControllerTest {

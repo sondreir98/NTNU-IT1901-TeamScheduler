@@ -2,20 +2,20 @@
 
 package teamscheduler.ui.controllers;
 
-import java.io.File;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-
-import teamscheduler.domain.models.Event;
-import teamscheduler.domain.services.SchedulerService;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
+import teamscheduler.domain.models.Event;
+import teamscheduler.domain.services.SchedulerService;
 import teamscheduler.ui.application.TeamSchedulerApp;
+
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class TeamSchedulerController {
 

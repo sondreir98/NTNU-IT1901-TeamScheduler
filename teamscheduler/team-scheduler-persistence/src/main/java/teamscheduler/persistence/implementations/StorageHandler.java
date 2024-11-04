@@ -1,4 +1,4 @@
-package persistence.implementations;
+package teamscheduler.persistence.implementations;
 
 import java.io.File;
 import java.io.IOException;
@@ -7,7 +7,7 @@ import java.util.List;
 
 import teamscheduler.domain.models.Event;
 import teamscheduler.domain.services.StorageService;
-import persistence.mappers.EventMapper;
+import teamscheduler.persistence.mappers.EventMapper;
 
 public class StorageHandler implements StorageService {
 

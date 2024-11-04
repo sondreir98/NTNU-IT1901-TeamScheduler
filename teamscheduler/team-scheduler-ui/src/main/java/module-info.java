@@ -1,5 +1,5 @@
 module teamscheduler.ui {
-    requires teamscheduler.core;
+    requires teamscheduler.domain;
     requires teamscheduler.persistence;
     requires javafx.controls;
     requires javafx.fxml;

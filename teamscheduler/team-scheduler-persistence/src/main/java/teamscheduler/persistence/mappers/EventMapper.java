@@ -1,4 +1,4 @@
-package persistence.mappers;
+package teamscheduler.persistence.mappers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
