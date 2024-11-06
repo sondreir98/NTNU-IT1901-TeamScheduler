@@ -9,7 +9,6 @@
         <version>0.0.1-SNAPSHOT</version>
     </parent>
 
-    <groupId>jesobi</groupId>
     <artifactId>persistence-module</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
@@ -23,7 +22,7 @@
         <!-- domain dependency -->
         <dependency>
             <groupId>jesobi</groupId>
-            <artifactId>core-module</artifactId>
+            <artifactId>domain-module</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
 

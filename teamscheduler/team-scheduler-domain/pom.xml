@@ -10,9 +10,8 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <groupId>jesobi</groupId>
-    <artifactId>core-module</artifactId>
-    <name>core-module</name>
+    <artifactId>domain-module</artifactId>
+    <name>domain-module</name>
     <packaging>jar</packaging>
     
 
