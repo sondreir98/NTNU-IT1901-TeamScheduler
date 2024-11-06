@@ -34,8 +34,8 @@
 
     <modules>
         <module>team-scheduler-domain</module>
-        <module>team-scheduler-ui</module>
         <module>team-scheduler-persistence</module>
+        <module>team-scheduler-ui</module>
     </modules>
 
     <properties>

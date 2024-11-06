@@ -11,8 +11,8 @@
     </parent>
 
     <groupId>jesobi</groupId>
-    <artifactId>core-module</artifactId>
-    <name>core-module</name>
+    <artifactId>teamscheduler.domain</artifactId>
+    <name>team-scheduler-domain</name>
     <packaging>jar</packaging>
     
 

@@ -10,10 +10,10 @@
     </parent>
 
     <groupId>jesobi</groupId>
-    <artifactId>persistence-module</artifactId>
+    <artifactId>teamscheduler.persistence</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
-    <name>persistence-module</name>
+    <name>team-scheduler-persistence</name>
 
     <properties>
         
@@ -23,7 +23,7 @@
         <!-- domain dependency -->
         <dependency>
             <groupId>jesobi</groupId>
-            <artifactId>core-module</artifactId>
+            <artifactId>teamscheduler.domain</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
