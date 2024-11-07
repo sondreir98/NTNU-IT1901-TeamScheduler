@@ -23,11 +23,12 @@
     </properties>
 
     <dependencies>
+
         <!-- domain dependency -->
         <dependency>
             <groupId>jesobi</groupId>
-            <artifactId>core-module</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <artifactId>team-scheduler-domain</artifactId>
+            <version>${project.version}</version>
         </dependency>
 
         <!-- Persistence Module Dependency -->
