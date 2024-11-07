@@ -1,13 +1,18 @@
 package teamscheduler.domain.models;
 
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
-
 public class Event implements Serializable {
-    private String eventName;
+
+    @JsonProperty("id") // Explicitly include in serialization
+    private String id; 
+
+    private String eventName;   
     private LocalDateTime startDateTime;
     private LocalDateTime endDateTime;
     private String description;
@@ -15,6 +20,7 @@ public class Event implements Serializable {
 
     // Default constructor
     public Event() {
+        this.id = UUID.randomUUID().toString();
     }
 
     // Constructor with parameters for JSON deserialization
@@ -23,6 +29,7 @@ public class Event implements Serializable {
             @JsonProperty("eventName") String eventName,
             @JsonProperty("startDateTime") LocalDateTime startDateTime,
             @JsonProperty("endDateTime") LocalDateTime endDateTime) {
+        this();
         this.eventName = eventName;
         this.startDateTime = startDateTime;
         this.endDateTime = endDateTime;
@@ -36,6 +43,15 @@ public class Event implements Serializable {
     public void setEventName(String eventName) {
         this.eventName = eventName;
     }
+    @JsonProperty("id")  // This ensures the id field is serialized
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
 
     public LocalDateTime getStartDateTime() {
         return startDateTime;
@@ -72,7 +88,8 @@ public class Event implements Serializable {
     @Override
     public String toString() {
         return "Event{" +
-                "eventName='" + eventName + '\'' +
+                "id='" + id + '\'' +
+                ", eventName='" + eventName + '\'' +
                 ", startDateTime=" + startDateTime +
                 ", endDateTime=" + endDateTime +
                 ", description='" + description + '\'' +
