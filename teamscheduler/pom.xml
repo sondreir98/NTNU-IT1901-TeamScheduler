@@ -40,23 +40,28 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>17</java.version>
+        <java.version>21</java.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
 
         <!-- For ui dependecies-->
-        <javafx.version>17.0.12</javafx.version>
+        <javafx.version>21</javafx.version>
         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
 
         <!-- For domain dependencies: prev 5.8.1 -->
         <junit.version>5.10.0</junit.version>
         <mockito.version>5.14.1</mockito.version>
+
+        <!-- Checkstyle Puppycrawl -->
         
         <!-- Plugin versions -->
         <maven.compiler.plugin.version>3.8.1</maven.compiler.plugin.version>
-        <maven.pmd.plugin.version>3.14.0</maven.pmd.plugin.version>
-        <maven.checkstyle.plugin.version>3.1.2</maven.checkstyle.plugin.version>
-        <maven.surefire.plugin.version>3.1.2</maven.surefire.plugin.version>
+        <maven.pmd.plugin.version>3.26.0</maven.pmd.plugin.version>
+        <maven.enforcer.plugin.version>3.5.0</maven.enforcer.plugin.version>
+        <maven.checkstyle.plugin.version>3.6.0</maven.checkstyle.plugin.version>
+        <maven.surefire.plugin.version>3.5.2</maven.surefire.plugin.version>
         <maven.spotbugs.plugin.version>4.4.2.2</maven.spotbugs.plugin.version>
-        <maven.jacoco.plugin.version>0.8.7</maven.jacoco.plugin.version>
+        <maven.jacoco.plugin.version>0.8.12</maven.jacoco.plugin.version>
 
         
         <!-- Set to false to run tests -->
@@ -129,7 +134,34 @@
                     </configuration>
                 </plugin>
 
-                
+
+                <!-- Maven ToolChains: This plugin enforces the JDK version across all developers’ environments,
+                making Maven fail if the specified JDK is not available. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-toolchains-plugin</artifactId>
+                    <version>3.2.0</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>toolchain</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                    <configuration>
+                        <toolchains>
+                            <jdk>
+                                <version>11</version> <!-- Replace with the desired Java version -->
+                                <vendor>oracle</vendor> <!-- You can specify 'any' for more flexibility -->
+                            </jdk>
+                        </toolchains>
+                    </configuration>
+                </plugin>
+
+
+
+
+
                 <!-- Maven PMD Plugin -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -152,7 +184,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-enforcer-plugin</artifactId>
-                    <version>3.3.0</version> <!-- Use the latest stable version -->
+                    <version>${maven.enforcer.plugin.version}</version> <!-- Use the latest stable version -->
                     <executions>
                         <execution>
                             <id>enforce-rules</id>
@@ -163,7 +195,7 @@
                                 <rules>
                                     <!-- Enforce Java version compatibility -->
                                     <requireJavaVersion>
-                                        <version>[17,18)</version>
+                                        <version>[17,23)</version>
                                     </requireJavaVersion>
                                     <!-- Check for dependency convergence -->
                                     <dependencyConvergence />
@@ -190,7 +222,7 @@
                     <configuration>
                         <configLocation>google_checks.xml</configLocation>
                         
-                        <encoding>UTF-8</encoding>
+
                         <consoleOutput>true</consoleOutput>
                         <failOnViolation>false</failOnViolation>
                     </configuration>
