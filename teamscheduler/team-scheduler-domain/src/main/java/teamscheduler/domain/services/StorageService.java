@@ -1,9 +1,9 @@
 package teamscheduler.domain.services;
 
+import teamscheduler.domain.models.Event;
+
 import java.io.IOException;
 import java.util.List;
-
-import teamscheduler.domain.models.Event;
 
 public interface StorageService {
 
@@ -11,7 +11,6 @@ public interface StorageService {
      * Save events to a file
      * @param events List of events to save
      * @throws IOException if an I/O error occurs
-     * 
      * Saves the events to the default file path.
      * @see #saveEvents(List, String)
      */
@@ -29,7 +28,6 @@ public interface StorageService {
      * Load events from a file
      * @return List of events loaded from the file
      * @throws IOException if an I/O error occurs
-     * 
      * Loads the events from the default file path.
      * @see #loadEvents(String)
      */

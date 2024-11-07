@@ -13,7 +13,7 @@
 
     <artifactId>teamscheduler.ui</artifactId>
     <packaging>jar</packaging>
-    <name>ui-module</name>
+    <name>team-scheduler-ui</name>
 
 
     <properties>
