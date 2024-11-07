@@ -37,13 +37,10 @@ commands:
   - id: build
     exec:
       component: team-scheduler
-      commandLine: cd team-scheduler && mvn clean install
+      commandLine: cd teamscheduler && mvn clean install
       label: Build Project
   - id: run
     exec:
       component: team-scheduler
-      commandLine: cd team-scheduler && mvn javafx:run
+      commandLine: cd teamscheduler/team-scheduler-ui && mvn javafx:run
       label: Run JavaFX Application
-
-
-
