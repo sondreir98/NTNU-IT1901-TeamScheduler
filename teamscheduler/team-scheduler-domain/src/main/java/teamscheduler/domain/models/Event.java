@@ -1,9 +1,10 @@
 package teamscheduler.domain.models;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
 
 public class Event implements Serializable {
     private String eventName;

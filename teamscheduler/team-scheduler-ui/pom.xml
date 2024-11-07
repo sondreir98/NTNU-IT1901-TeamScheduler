@@ -11,10 +11,9 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <groupId>jesobi</groupId>
-    <artifactId>ui-module</artifactId>
+    <artifactId>teamscheduler.ui</artifactId>
     <packaging>jar</packaging>
-    <name>ui-module</name>
+    <name>team-scheduler-ui</name>
 
 
     <properties>
@@ -26,14 +25,14 @@
         <!-- domain dependency -->
         <dependency>
             <groupId>jesobi</groupId>
-            <artifactId>core-module</artifactId>
+            <artifactId>teamscheduler.domain</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
         <!-- Persistence Module Dependency -->
         <dependency>
             <groupId>jesobi</groupId>
-            <artifactId>persistence-module</artifactId>
+            <artifactId>teamscheduler.persistence</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
@@ -168,5 +167,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>
