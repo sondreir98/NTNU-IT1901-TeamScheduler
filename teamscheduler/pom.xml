@@ -44,7 +44,7 @@
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
 
-        <!-- For ui dependecies-->
+        <!-- For ui dependencies-->
         <javafx.version>21</javafx.version>
         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
 
@@ -151,14 +151,25 @@
                     <configuration>
                         <toolchains>
                             <jdk>
-                                <version>11</version> <!-- Replace with the desired Java version -->
+                                <version>21</version> <!-- was 11 -->
                                 <vendor>oracle</vendor> <!-- You can specify 'any' for more flexibility -->
                             </jdk>
                         </toolchains>
                     </configuration>
                 </plugin>
 
-
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-wrapper-plugin</artifactId>
+                    <version>3.2.0</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>wrapper</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
 
 
 
