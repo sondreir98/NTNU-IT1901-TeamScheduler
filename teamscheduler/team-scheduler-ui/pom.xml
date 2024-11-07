@@ -11,7 +11,7 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>ui-module</artifactId>
+    <artifactId>teamscheduler.ui</artifactId>
     <packaging>jar</packaging>
     <name>ui-module</name>
 
@@ -25,14 +25,14 @@
         <!-- domain dependency -->
         <dependency>
             <groupId>jesobi</groupId>
-            <artifactId>domain-module</artifactId>
+            <artifactId>teamscheduler.domain</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
         <!-- Persistence Module Dependency -->
         <dependency>
             <groupId>jesobi</groupId>
-            <artifactId>persistence-module</artifactId>
+            <artifactId>teamscheduler.persistence</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
@@ -99,6 +99,24 @@
     <build>
         <plugins>
             <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
                 <version>${maven.pmd.plugin.version}</version>
@@ -128,6 +146,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <argLine>
+                        -javaagent:"${settings.localRepository}/org/jacoco/org.jacoco.agent/${maven.jacoco.plugin.version}/org.jacoco.agent-${maven.jacoco.plugin.version}-runtime.jar=destfile=${project.build.directory}/jacoco.exec"
                         --add-opens teamscheduler.ui.application/ui=ALL-UNNAMED --add-exports
                         javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
                     </argLine>
@@ -148,5 +167,4 @@
             </plugin>
         </plugins>
     </build>
-
 </project>
