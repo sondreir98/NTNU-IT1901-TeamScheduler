@@ -1,67 +1,111 @@
-### Architectural Choices
+## Architectural Choices
 
 Our architectural approach is centered around loosely coupling individual modules to ensure flexibility, maintainability, and scalability. We aim to structure the project following the **Hexagonal Architecture** (Ports and Adapters), where dependencies point inward towards the core domain logic, keeping external layers decoupled from one another as much as possible.
 
-#### Module Breakdown:
+---
 
-1. **Core Module (Domain Logic)**:
-   - The **core** module contains the business logic and domain models (e.g., `SchedulerManager`, `Event`, `SchedulerService`, and `StorageService`).
-   - **Key Feature**: The core module **does not** depend on any other module, ensuring that the business logic remains independent of external concerns like persistence or user interface.
-   - **Structure**:
-     - `models`: Contains core entities like `Event`.
-     - `services`: Defines interfaces such as `SchedulerService` and `StorageService`, which provide clear contracts for external modules to interact with the core.
-     - `managers`: Implements business logic, like `SchedulerManager`.
-     - `validators`, `utils`: Supportive components for core operations.
+### Module Breakdown
 
-2. **Persistence Module**:
-   - The **persistence** module is responsible for handling data storage. It depends on the **core** module for accessing domain models and services.
-   - **Current State**: The persistence module relies on **EventMapper** to map between storage representations and core models like `Event`.
-   - **Goal**: By maintaining a unidirectional dependency on the core, we aim to keep data storage concerns separate from business logic.
-   - **Structure**:
-     - `implementations`: Includes classes like `StorageHandler` that handle actual data storage and retrieval.
-     - `mappers`: Maps between persistence formats and core domain models (e.g., `EventMapper`).
+1. **Domain Layer (Core Logic)**:
+    - The **domain** module contains the business logic and core models (e.g., `SchedulerManager`, `Event`, `SchedulerService`, and `StorageService`).
+    - **Key Feature**: This module **does not depend on any other module**, ensuring that the business logic remains independent of external concerns like persistence or user interface.
+    - **Structure**:
+        - `models`: Contains core entities like `Event`.
+        - `services`: Defines interfaces, such as `SchedulerService` and `StorageService`, which establish clear contracts for external modules to interact with the core.
+        - `managers`: Implements business logic, like `SchedulerManager`.
+        - `validators`, `utils`: Support components for core operations.
 
-3. **UI Module**:
-   - The **UI** module handles the user interface and interaction logic. It currently depends on both the **core** and **persistence** modules.
-   - **Current Focus**: We are working to **remove the direct dependency on the persistence module**, so that the UI only interacts with the core module, aligning with the principles of Hexagonal Architecture.
-   - **Structure**:
-     - `application`: Main entry point (e.g., `TeamSchedulerApp`).
-     - `controllers`: Handles UI interactions (e.g., `TeamSchedulerController`).
+2. **Persistence Layer**:
+    - The **persistence** module is responsible for handling data storage. It relies on **Jackson** for JSON serialization and deserialization and depends on the **domain** module for accessing core models and services.
+    - **Current State**: The persistence module uses `EventMapper` to map between storage representations and core models like `Event`.
+    - **Goal**: By maintaining a unidirectional dependency on the core, we aim to keep data storage concerns separate from the business logic.
+    - **Structure**:
+        - `implementations`: Includes classes like `StorageHandler`, which handle data storage and retrieval.
+        - `mappers`: Maps between JSON and core domain models (e.g., `EventMapper`).
 
-#### Architectural Approach
+3. **UI Layer**:
+    - The **UI** module is responsible for the JavaFX-based user interface. It currently interacts with the **domain** module and indirectly uses **persistence** through the core interfaces.
+    - **Current Focus**: We are working to **remove any direct dependencies on the persistence module** so that the UI interacts only with the domain layer, aligning with Hexagonal Architecture principles.
+    - **Structure**:
+        - `application`: Main entry point for JavaFX (e.g., `TeamSchedulerApp`).
+        - `controllers`: Handles UI interactions, such as `TeamSchedulerController`, which communicates with the domain layer for business operations.
 
-We are striving to fully implement a **Hexagonal Architecture** where:
-- **Core module** contains the domain logic and services.
-- **Persistence** and **UI** modules act as adapters that depend on the core.
-- The persistence module acts as an implementation of the `StorageService`, while the UI interacts with core services.
+---
 
-Although our architecture is not yet fully hexagonal (since the UI module currently interacts with the persistence layer directly), we are in the process of restructuring to ensure that **all dependencies point inward**. This will allow the UI to only depend on the core, with persistence abstracted away through services provided by the core module.
+### Architectural Approach
 
-Our layered approach has been mostly clean, but the goal is to decouple the UI from persistence, ensuring that each module adheres strictly to the principles of loose coupling and inward-facing dependencies.
+We are progressively implementing a **Hexagonal Architecture**, aiming for the following setup:
 
-#### Project Structure Overview
+- **Domain (core) module**: Contains all business logic, models, and services.
+- **Persistence and UI modules**: Act as adapters that depend on the core but remain decoupled from each other.
 
-Here is a snapshot of our current project structure:
+The persistence module implements `StorageService`, which the core exposes. The UI interacts with core services exclusively, ensuring that any data handling is abstracted away through interfaces defined in the core.
+
+Our layered approach is mostly clean but still in progress. Decoupling the UI from the persistence layer will ensure that each module adheres to the principles of loose coupling and inward-facing dependencies.
+
+---
+
+### Key Dependencies and Plugins
+
+The following dependencies and plugins support the architecture and maintain consistency:
+
+- **JavaFX**: Used in the UI module for building the user interface.
+- **Jackson**: Used in the persistence module for JSON serialization and deserialization.
+- **JUnit and Mockito**: Used in all modules for testing.
+
+### Maven Plugins
+
+Several Maven plugins facilitate the build and management of the project:
+
+- **Maven Compiler Plugin**: Ensures compatibility with Java 17.
+- **JavaFX Maven Plugin**: Simplifies JavaFX application execution.
+- **SpotBugs and PMD Plugins**: Perform static code analysis to find bugs and enforce coding standards.
+- **Jacoco Maven Plugin**: Measures test coverage.
+- **Maven Toolchains Plugin**: Configures specific JDK versions, ensuring all team members use the correct environment.
+- **Maven Wrapper Plugin**: Enforces a specific Maven version for build consistency across environments.
+
+---
+
+### Folder Structure
+
+The project’s folder structure reflects its layered architecture, with clear boundaries between modules:
 
 ```
-teamscheduler
-├── core
-│   ├── managers
-│   │   └── SchedulerManager.java
-│   ├── models
-│   │   └── Event.java
-│   ├── services
-│   │   └── StorageService.java
-│   └── utils
-├── persistence
-│   ├── implementations
-│   │   └── StorageHandler.java
-│   └── mappers
-│       └── EventMapper.java
-└── ui
-    ├── application
-    │   └── TeamSchedulerApp.java
-    └── controllers
-        └── TeamSchedulerController.java
+teamscheduler/
+├── team-scheduler-domain/
+│   ├── pom.xml
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/teamscheduler
+│   │   │   │   └── domain/
+│   │   │   │       ├── managers/
+│   │   │   │       ├── models/
+│   │   │   │       └── services/
+│   │   └── test/
+│   │       └── java/teamscheduler
+├── team-scheduler-persistence/
+│   ├── pom.xml
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/teamscheduler
+│   │   │   │   └── persistence/
+│   │   │   │       ├── implementations/
+│   │   │   │       └── mappers/
+│   │   └── test/
+├── team-scheduler-ui/
+│   ├── pom.xml
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/teamscheduler
+│   │   │   │   └── ui/
+│   │   │   │       ├── application/
+│   │   │   │       └── controllers/
+│   │   └── test/
+└── pom.xml
 ```
-This structure aims to progressively refactoring the other modules to follow the principles of **Hexagonal Architecture**. By decoupling the layers and maintaining clear service boundaries, we aim to achieve a modular and scalable system that adheres to clean architectural principles, aiming at 
+
+---
+
+### Conclusion
+
+By following Hexagonal Architecture principles, the TeamScheduler project is structured to promote modularity and scalability. Each module is designed with clear responsibilities and boundaries, allowing for future growth and adaptability. The current focus remains on refining dependencies, particularly decoupling the UI layer from persistence. The use of tools such as Maven plugins and static analysis aids in maintaining a high standard of code quality and consistency across the development team.
