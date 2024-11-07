@@ -1,6 +1,10 @@
 /*team-scheduler/ui/src/main/java/org/teamscheduler/PrimaryController.java */
 
 package teamscheduler.ui.controllers;
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -10,16 +14,13 @@ import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import teamscheduler.domain.models.Event;
 import teamscheduler.domain.services.SchedulerService;
+import teamscheduler.ui.api.EventAPIClient;
 import teamscheduler.ui.application.TeamSchedulerApp;
-
-import java.io.File;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 public class TeamSchedulerController {
 
     private SchedulerService schedulerService;
+    EventAPIClient eventAPIClient = new EventAPIClient();
 
     public void setSchedulerService(SchedulerService schedulerService) {
         if (schedulerService == null) {
@@ -27,6 +28,10 @@ public class TeamSchedulerController {
         }
         this.schedulerService = schedulerService;
         updateCalendarView();
+    }
+
+    public void setEventAPIClient(EventAPIClient eventAPIClient) {
+        this.eventAPIClient = eventAPIClient;
     }
 
     @FXML
@@ -73,11 +78,16 @@ public class TeamSchedulerController {
         handleRemoveEvent();
     }
 
-    private void updateCalendarView() {
+    public void updateCalendarView() {
         if (calendarListView != null) {
             calendarListView.getItems().clear();
-            for (Event event : schedulerService.getEvents()) {
-                calendarListView.getItems().add(event.toString());
+            try {
+                // Fetch all events using EventAPIClient
+                for (Event event : eventAPIClient.getAllEvents()) {
+                    calendarListView.getItems().add(event.toString());
+                }
+            } catch (Exception e) {
+                showErrorAlert("Load Error", "Could not load events: " + e.getMessage());
             }
         } else {
             System.out.println("calendarListView is null/empty");
@@ -85,7 +95,7 @@ public class TeamSchedulerController {
     }
 
     @FXML
-    private void handleAddEvent() throws Exception {
+    void handleAddEvent() {
         String eventName = eventNameField.getText();
         LocalDate startDate = eventStartDatePicker.getValue();
         LocalDate endDate = eventEndDatePicker.getValue();
@@ -95,43 +105,41 @@ public class TeamSchedulerController {
             return;
         }
 
-        // Convert localdate to localdatetime
         LocalDateTime startDateTime = startDate.atStartOfDay();
         LocalDateTime endDateTime = endDate.atStartOfDay();
-
-        // adding
         Event newEvent = new Event(eventName, startDateTime, endDateTime);
-        schedulerService.addEvent(newEvent);
-        updateCalendarView();
 
         try {
-            schedulerService.saveEvents();
-        } catch (IOException e) {
-            showErrorAlert("Save error", "Couldnt save the events: " + e.getMessage());
+            // Use EventAPIClient to add the event via REST API
+            eventAPIClient.addEvent(newEvent);
+            updateCalendarView(); // Refresh view after adding
+        } catch (Exception e) {
+            showErrorAlert("Add Error", "Could not add event: " + e.getMessage());
         }
 
-        // Clear field after add
+        // Clear fields
         eventNameField.clear();
         eventStartDatePicker.setValue(null);
         eventEndDatePicker.setValue(null);
     }
 
     @FXML
-    private void handleRemoveEvent() throws Exception {
+    void handleRemoveEvent() {
         int selectedIndex = calendarListView.getSelectionModel().getSelectedIndex();
         if (selectedIndex >= 0) {
-            schedulerService.getEvents().remove(selectedIndex);
-            updateCalendarView();
             try {
-                schedulerService.saveEvents();
-            } catch (IOException e) {
-                showErrorAlert("Save error", "Couldnt save the evetns " + e.getMessage());
+                // Get the selected event
+                Event event = eventAPIClient.getAllEvents().get(selectedIndex);
+                eventAPIClient.deleteEvent(event.getId()); // Delete by ID
+                updateCalendarView(); // Refresh after deletion
+            } catch (Exception e) {
+                showErrorAlert("Delete Error", "Could not delete event: " + e.getMessage());
             }
-
         } else {
             System.out.println("Choose an event to remove");
         }
     }
+
 
     @FXML
     private void handleAddCalendarFromFile() throws IOException, ClassNotFoundException {
