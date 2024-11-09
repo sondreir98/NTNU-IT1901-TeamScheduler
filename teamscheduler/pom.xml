@@ -34,37 +34,39 @@
 
     <modules>
         <module>team-scheduler-domain</module>
-        <module>team-scheduler-ui</module>
         <module>team-scheduler-persistence</module>
+        <module>team-scheduler-ui</module>
     </modules>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>17</java.version>
-
-        <!-- For ui dependecies-->
-        <javafx.version>17.0.12</javafx.version>
+        <java.version>21</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <javafx.version>${java.version}</javafx.version>
         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
 
         <!-- For domain dependencies: prev 5.8.1 -->
-        <junit.version>5.10.0</junit.version>
+        <junit.version>5.11.2</junit.version>
         <mockito.version>5.14.1</mockito.version>
-        
+
         <!-- Plugin versions -->
         <maven.compiler.plugin.version>3.8.1</maven.compiler.plugin.version>
-        <maven.pmd.plugin.version>3.14.0</maven.pmd.plugin.version>
-        <maven.checkstyle.plugin.version>3.1.2</maven.checkstyle.plugin.version>
-        <maven.surefire.plugin.version>3.1.2</maven.surefire.plugin.version>
+        <maven.pmd.plugin.version>3.26.0</maven.pmd.plugin.version>
+        <maven.enforcer.plugin.version>3.5.0</maven.enforcer.plugin.version>
+        <maven.checkstyle.plugin.version>3.6.0</maven.checkstyle.plugin.version>
+        <maven.surefire.plugin.version>3.5.2</maven.surefire.plugin.version>
         <maven.spotbugs.plugin.version>4.4.2.2</maven.spotbugs.plugin.version>
-        <maven.jacoco.plugin.version>0.8.7</maven.jacoco.plugin.version>
+        <maven.jacoco.plugin.version>0.8.12</maven.jacoco.plugin.version>
+        <maven.toolchains.plugin.version>3.2.0</maven.toolchains.plugin.version>
+        <maven.wrapper.plugin.version>3.2.0</maven.wrapper.plugin.version>
 
-        
-        <!-- Set to false to run tests -->
+        <!-- Set to false to run tests: -DskipTests=true -->
         <skipTests>false</skipTests>
     </properties>
 
     <dependencyManagement>
-        
+
         <dependencies>
             <dependency>
                 <groupId>com.puppycrawl.tools</groupId>
@@ -90,8 +92,18 @@
                 <version>${junit.version}</version>
                 <scope>test</scope>
             </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>2.17.2</version>
+            </dependency>
+            <dependency>
+                <groupId>com.fasterxml.jackson.datatype</groupId>
+                <artifactId>jackson-datatype-jsr310</artifactId>
+                <version>2.17.2</version>
+            </dependency>
+
             <!-- Mockito -->
-                    
             <!-- https://mvnrepository.com/artifact/org.mockito/mockito-core -->
             <dependency>
                 <groupId>org.mockito</groupId>
@@ -99,7 +111,6 @@
                 <version>${mockito.version}</version>
                 <scope>test</scope>
             </dependency>
-
         </dependencies>
     </dependencyManagement>
     
@@ -129,7 +140,45 @@
                     </configuration>
                 </plugin>
 
-                
+
+                <!-- Maven ToolChains: This plugin enforces the JDK version across all developers’ environments,
+                making Maven fail if the specified JDK is not available. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-toolchains-plugin</artifactId>
+                    <version>${maven.toolchains.plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>toolchain</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                    <configuration>
+                        <toolchains>
+                            <jdk>
+                                <version>${java.version}</version>
+                                <vendor>oracle</vendor>
+                            </jdk>
+                        </toolchains>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-wrapper-plugin</artifactId>
+                    <version>${maven.wrapper.plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>wrapper</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+
+
+
                 <!-- Maven PMD Plugin -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -152,7 +201,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-enforcer-plugin</artifactId>
-                    <version>3.3.0</version> <!-- Use the latest stable version -->
+                    <version>${maven.enforcer.plugin.version}</version> <!-- Use the latest stable version -->
                     <executions>
                         <execution>
                             <id>enforce-rules</id>
@@ -163,7 +212,7 @@
                                 <rules>
                                     <!-- Enforce Java version compatibility -->
                                     <requireJavaVersion>
-                                        <version>[17,18)</version>
+                                        <version>[17,23)</version>
                                     </requireJavaVersion>
                                     <!-- Check for dependency convergence -->
                                     <dependencyConvergence />
@@ -190,7 +239,7 @@
                     <configuration>
                         <configLocation>google_checks.xml</configLocation>
                         
-                        <encoding>UTF-8</encoding>
+
                         <consoleOutput>true</consoleOutput>
                         <failOnViolation>false</failOnViolation>
                     </configuration>

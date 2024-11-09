@@ -13,7 +13,6 @@ import java.util.List;
  * This class is currently not in use.
  * We can use this in the future when we want to decouple the persistence layer
  * from the domain layer.
- * 
  * A utility class to map between Event objects and JSON strings for
  * persistence.
  * This class can be used to convert Event objects to JSON strings and vice

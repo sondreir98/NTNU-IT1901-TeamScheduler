@@ -1,10 +1,10 @@
 //teamscheduler/domain/src/main/java/domain/SchedulerService.java
 package teamscheduler.domain.services;
 
+import teamscheduler.domain.models.Event;
+
 import java.io.IOException;
 import java.util.List;
-
-import teamscheduler.domain.models.Event;
 
 public interface SchedulerService {
     void addEvent(Event event);
