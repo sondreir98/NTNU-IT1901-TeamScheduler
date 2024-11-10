@@ -4,7 +4,47 @@ Our architectural approach is centered around loosely coupling individual module
 
 ---
 
-### Module Breakdown
+## Module Purpose: Brief Overview
+
+### **Domain Module**
+- **Contents**:
+   - **_Models_**: Event, SchedulerManager.
+   - **_Interfaces_**: SchedulerService, StorageService.
+
+- **Responsibilities**:
+  - Holds the core business logic and domain models.
+          Defines service interfaces without implementing them.
+
+  - **Dependencies**:
+          Does not depend on other modules.
+
+### **Persistence Module**
+- **Contents**:
+   - **_Implementations_**: StorageHandler implements StorageService.
+   - **_Utilities_**: EventMapper handles JSON serialization/deserialization using Jackson.
+
+- **Responsibilities**:
+  - Manages data persistence, abstracting away storage details from the domain logic. 
+  - Depends on the domain module for models and interfaces.
+
+- **Dependencies:**
+  - Depends on the domain module (for Event and StorageService). 
+  - Does not depend on the UI module.
+
+#### **UI Module**
+- **Contents:**
+    - _**Application Entry Point**_: TeamSchedulerApp.
+    - **_Controllers_**: TeamSchedulerController.
+- **Responsibilities:**
+  - Manages the user interface using JavaFX.
+  - Interacts with the domain layer via SchedulerService.
+- **Dependencies:**
+  - Depends on the domain module to access business logic.
+  - Injects implementations from the persistence module at runtime.
+
+---
+
+## Module Breakdown
 
 1. **Domain Layer (Core Logic)**:
     - The **domain** module contains the business logic and core models (e.g., `SchedulerManager`, `Event`, `SchedulerService`, and `StorageService`).
