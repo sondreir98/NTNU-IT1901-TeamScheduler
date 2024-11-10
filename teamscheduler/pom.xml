@@ -178,8 +178,6 @@
                     </executions>
                 </plugin>
 
-
-
                 <!-- Maven PMD Plugin -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
