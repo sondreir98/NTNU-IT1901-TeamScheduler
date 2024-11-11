@@ -35,9 +35,9 @@
     <modules>
         <module>team-scheduler-domain</module>
         <module>team-scheduler-persistence</module>
+        <module>team-scheduler-data</module>
         <module>server</module>
         <module>team-scheduler-ui</module>
-        <!--<module>data-access</module>-->
     </modules>
 
     <properties>
@@ -62,13 +62,12 @@
         <maven.jacoco.plugin.version>0.8.12</maven.jacoco.plugin.version>
         <maven.toolchains.plugin.version>3.2.0</maven.toolchains.plugin.version>
         <maven.wrapper.plugin.version>3.2.0</maven.wrapper.plugin.version>
-
+        <maven.dependency.plugin.version>3.8.1</maven.dependency.plugin.version>
         <!-- Set this flag to True to skip tests-->
         <skipTests>false</skipTests>
     </properties>
 
     <dependencyManagement>
-
         <dependencies>
             <dependency>
                 <groupId>com.puppycrawl.tools</groupId>
@@ -120,7 +119,25 @@
         <pluginManagement>
 
             <plugins>
-                
+                <!-- Maven Dependency Plugin
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-dependency-plugin</artifactId>
+                    <version>${maven.dependency.plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <id>mockito-agent</id>
+                            <goals>
+                                <goal>properties</goal>
+                            </goals>
+                            <phase>initialize</phase>
+                            <configuration>
+                                <includeArtifactIds>mockito-core</includeArtifactIds>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>-->
+
                 <!-- Maven compiler plugin -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -138,6 +155,7 @@
                     <version>${maven.surefire.plugin.version}</version>
                     <configuration>
                         <skipTests>${skipTests}</skipTests>
+                        <useModulePath>true</useModulePath>
                     </configuration>
                 </plugin>
 
@@ -165,6 +183,7 @@
                     </configuration>
                 </plugin>
 
+                <!--Maven Wrapper plugin-->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-wrapper-plugin</artifactId>
@@ -238,8 +257,6 @@
                     </executions>
                     <configuration>
                         <configLocation>google_checks.xml</configLocation>
-                        
-
                         <consoleOutput>true</consoleOutput>
                         <failOnViolation>false</failOnViolation>
                     </configuration>

@@ -5,13 +5,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import teamscheduler.data.EventAPIClient;
 import teamscheduler.domain.managers.SchedulerManager;
 import teamscheduler.domain.services.IMapEventService;
 import teamscheduler.domain.services.SchedulerService;
 import teamscheduler.domain.services.StorageService;
 import teamscheduler.persistence.implementations.StorageHandler;
 import teamscheduler.persistence.mappers.MapEventImpl;
-import teamscheduler.ui.api.EventAPIClient;
 import teamscheduler.ui.controllers.TeamSchedulerController;
 
 import java.io.IOException;
@@ -24,19 +24,20 @@ public class TeamSchedulerApp extends Application {
 
     private static Scene scene;
     private static SchedulerService scheduler;
-    private static EventAPIClient eventAPIClient;
 
-    @Override
+  @Override
     public void start(Stage primaryStage) throws IOException {
-        IMapEventService jsonMapper = new MapEventImpl();
         StorageService storageService = new StorageHandler();
+        IMapEventService mapper = new MapEventImpl();
+
+        EventAPIClient eventAPIClient = new EventAPIClient(mapper);
         scheduler = new SchedulerManager(storageService);
 
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/teamscheduler/ui/TeamScheduler.fxml"));
         Parent root = loader.load();
         TeamSchedulerController controller = loader.getController();
         controller.setSchedulerService(scheduler); // Pass domain logic to controller
-        controller.setEventAPIClient(new EventAPIClient(jsonMapper));
+        controller.setEventAPIClient(eventAPIClient);
 
         scene = new Scene(root);
         primaryStage.setScene(scene);
@@ -61,6 +62,4 @@ public class TeamSchedulerApp extends Application {
     public static void main(String[] args) {
         launch();
     }
-
-
 }

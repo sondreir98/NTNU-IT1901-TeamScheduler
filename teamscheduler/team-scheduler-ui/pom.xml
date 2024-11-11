@@ -12,9 +12,9 @@
     </parent>
 
     <artifactId>teamscheduler.ui</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>team-scheduler-ui</name>
-
 
     <properties>
         <javafx.version>17.0.12</javafx.version>
@@ -22,7 +22,6 @@
     </properties>
 
     <dependencies>
-
         <!-- domain dependency -->
         <dependency>
             <groupId>jesobi</groupId>
@@ -34,6 +33,13 @@
         <dependency>
             <groupId>jesobi</groupId>
             <artifactId>teamscheduler.persistence</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+
+        <!-- Data Access Module Dependency -->
+        <dependency>
+            <groupId>jesobi</groupId>
+            <artifactId>teamscheduler.data</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
@@ -137,7 +143,6 @@
             </plugin>
 
             <!-- Compiler Plugin -->
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -148,8 +153,8 @@
                 <configuration>
                     <argLine>
                         -javaagent:"${settings.localRepository}/org/jacoco/org.jacoco.agent/${maven.jacoco.plugin.version}/org.jacoco.agent-${maven.jacoco.plugin.version}-runtime.jar=destfile=${project.build.directory}/jacoco.exec"
-                        --add-opens teamscheduler.ui.application/ui=ALL-UNNAMED --add-exports
-                        javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
+                        --add-opens teamscheduler.ui.application/ui=ALL-UNNAMED
+                        --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
                     </argLine>
                 </configuration>
             </plugin>

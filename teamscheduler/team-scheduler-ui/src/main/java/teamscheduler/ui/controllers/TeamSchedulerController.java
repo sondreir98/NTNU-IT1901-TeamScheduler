@@ -3,20 +3,20 @@
 package teamscheduler.ui.controllers;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
+import teamscheduler.data.EventAPIClient;
 import teamscheduler.domain.models.Event;
 import teamscheduler.domain.services.SchedulerService;
-import teamscheduler.ui.api.EventAPIClient;
 import teamscheduler.ui.application.TeamSchedulerApp;
 
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class TeamSchedulerController {
 
@@ -47,8 +47,6 @@ public class TeamSchedulerController {
     @FXML
     ListView<String> calendarListView;
 
-    @FXML
-    Button findMeetingButton;
 
     @FXML
     TextField eventNameField;
@@ -75,11 +73,11 @@ public class TeamSchedulerController {
         this.calendarListView = calendarListView;
     }
 
-    public void handleAddEventForTesting() throws Exception {
+    public void handleAddEventForTesting() {
         handleAddEvent();
     }
 
-    public void handleRemoveEventForTesting() throws Exception {
+    public void handleRemoveEventForTesting() {
         handleRemoveEvent();
     }
 
@@ -147,7 +145,7 @@ public class TeamSchedulerController {
 
 
     @FXML
-    private void handleAddCalendarFromFile() throws IOException, ClassNotFoundException {
+    private void handleAddCalendarFromFile() throws ClassNotFoundException {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load Events");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar Files", "*.json"));
@@ -175,7 +173,7 @@ public class TeamSchedulerController {
                 schedulerService.saveEvents(file.getAbsolutePath());
                 System.out.println("Events saved to " + file.getAbsolutePath());
             } catch (IOException e) {
-                showErrorAlert("Save Error", "douldnt save to: " + e.getMessage());
+                showErrorAlert("Save Error", "could not save to: " + e.getMessage());
             }
         }
     }
@@ -190,12 +188,32 @@ public class TeamSchedulerController {
         if (file != null) {
             try {
                 schedulerService.loadEvents(file.getAbsolutePath());
+                List<Event> events = schedulerService.getEvents();
+                addToAPIEventsIfAbsent(events);
                 updateCalendarView();
                 System.out.println("Events loaded from " + file.getAbsolutePath());
             } catch (IOException | ClassNotFoundException e) {
                 showErrorAlert("Load Error", "Couldnt load events: " + e.getMessage());
             }
         }
+    }
+
+    private void addToAPIEventsIfAbsent(List<Event> events) {
+      try {
+        List<Event> apiEvents = eventAPIClient.getAllEvents();
+        events.stream()
+            .filter(e -> !apiEvents.contains(e))
+            .forEach(e -> {
+              try {
+                eventAPIClient.addEvent(e);
+              } catch (Exception ex) {
+                ex.printStackTrace();
+                showErrorAlert("Add Error", "Could not add event: " + ex.getMessage());
+              }
+            });
+      } catch (Exception e) {
+        showErrorAlert("Load Error", "Could not load events from API: " + e.getMessage());
+      }
     }
 
     @FXML
