@@ -9,6 +9,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.type.TypeFactory;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import teamscheduler.domain.models.Event;
 
@@ -19,9 +20,10 @@ public class EventAPIClient {
     private final ObjectMapper objectMapper;
 
     public EventAPIClient() {
-        this.client = HttpClient.newHttpClient();
-        this.objectMapper = new ObjectMapper();
-    }
+    this.client = HttpClient.newHttpClient();
+    this.objectMapper = new ObjectMapper();
+    this.objectMapper.registerModule(new JavaTimeModule()); // Add JavaTimeModule support
+}
 
     // Get all events
     public List<Event> getAllEvents() throws Exception {
