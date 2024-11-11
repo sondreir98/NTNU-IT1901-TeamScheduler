@@ -1,17 +1,14 @@
 package teamscheduler.persistence.mappers;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import teamscheduler.domain.models.Event;
+import teamscheduler.domain.services.IMapEventService;
+
 import java.io.IOException;
 import java.util.List;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-
-import teamscheduler.domain.models.Event;
-
 /**
- * This class is currently not in use.
- * We can use this in the future when we want to decouple the persistence layer
- * from the domain layer.
  * A utility class to map between Event objects and JSON strings for
  * persistence.
  * This class can be used to convert Event objects to JSON strings and vice
@@ -19,12 +16,16 @@ import teamscheduler.domain.models.Event;
  * It uses the Jackson library to perform the conversion.
  * 
  */
-public class EventMapper {
+public class MapEventImpl implements IMapEventService {
 
+    /**
+     * MapEventImp implement IMapEventService which allows domain objects to use the Mapper
+     * It is currently static and can not be mocked. This must be changed in order to mock this class
+     */
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
     static {
-        objectMapper.registerModule(new JavaTimeModule()); // Registrer JavaTimeModule for LocalDateTime-støtte
+        objectMapper.registerModule(new JavaTimeModule());
     }
 
     /**

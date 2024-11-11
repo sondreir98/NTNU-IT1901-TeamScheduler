@@ -1,10 +1,6 @@
 /*team-scheduler/ui/src/main/java/org/teamscheduler/PrimaryController.java */
 
 package teamscheduler.ui.controllers;
-import java.io.File;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -17,10 +13,15 @@ import teamscheduler.domain.services.SchedulerService;
 import teamscheduler.ui.api.EventAPIClient;
 import teamscheduler.ui.application.TeamSchedulerApp;
 
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 public class TeamSchedulerController {
 
     private SchedulerService schedulerService;
-    EventAPIClient eventAPIClient = new EventAPIClient();
+    private EventAPIClient eventAPIClient;
 
     public void setSchedulerService(SchedulerService schedulerService) {
         if (schedulerService == null) {
@@ -30,7 +31,11 @@ public class TeamSchedulerController {
         updateCalendarView();
     }
 
-    public void setEventAPIClient(EventAPIClient eventAPIClient) {
+
+  public void setEventAPIClient(EventAPIClient eventAPIClient) {
+        if (eventAPIClient == null) {
+            throw new IllegalArgumentException("EventAPIClient cannot be null");
+        }
         this.eventAPIClient = eventAPIClient;
     }
 

@@ -1,29 +1,30 @@
 package teamscheduler.persistence.mappers;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import teamscheduler.domain.models.Event;
+
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
-import teamscheduler.domain.models.Event;
+public class MapEventImplTest {
 
-public class EventMapperTest {
-
-    private EventMapper eventMapper;
+    private MapEventImpl mapEventImpl;
 
     @BeforeEach
     public void setUp() {
-        eventMapper = new EventMapper();
+        mapEventImpl = new MapEventImpl();
     }
 
     @Test
     public void testToJsonAndFromJsonSingleEvent() throws IOException {
         Event event = new Event("Meeting", LocalDateTime.of(2024, 10, 20, 10, 0), LocalDateTime.of(2024, 10, 20, 12, 0));
 
-        String json = eventMapper.toJson(event);
-        Event deserializedEvent = eventMapper.fromJsonSingle(json);
+        String json = mapEventImpl.toJson(event);
+        Event deserializedEvent = mapEventImpl.fromJsonSingle(json);
 
         assertEquals(event.getEventName(), deserializedEvent.getEventName());
     }
@@ -34,8 +35,8 @@ public class EventMapperTest {
             new Event("Meeting", LocalDateTime.of(2024, 10, 20, 10, 0), LocalDateTime.of(2024, 10, 20, 12, 0))
         );
 
-        String json = eventMapper.toJson(events);
-        List<Event> deserializedEvents = eventMapper.fromJson(json);
+        String json = mapEventImpl.toJson(events);
+        List<Event> deserializedEvents = mapEventImpl.fromJson(json);
 
         assertEquals(events.size(), deserializedEvents.size());
         assertEquals(events.get(0).getEventName(), deserializedEvents.get(0).getEventName());

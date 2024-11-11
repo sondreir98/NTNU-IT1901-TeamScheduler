@@ -1,5 +1,5 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>jesobi</groupId>
@@ -37,6 +37,7 @@
         <module>team-scheduler-persistence</module>
         <module>server</module>
         <module>team-scheduler-ui</module>
+        <!--<module>data-access</module>-->
     </modules>
 
     <properties>
@@ -62,7 +63,7 @@
         <maven.toolchains.plugin.version>3.2.0</maven.toolchains.plugin.version>
         <maven.wrapper.plugin.version>3.2.0</maven.wrapper.plugin.version>
 
-        <!-- Set to false to run tests: -DskipTests=true -->
+        <!-- Set this flag to True to skip tests-->
         <skipTests>false</skipTests>
     </properties>
 
@@ -131,7 +132,6 @@
                 </plugin>
 
                 <!-- Surefire Plugin for Tests -->
-
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
@@ -192,7 +192,8 @@
                         </execution>
                     </executions>
                     <configuration>
-                        <failOnViolation>false</failOnViolation> <!-- Gir fleksibilitet, ingen build-feil -->
+                        <linkXRef>false</linkXRef>
+                        <failOnViolation>false</failOnViolation>
                     </configuration>
                 </plugin>
 
