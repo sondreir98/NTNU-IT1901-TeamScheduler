@@ -1,12 +1,17 @@
 package teamscheduler.domain.models;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 class EventTest {
 
@@ -37,6 +42,14 @@ class EventTest {
     }
 
     @Test
+    void testIdGeneration() {
+        assertNotNull(event.getId(), "Event ID should be generated and not null.");
+        // Create another event and ensure it has a different ID
+        Event anotherEvent = new Event("New Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
+        assertNotEquals(event.getId(), anotherEvent.getId(), "Each Event ID should be unique.");
+    }
+
+    @Test
     void testSetters() {
         description = "Discuss project milestones.";
         location = "Realfagsbygget";
@@ -49,7 +62,6 @@ class EventTest {
         event.setStartDateTime(newStartDateTime);
         event.setEndDateTime(newEndDateTime);
 
-        // Corrected assertion for event name
         assertEquals("Updated IP1 Meeting", event.getEventName(), "Event name should be updated.");
         assertEquals(newStartDateTime, event.getStartDateTime(), "Start date/time should be updated.");
         assertEquals(newEndDateTime, event.getEndDateTime(), "End date/time should be updated.");
@@ -64,8 +76,8 @@ class EventTest {
         event.setDescription(updatedDescription);
         event.setLocation(updatedLocation);
 
-        String expectedString = "Event{" +
-                "eventName='" + event.getEventName() + '\'' +
+        String expectedString = "Event{id='" + event.getId() + '\'' +
+                ", eventName='" + event.getEventName() + '\'' +
                 ", startDateTime=" + event.getStartDateTime() +
                 ", endDateTime=" + event.getEndDateTime() +
                 ", description='" + updatedDescription + '\'' +
@@ -75,6 +87,7 @@ class EventTest {
         assertEquals(expectedString, event.toString(),
                 "toString method should return the correct string representation.");
     }
+
 
     @Test
     void testSetEventNameNull() {
@@ -104,5 +117,19 @@ class EventTest {
     void testSetLocationNull() {
         event.setLocation(null);
         assertNull(event.getLocation(), "Location should be null after setting it to null.");
+    }
+
+    @Test
+    public void testEventSerializationIncludesId() throws Exception {
+        Event event = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
+        event.setId("test-id");
+
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.registerModule(new JavaTimeModule()); // Register module for Java 8 date/time support
+        
+        String json = mapper.writeValueAsString(event);
+
+        System.out.println("Serialized Event JSON: " + json);
+        assertTrue(json.contains("\"id\":\"test-id\""));
     }
 }

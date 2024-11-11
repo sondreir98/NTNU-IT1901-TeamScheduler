@@ -1,13 +1,12 @@
 package teamscheduler.persistence.mappers;
 
+import java.io.IOException;
+import java.util.List;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 import teamscheduler.domain.models.Event;
-//import domain.services.Mapper;
-
-import java.io.IOException;
-import java.util.List;
 
 /**
  * This class is currently not in use.

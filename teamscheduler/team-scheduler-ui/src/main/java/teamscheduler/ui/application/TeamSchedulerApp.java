@@ -1,17 +1,17 @@
 package teamscheduler.ui.application;
 
+import java.io.IOException;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import teamscheduler.persistence.implementations.StorageHandler;
 import teamscheduler.domain.managers.SchedulerManager;
 import teamscheduler.domain.services.SchedulerService;
 import teamscheduler.domain.services.StorageService;
+import teamscheduler.persistence.implementations.StorageHandler;
 import teamscheduler.ui.controllers.TeamSchedulerController;
-
-import java.io.IOException;
 
 
 /**

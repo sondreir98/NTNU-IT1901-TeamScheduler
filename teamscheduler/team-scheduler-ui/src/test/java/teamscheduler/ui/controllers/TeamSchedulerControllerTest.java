@@ -1,28 +1,31 @@
 package teamscheduler.ui.controllers;
 
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
-import teamscheduler.domain.models.Event;
-import teamscheduler.domain.services.SchedulerService;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.mockito.Mockito.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import static org.mockito.ArgumentMatchers.any;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import org.mockito.MockitoAnnotations;
+
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import teamscheduler.domain.models.Event;
+import teamscheduler.ui.api.EventAPIClient;
 
 public class TeamSchedulerControllerTest {
 
     @Mock
-    private SchedulerService mockSchedulerService;
+    private EventAPIClient mockEventAPIClient;
 
     @InjectMocks
     private TeamSchedulerController controller;
@@ -32,42 +35,56 @@ public class TeamSchedulerControllerTest {
         MockitoAnnotations.openMocks(this);
 
         controller = new TeamSchedulerController();
-        controller.setSchedulerService(mockSchedulerService);
+        controller.setCalendarListView(new ListView<>());
+        controller.setEventAPIClient(mockEventAPIClient); // Inject mock EventAPIClient
 
         // Set mock fields
         controller.setEventNameField(new TextField("Meeting"));
         controller.setEventStartDatePicker(new DatePicker(LocalDate.now()));
         controller.setEventEndDatePicker(new DatePicker(LocalDate.now().plusDays(1)));
-        controller.setCalendarListView(new ListView<>());
     }
 
     @Test
     public void testHandleAddEvent() throws Exception {
-        // Arrange
-        when(mockSchedulerService.getEvents()).thenReturn(new ArrayList<>());
+        // Arrange: Create a mock Event object to add
+        Event newEvent = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
 
         // Act
         controller.handleAddEventForTesting();
 
         // Assert
-        verify(mockSchedulerService, times(1)).addEvent(any(Event.class));
-        verify(mockSchedulerService, times(1)).saveEvents();
+        verify(mockEventAPIClient, times(1)).addEvent(any(Event.class));
     }
 
     @Test
-    public void testHandleRemoveEvent() throws Exception {
-        // Arrange
-        Event eventToRemove = new Event("Event 1", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
-        when(mockSchedulerService.getEvents()).thenReturn(new ArrayList<>(List.of(eventToRemove)));
-        controller.calendarListView.getItems().add(eventToRemove.toString()); // Add event to ListView
-        controller.calendarListView.getSelectionModel().select(0);
+public void testHandleRemoveEvent() throws Exception {
+    // Arrange: Create a mock Event to remove
+    Event eventToRemove = new Event("Event 1", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
+    eventToRemove.setId("12345");
+    List<Event> mockEvents = new ArrayList<>(List.of(eventToRemove));
 
-        // Act
-        controller.handleRemoveEventForTesting();
+    // Mock the API client to return this event list before deletion
+    when(mockEventAPIClient.getAllEvents()).thenReturn(mockEvents);
 
-        // Assert
-        verify(mockSchedulerService, times(1)).saveEvents();
-        assertFalse(controller.calendarListView.getItems().contains(eventToRemove.toString()));
+    // Populate the ListView and select the item to delete
+    controller.updateCalendarView();
+    controller.calendarListView.getSelectionModel().select(0); // Select the item to delete
 
-    }
+    // Act: Perform the delete action
+    controller.handleRemoveEventForTesting();
+
+    // Verify that deleteEvent was called on mockEventAPIClient
+    verify(mockEventAPIClient, times(1)).deleteEvent(eventToRemove.getId());
+
+    // Simulate the API returning an updated empty list after deletion
+    when(mockEventAPIClient.getAllEvents()).thenReturn(new ArrayList<>());
+
+    // Refresh the view to reflect the deletion
+    controller.updateCalendarView();
+
+    // Assert: Confirm the ListView no longer contains the deleted event
+    assertFalse(controller.calendarListView.getItems().contains(eventToRemove.toString()),
+        "ListView should no longer contain the deleted event.");
+}
+
 }

@@ -1,12 +1,12 @@
 package teamscheduler.domain.managers;
 
-import teamscheduler.domain.models.Event;
-import teamscheduler.domain.services.SchedulerService;
-import teamscheduler.domain.services.StorageService;
-
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+
+import teamscheduler.domain.models.Event;
+import teamscheduler.domain.services.SchedulerService;
+import teamscheduler.domain.services.StorageService;
 
 public class SchedulerManager implements SchedulerService {
     private List<Event> events;
