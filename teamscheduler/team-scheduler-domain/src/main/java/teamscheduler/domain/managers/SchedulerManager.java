@@ -15,9 +15,8 @@ import java.util.List;
  * Implements a SchedulerService as an out-adapter.
  * @see StorageService
  */
-@Service
 public class SchedulerManager implements SchedulerService {
-    private final List<Event> events;
+    private List<Event> events = new ArrayList<>();
     private final StorageService storageService;
 
     /**
@@ -41,7 +40,6 @@ public class SchedulerManager implements SchedulerService {
             throw new IllegalArgumentException("storageService cannot be null");
         }
         this.storageService = storageService;
-        this.events = new ArrayList<>();
 
         if (loadFromFile) {
             loadEvents();
@@ -54,7 +52,9 @@ public class SchedulerManager implements SchedulerService {
      */
     @Override
     public void addEvent(Event event) {
-        this.events.add(event);
+        System.out.println("Adding event to SchedulerManager: " + event);
+        events.add(event);
+        System.out.println("Current events in SchedulerManager: " + events);
     }
 
     /**
@@ -63,10 +63,7 @@ public class SchedulerManager implements SchedulerService {
      */
     @Override
     public void removeEvent(Event event) {
-        if (!this.events.contains(event)) {
-            throw new IllegalArgumentException("Event does not exist");
-        }
-        this.events.remove(event);
+        events.remove(event);
     }
 
     /**
@@ -75,7 +72,7 @@ public class SchedulerManager implements SchedulerService {
      */
     @Override
     public List<Event> getEvents() {
-        return this.events;
+        return events;
     }
 
     /**
@@ -138,7 +135,6 @@ public class SchedulerManager implements SchedulerService {
             e.printStackTrace();
         }
     }
-
 
     public static void main(String[] args) {
         System.out.println("Hello, Team Scheduler!");
