@@ -50,7 +50,8 @@ public class EventController {
 
     // Remove an event by ID
     @DeleteMapping("/{id}")
-    public void removeEvent(@PathVariable int id) {
+    public void removeEvent(@PathVariable String id) {
+        System.out.println("Backend received DELETE request for ID: " + id);
         eventService.removeEventById(id);
     }
 
@@ -73,8 +74,10 @@ public class EventController {
     }
 
     @PutMapping("/{id}")
-    public Event updateEvent(@PathVariable int id, @RequestBody Event updatedEvent) {
-        return eventService.updateEvent(id, updatedEvent);
+public Event updateEvent(@PathVariable String id, @RequestBody Event updatedEvent) {
+    System.out.println("Received update request for ID: " + id + " with body: " + updatedEvent);
+    return eventService.updateEvent(id, updatedEvent);
 }
+
 
 }
