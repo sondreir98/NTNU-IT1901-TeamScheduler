@@ -5,4 +5,5 @@ module teamscheduler.domain {
     exports teamscheduler.domain.managers;
     exports teamscheduler.domain.models;
     exports teamscheduler.domain.services;
+  exports teamscheduler.domain.mappers;
 }

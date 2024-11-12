@@ -7,6 +7,7 @@
         <groupId>jesobi</groupId>
         <artifactId>teamscheduler</artifactId>
         <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>teamscheduler.persistence</artifactId>
@@ -26,7 +27,14 @@
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
-        <!-- Jackson Databind for JSON serialization -->  
+        <!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-core -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+        </dependency>
+
+        <!-- Jackson Databind for JSON serialization -->
+        <!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
