@@ -62,13 +62,13 @@
         <!-- Core and Persistence Modules -->
         <dependency>
             <groupId>jesobi</groupId>
-            <artifactId>team-scheduler-domain</artifactId>
+            <artifactId>teamscheduler.domain</artifactId>
             <version>${project.version}</version>
         </dependency>
 
         <dependency>
             <groupId>jesobi</groupId>
-            <artifactId>team-scheduler-persistence</artifactId>
+            <artifactId>teamscheduler.persistence</artifactId>
             <version>${project.version}</version>
         </dependency>
 

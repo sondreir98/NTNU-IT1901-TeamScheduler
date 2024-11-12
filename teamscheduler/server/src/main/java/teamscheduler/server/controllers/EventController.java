@@ -50,7 +50,7 @@ public class EventController {
 
     // Remove an event by ID
     @DeleteMapping("/{id}")
-    public void removeEvent(@PathVariable int id) {
+    public void removeEvent(@PathVariable String id) {
         eventService.removeEventById(id);
     }
 

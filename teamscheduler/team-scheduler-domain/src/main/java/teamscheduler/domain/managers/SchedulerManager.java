@@ -34,6 +34,11 @@ public class SchedulerManager implements SchedulerService {
         events.remove(event);
     }
 
+    // New method to remove an event by its ID
+    public void removeEventById(String id) {
+        events.removeIf(event -> event.getId().equals(id)); // Match by string ID and remove
+    }
+
     @Override
     public List<Event> getEvents() {
         return events;

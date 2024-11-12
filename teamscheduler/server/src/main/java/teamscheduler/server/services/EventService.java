@@ -4,12 +4,12 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
+import teamscheduler.domain.managers.SchedulerManager;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import teamscheduler.domain.managers.SchedulerManager;
 import teamscheduler.domain.models.Event;
 import teamscheduler.domain.services.StorageService;
 
@@ -40,12 +40,8 @@ public class EventService {
         return event;
     }
 
-    public void removeEventById(int id) {
-        List<Event> events = schedulerManager.getEvents();
-        if (id >= 0 && id < events.size()) {
-            Event event = events.get(id);
-            schedulerManager.removeEvent(event);
-        }
+    public void removeEventById(String id) {
+        schedulerManager.removeEventById(id);
     }
 
     public void clearEvents() {
