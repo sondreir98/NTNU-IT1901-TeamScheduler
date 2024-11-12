@@ -26,6 +26,8 @@ public class EventAPIClient {
     this.client = HttpClient.newHttpClient();
     this.objectMapper = new ObjectMapper();
     this.objectMapper.registerModule(new JavaTimeModule()); // Add JavaTimeModule support
+    this.objectMapper.configure(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false); // Serialize as ISO-8601
+
 }
 
     // Get all events
@@ -68,16 +70,38 @@ public class EventAPIClient {
     }
 
     public Event updateEvent(String eventId, Event updatedEvent) throws Exception {
+        // Convert the updated event to JSON
         String jsonEvent = objectMapper.writeValueAsString(updatedEvent);
+    
+        // Log the request body for debugging
+        System.out.println("Update request body: " + jsonEvent);
+    
+        // Create the HTTP PUT request
         HttpRequest request = HttpRequest.newBuilder()
             .uri(new URI(BASE_URL + "/" + eventId))
             .header("Content-Type", "application/json")
             .PUT(HttpRequest.BodyPublishers.ofString(jsonEvent, StandardCharsets.UTF_8))
             .build();
     
+        // Send the request and get the response
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        return objectMapper.readValue(response.body(), Event.class);
+    
+        // Log the response for debugging
+        System.out.println("Update response body: " + response.body());
+    
+        // Handle non-200 responses
+        if (response.statusCode() != 200) {
+            System.err.println("Server returned error: " + response.body());
+            throw new RuntimeException("Update failed with status " + response.statusCode() + ": " + response.body());
+        }
+    
+        // Deserialize and return the updated event
+        return objectMapper.readerFor(Event.class).readValue(response.body());
     }
+    
+    
+    
+    
 
     public List<Event> loadEventsFromFile(File file) throws IOException {
     System.out.println("Reading events from file: " + file.getAbsolutePath()); // Debug
