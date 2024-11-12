@@ -21,6 +21,9 @@
                 <DatePicker fx:id="eventEndDatePicker" promptText="End Date"/>
                 <Button text="Add Event" onAction="#handleAddEvent"/>
                 <Button text="Remove Selected Event" onAction="#handleRemoveEvent"/>
+                <TextField fx:id="descriptionField" promptText="Description" />
+                <TextField fx:id="locationField" promptText="Location" />
+                <Button text="Update Event" onAction="#handleUpdateEvent" />
             </children>
         </HBox>
 
