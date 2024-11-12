@@ -1,13 +1,16 @@
 package teamscheduler.domain.managers;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import teamscheduler.domain.models.Event;
 import teamscheduler.domain.services.SchedulerService;
 import teamscheduler.domain.services.StorageService;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
 public class SchedulerManager implements SchedulerService {
     private List<Event> events;
     private final StorageService storageService;
@@ -16,6 +19,7 @@ public class SchedulerManager implements SchedulerService {
         this(storageService, true);
     }
 
+    @Autowired
     public SchedulerManager(StorageService storageService, boolean loadFromFile) {
         this.events = new ArrayList<>();
         this.storageService = storageService;

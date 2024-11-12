@@ -37,7 +37,6 @@
         <module>team-scheduler-persistence</module>
         <module>server</module>
         <module>team-scheduler-ui</module>
-        <module>restapi</module>
     </modules>
 
     <properties>
@@ -71,11 +70,34 @@
     <dependencyManagement>
 
         <dependencies>
+            <!-- Spring Boot dependencies -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter</artifactId>
+                <version>3.3.4</version>
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-beans</artifactId>
+                <version>${springboot.framework.verion}</version>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/org.springframework/spring-context -->
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-context</artifactId>
+                <version>${springboot.framework.verion}</version>
+            </dependency>
+
             <dependency>
                 <groupId>com.puppycrawl.tools</groupId>
                 <artifactId>checkstyle</artifactId>
                 <version>6.4.1</version>
             </dependency>
+
             
             <dependency>
                 <groupId>org.junit.jupiter</groupId>
@@ -114,15 +136,6 @@
                 <groupId>com.fasterxml.jackson.datatype</groupId>
                 <artifactId>jackson-datatype-jsr310</artifactId>
                 <version>2.17.2</version>
-            </dependency>
-
-
-
-            <!-- https://mvnrepository.com/artifact/org.springframework/spring-beans -->
-            <dependency>
-                <groupId>org.springframework</groupId>
-                <artifactId>spring-beans</artifactId>
-                <version>${springboot.framework.verion}</version>
             </dependency>
 
             <!-- Mockito -->

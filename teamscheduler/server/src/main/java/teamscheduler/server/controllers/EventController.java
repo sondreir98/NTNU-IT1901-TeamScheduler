@@ -1,80 +1,51 @@
 package teamscheduler.server.controllers;
 
-import java.io.IOException;
-import java.time.LocalDate;
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
+import org.springframework.web.bind.annotation.*;
 import teamscheduler.domain.models.Event;
-import teamscheduler.server.services.EventService;
+import teamscheduler.domain.services.SchedulerService;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/events")
 public class EventController {
 
+    private final SchedulerService schedulerService;
+
     @Autowired
-    private EventService eventService;
+    public EventController(SchedulerService schedulerService) {
+        this.schedulerService = schedulerService;
+    }
 
     @GetMapping
-    public List<Event> getAllEvents(
-        @RequestParam(required = false) String location,
-        @RequestParam(required = false) LocalDate startDate,
-        @RequestParam(required = false) String sort) {
-        List<Event> events = eventService.getAllEvents();
-        System.out.println("EventService returned events: " + events); // Debugging line
-        return events;
+    public List<Event> getAllEvents() {
+        return schedulerService.getEvents();
     }
 
-
-    // Retrieve an event by ID
     @GetMapping("/{id}")
-    public Event getEventById(@PathVariable int id) {
-        return eventService.getEventById(id);
+    public Event getEventById(@PathVariable String id) {
+        return schedulerService.getEvents().stream()
+            .filter(event -> event.getId().equals(id))
+            .findFirst()
+            .orElse(null); // You might want to throw an exception here
     }
 
-    // Add a new event
     @PostMapping
     public Event addEvent(@RequestBody Event event) {
-        return eventService.addEvent(event);
+        schedulerService.addEvent(event);
+        return event;
     }
 
-    // Remove an event by ID
     @DeleteMapping("/{id}")
-    public void removeEvent(@PathVariable int id) {
-        eventService.removeEventById(id);
+    public void deleteEvent(@PathVariable String id) {
+        Event eventToRemove = schedulerService.getEvents().stream()
+            .filter(event -> event.getId().equals(id))
+            .findFirst()
+            .orElse(null);
+
+        if (eventToRemove != null) {
+            schedulerService.removeEvent(eventToRemove);
+        }
     }
-
-    // Clear all events
-    @DeleteMapping
-    public void clearEvents() {
-        eventService.clearEvents();
-    }
-
-    // Save events to file
-    @PostMapping("/save")
-    public void saveEvents() throws IOException {
-        eventService.saveEvents();
-    }
-
-    // Load events from file
-    @PostMapping("/load")
-    public void loadEvents() {
-        eventService.loadEvents();
-    }
-
-    @PutMapping("/{id}")
-    public Event updateEvent(@PathVariable int id, @RequestBody Event updatedEvent) {
-        return eventService.updateEvent(id, updatedEvent);
-}
-
 }
