@@ -37,6 +37,7 @@
         <module>team-scheduler-persistence</module>
         <module>server</module>
         <module>team-scheduler-ui</module>
+        <module>restapi</module>
     </modules>
 
     <properties>
