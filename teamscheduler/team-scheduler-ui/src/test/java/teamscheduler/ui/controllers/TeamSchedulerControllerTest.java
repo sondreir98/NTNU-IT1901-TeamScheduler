@@ -65,6 +65,8 @@ public class TeamSchedulerControllerTest {
         verify(mockEventAPIClient, times(1)).addEvent(any(Event.class));
     }
 
+
+
     @Test
     public void testHandleRemoveEvent() throws Exception {
         // Arrange: Create a mock Event to remove
