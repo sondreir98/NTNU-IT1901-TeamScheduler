@@ -79,6 +79,14 @@ public class TeamSchedulerController {
     public void setCalendarListView(ListView<String> calendarListView) {
         this.calendarListView = calendarListView;
     }
+    
+    public void setDescriptionField(TextField descriptionField) {
+        this.descriptionField = descriptionField;
+    }
+    
+    public void setLocationField(TextField locationField) {
+        this.locationField = locationField;
+    }
 
     public void setDescriptionField(TextField descriptionField) { this.descriptionField = descriptionField; }
 
