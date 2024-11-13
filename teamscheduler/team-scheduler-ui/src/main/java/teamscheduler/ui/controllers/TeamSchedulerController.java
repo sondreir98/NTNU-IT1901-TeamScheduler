@@ -1,11 +1,6 @@
 /*team-scheduler/ui/src/main/java/org/teamscheduler/PrimaryController.java */
 
 package teamscheduler.ui.controllers;
-import java.io.File;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -17,6 +12,12 @@ import teamscheduler.domain.models.Event;
 import teamscheduler.domain.services.SchedulerService;
 import teamscheduler.ui.api.EventAPIClient;
 import teamscheduler.ui.application.TeamSchedulerApp;
+
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
 
 public class TeamSchedulerController {
 
@@ -78,6 +79,10 @@ public class TeamSchedulerController {
     public void setCalendarListView(ListView<String> calendarListView) {
         this.calendarListView = calendarListView;
     }
+
+    public void setDescriptionField(TextField descriptionField) { this.descriptionField = descriptionField; }
+
+    public void setLocationField(TextField locationField) { this.locationField = locationField; }
 
     public void handleAddEventForTesting() throws Exception {
         handleAddEvent();

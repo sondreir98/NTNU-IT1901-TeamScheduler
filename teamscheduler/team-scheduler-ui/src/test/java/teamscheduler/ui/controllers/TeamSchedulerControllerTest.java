@@ -1,26 +1,24 @@
 package teamscheduler.ui.controllers;
 
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import teamscheduler.domain.models.Event;
+import teamscheduler.ui.api.EventAPIClient;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import static org.mockito.ArgumentMatchers.any;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-import org.mockito.MockitoAnnotations;
-
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
-import teamscheduler.domain.models.Event;
-import teamscheduler.ui.api.EventAPIClient;
+import static org.mockito.Mockito.*;
 
 public class TeamSchedulerControllerTest {
 
@@ -42,6 +40,8 @@ public class TeamSchedulerControllerTest {
         controller.setEventNameField(new TextField("Meeting"));
         controller.setEventStartDatePicker(new DatePicker(LocalDate.now()));
         controller.setEventEndDatePicker(new DatePicker(LocalDate.now().plusDays(1)));
+        controller.setDescriptionField(new TextField(""));
+        controller.setLocationField(new TextField(""));
     }
 
     @Test
