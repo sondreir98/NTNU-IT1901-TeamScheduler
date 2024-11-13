@@ -15,8 +15,6 @@ class EventTest {
     private String eventName;
     private LocalDateTime startDateTime;
     private LocalDateTime endDateTime;
-    private String description;
-    private String location;
 
     @BeforeEach
     void setUp() {
@@ -33,8 +31,8 @@ class EventTest {
                 "Start date/time should match the constructor parameter.");
         assertEquals(endDateTime, event.getEndDateTime(), "End date/time should match the constructor parameter.");
 
-        assertEquals(event.getDescription(), "");
-        assertEquals(event.getLocation(), "");
+        assertNull(event.getDescription(), "Description should be null initially.");
+        assertNull(event.getLocation(), "Location should be null initially.");
     }
 
     @Test
@@ -47,8 +45,8 @@ class EventTest {
 
     @Test
     void testSetters() {
-        description = "Discuss project milestones.";
-        location = "Realfagsbygget";
+        String description = "Discuss project milestones.";
+        String location = "Realfagsbygget";
 
         event.setDescription(description);
         event.setLocation(location);
