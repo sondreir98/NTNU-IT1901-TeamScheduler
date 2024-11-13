@@ -1,21 +1,21 @@
 package teamscheduler.persistence.implementations;
 
+import teamscheduler.domain.mappers.EventMapper;
+import teamscheduler.domain.models.Event;
+import teamscheduler.domain.services.StorageService;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import teamscheduler.domain.models.Event;
-import teamscheduler.domain.services.StorageService;
-import teamscheduler.persistence.mappers.EventMapper;
-
 public class StorageHandler implements StorageService {
 
     private static final String DEFAULT_FILE_PATH = "events.json";
-    private final EventMapper eventMapper; // Add EventMapper instance
+    private final EventMapper eventMapper;
 
     public StorageHandler() {
-        this.eventMapper = new EventMapper(); // Initialize EventMapper
+        this.eventMapper = new EventMapper();
     }
 
     @Override
@@ -37,7 +37,7 @@ public class StorageHandler implements StorageService {
         if (!file.exists()) {
             return new ArrayList<>();
         }
-        String json = java.nio.file.Files.readString(file.toPath()); // Read JSON from file
+        String json = java.nio.file.Files.readString(file.toPath());
         return eventMapper.fromJson(json); // Use EventMapper to convert JSON to events
     }
 

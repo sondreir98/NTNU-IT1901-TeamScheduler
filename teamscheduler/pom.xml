@@ -1,5 +1,5 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>jesobi</groupId>
@@ -37,6 +37,7 @@
         <module>team-scheduler-persistence</module>
         <module>server</module>
         <module>team-scheduler-ui</module>
+        <module>restapi</module>
     </modules>
 
     <properties>
@@ -46,6 +47,13 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <javafx.version>${java.version}</javafx.version>
         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
+
+        <!-- Jackson version -->
+        <jackson.version>2.17.2</jackson.version>
+
+        <!-- Springboot versions -->
+        <springboot.framework.verion>6.1.14</springboot.framework.verion>
+        <springboot.starter.version>3.3.5</springboot.starter.version>
 
         <!-- For domain dependencies: prev 5.8.1 -->
         <junit.version>5.11.2</junit.version>
@@ -62,19 +70,41 @@
         <maven.toolchains.plugin.version>3.2.0</maven.toolchains.plugin.version>
         <maven.wrapper.plugin.version>3.2.0</maven.wrapper.plugin.version>
 
-        <!-- Set to false to run tests: -DskipTests=true -->
+        <!-- To disable test add flag: -DskipTests=true -->
         <skipTests>false</skipTests>
     </properties>
 
     <dependencyManagement>
 
         <dependencies>
+            <!-- Spring Boot dependencies -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter</artifactId>
+                <version>${springboot.starter.version}</version>
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-beans</artifactId>
+                <version>${springboot.framework.verion}</version>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/org.springframework/spring-context -->
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-context</artifactId>
+                <version>${springboot.framework.verion}</version>
+            </dependency>
+
             <dependency>
                 <groupId>com.puppycrawl.tools</groupId>
                 <artifactId>checkstyle</artifactId>
                 <version>6.4.1</version>
             </dependency>
-            
+
             <dependency>
                 <groupId>org.junit.jupiter</groupId>
                 <artifactId>junit-jupiter-api</artifactId>
@@ -93,15 +123,25 @@
                 <version>${junit.version}</version>
                 <scope>test</scope>
             </dependency>
+
+            <!-- Jackson -->
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
                 <artifactId>jackson-databind</artifactId>
-                <version>2.17.2</version>
+                <version>${jackson.version}</version>
             </dependency>
+
             <dependency>
                 <groupId>com.fasterxml.jackson.datatype</groupId>
                 <artifactId>jackson-datatype-jsr310</artifactId>
-                <version>2.17.2</version>
+                <version>${jackson.version}</version>
             </dependency>
 
             <!-- Mockito -->
@@ -114,7 +154,6 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
-    
     <build>
         <pluginManagement>
 
@@ -195,7 +234,7 @@
                     </executions>
                     <configuration>
                         <linkXRef>false</linkXRef>
-                        <failOnViolation>false</failOnViolation> <!-- Gir fleksibilitet, ingen build-feil -->
+                        <failOnViolation>false</failOnViolation>
                     </configuration>
                 </plugin>
 
@@ -203,7 +242,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-enforcer-plugin</artifactId>
-                    <version>${maven.enforcer.plugin.version}</version> <!-- Use the latest stable version -->
+                    <version>${maven.enforcer.plugin.version}</version>
                     <executions>
                         <execution>
                             <id>enforce-rules</id>
@@ -216,7 +255,6 @@
                                     <requireJavaVersion>
                                         <version>[17,23)</version>
                                     </requireJavaVersion>
-                                    <!-- Check for dependency convergence -->
                                     <dependencyConvergence />
                                 </rules>
                                 <failFast>true</failFast>
@@ -240,8 +278,6 @@
                     </executions>
                     <configuration>
                         <configLocation>google_checks.xml</configLocation>
-                        
-
                         <consoleOutput>true</consoleOutput>
                         <failOnViolation>false</failOnViolation>
                     </configuration>
@@ -262,7 +298,8 @@
                     </executions>
                     <configuration>
                         <effort>min</effort>
-                        <threshold>High</threshold> <!-- Only high priority issues are flagged -->
+                        <!-- Adjust threshold to determine when to fail -->
+                        <threshold>High</threshold>
                         <failOnError>false</failOnError>
                     </configuration>
                 </plugin>

@@ -1,13 +1,14 @@
-package teamscheduler.persistence.mappers;
+package teamscheduler.domain.mappers;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import teamscheduler.domain.models.Event;
+
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-import teamscheduler.domain.models.Event;
 
 public class EventMapperTest {
 
@@ -38,6 +39,6 @@ public class EventMapperTest {
         List<Event> deserializedEvents = eventMapper.fromJson(json);
 
         assertEquals(events.size(), deserializedEvents.size());
-        assertEquals(events.get(0).getEventName(), deserializedEvents.get(0).getEventName());
+        assertEquals(events.getFirst().getEventName(), deserializedEvents.getFirst().getEventName());
     }
 }

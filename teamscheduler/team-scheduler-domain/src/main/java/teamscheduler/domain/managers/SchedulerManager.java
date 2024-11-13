@@ -1,72 +1,139 @@
 package teamscheduler.domain.managers;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import teamscheduler.domain.models.Event;
 import teamscheduler.domain.services.SchedulerService;
 import teamscheduler.domain.services.StorageService;
 
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * A service class that manages storage and the state of events in a session.
+ * Implements a SchedulerService as an out-adapter.
+ * @see StorageService
+ */
 public class SchedulerManager implements SchedulerService {
-    private List<Event> events;
+    private List<Event> events = new ArrayList<>();
     private final StorageService storageService;
 
+    /**
+     * Constructs an overloaded SchedulerManager that loads files from persistence by default.
+     * @param storageService injects a StorageService for saving and loading from persistence.
+     * @throws IllegalArgumentException if storageService is null.
+     */
+    @Autowired
     public SchedulerManager(StorageService storageService) {
         this(storageService, true);
     }
 
+    /**
+     * Constructs a new SchedulerManager to store events loading and saving event-files to persistence
+     * @param storageService injects a StorageService for saving and loading from persistence.
+     * @param loadFromFile will immediately load from file if true.
+     * @throws IllegalArgumentException if storageService is null.
+     */
     public SchedulerManager(StorageService storageService, boolean loadFromFile) {
-        this.events = new ArrayList<>();
+        if (storageService == null) {
+            throw new IllegalArgumentException("storageService cannot be null");
+        }
         this.storageService = storageService;
+
         if (loadFromFile) {
             loadEvents();
         }
     }
 
+    /**
+     * Adds events locally to the current state of the SchedulerManager
+     * @param event : the new event to be added
+     */
     @Override
     public void addEvent(Event event) {
+        System.out.println("Adding event to SchedulerManager: " + event);
         events.add(event);
+        System.out.println("Current events in SchedulerManager: " + events);
     }
 
+    /**
+     * Removes an event from the SchedulerMangers list of events
+     * @param event : the event to be removed
+     */
     @Override
     public void removeEvent(Event event) {
         events.remove(event);
     }
 
+    /**
+     * Returns the events in the current session.
+     * @return List<Event> of the events for this session.
+     */
     @Override
     public List<Event> getEvents() {
         return events;
     }
 
-    @Override
+    /**
+     * Saves the events of the session to file at DEFAULT_FILE_PATH.
+     * @throws IOException if an error occurs when attempting to save the file.
+    */
+     @Override
     public void saveEvents() throws IOException {
         storageService.saveEvents(events);
     }
 
+    /**
+     * Saves the events of the session.
+     * @param filePath : the path to where the file should be saved.
+     * @throws IOException if an error occurs when attempting to save the file.
+     */
     @Override
     public void saveEvents(String filePath) throws IOException {
         storageService.saveEvents(events, filePath);
     }
 
+    /**
+     * clears this SchedulerManagers list of events
+     */
     @Override
     public void clearEvents() {
         events.clear();
     }
 
+    /**
+     * Loads events from the users storage into this SchedulerMangers list of events.
+     * Loads the events from default file path
+     */
     @Override
     public void loadEvents() {
         try {
-            events = storageService.loadEvents();
+            storageService.loadEvents()
+                .stream()
+                .filter(e -> !this.events.contains(e))
+                .forEach(this.events::add);
         } catch (IOException e) {
+            //TODO: add logger
             e.printStackTrace();
-            events = new ArrayList<>();
         }
     }
 
+    /**
+     * Loads events from the users storage into this SchedulerMangers list of events.
+     * @param filePath the filepath of the file that is loaded.
+     */
     @Override
-    public void loadEvents(String filePath) throws IOException {
-        events = storageService.loadEvents(filePath);
+    public void loadEvents(String filePath) {
+        try {
+            List<Event> newEvents = storageService.loadEvents(filePath);
+            newEvents.stream()
+                .filter(e -> !this.events.contains(e))
+                .forEach(this.events::add);
+        } catch (IOException e) {
+            //TODO: add logger
+            e.printStackTrace();
+        }
     }
 
     public static void main(String[] args) {

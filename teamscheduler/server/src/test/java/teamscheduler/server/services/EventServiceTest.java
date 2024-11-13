@@ -1,15 +1,15 @@
 package teamscheduler.server.services;
 
-import java.time.LocalDateTime;
-
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.mockito.Mockito.mock;
-
 import teamscheduler.domain.managers.SchedulerManager;
 import teamscheduler.domain.models.Event;
 import teamscheduler.domain.services.StorageService;
+
+import java.time.LocalDateTime;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
 
 public class EventServiceTest {
 
@@ -29,8 +29,4 @@ public class EventServiceTest {
         eventService.addEvent(event);
         assertTrue(eventService.getAllEvents().contains(event));
     }
-
-    
-
-    // Add tests for remove, update, and save/load events
 }

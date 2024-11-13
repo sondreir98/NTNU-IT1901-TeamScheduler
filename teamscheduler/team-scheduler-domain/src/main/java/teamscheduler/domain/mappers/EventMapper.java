@@ -1,12 +1,11 @@
-package teamscheduler.persistence.mappers;
-
-import java.io.IOException;
-import java.util.List;
+package teamscheduler.domain.mappers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-
 import teamscheduler.domain.models.Event;
+
+import java.io.IOException;
+import java.util.List;
 
 /**
  * This class is currently not in use.
@@ -24,7 +23,7 @@ public class EventMapper {
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
     static {
-        objectMapper.registerModule(new JavaTimeModule()); // Registrer JavaTimeModule for LocalDateTime-støtte
+        objectMapper.registerModule(new JavaTimeModule());
     }
 
     /**

@@ -6,10 +6,12 @@ import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Event implements Serializable {
 
-    @JsonProperty("id") // Explicitly include in serialization
+    @JsonProperty("id")
     private String id; 
 
     private String eventName;   
@@ -18,12 +20,11 @@ public class Event implements Serializable {
     private String description;
     private String location;
 
-    // Default constructor
+
     public Event() {
         this.id = UUID.randomUUID().toString();
     }
 
-    // Constructor with parameters for JSON deserialization
     @JsonCreator
     public Event(
             @JsonProperty("eventName") String eventName,
