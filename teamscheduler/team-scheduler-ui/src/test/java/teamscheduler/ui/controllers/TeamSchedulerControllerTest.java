@@ -1,14 +1,10 @@
 package teamscheduler.ui.controllers;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertFalse;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -33,43 +29,41 @@ public class TeamSchedulerControllerTest {
     @InjectMocks
     private TeamSchedulerController controller;
 
-   @Mock
-private SchedulerService mockSchedulerService;
+    @Mock
+    private SchedulerService mockSchedulerService;
 
-@BeforeEach
-public void setUp() {
+    @BeforeEach
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
 
-    MockitoAnnotations.openMocks(this);
+        controller = new TeamSchedulerController();
+        controller.setCalendarListView(new ListView<>());
+        controller.setEventAPIClient(mockEventAPIClient);
+        controller.setSchedulerService(mockSchedulerService); // Inject mock SchedulerService
 
-
-    controller = new TeamSchedulerController();
-    controller.setCalendarListView(new ListView<>());
-    controller.setEventAPIClient(mockEventAPIClient);
-    controller.setSchedulerService(mockSchedulerService); // Inject mock SchedulerService
-
-    // Initialize all UI components
-    controller.setEventNameField(new TextField("Meeting"));
-    controller.setEventStartDatePicker(new DatePicker(LocalDate.now()));
-    controller.setEventEndDatePicker(new DatePicker(LocalDate.now().plusDays(1)));
-    controller.setDescriptionField(new TextField("Meeting description"));
-    controller.setLocationField(new TextField("Meeting location"));
-}
+        // Initialize all UI components
+        controller.setEventNameField(new TextField("Meeting"));
+        controller.setEventStartDatePicker(new DatePicker(LocalDate.now()));
+        controller.setEventEndDatePicker(new DatePicker(LocalDate.now().plusDays(1)));
+        controller.setDescriptionField(new TextField("Meeting description"));
+        controller.setLocationField(new TextField("Meeting location"));
+    }
 
 
 
     @Test
-public void testHandleAddEvent() throws Exception {
-    // Arrange: Create a mock Event object to add
-    Event newEvent = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
-    newEvent.setDescription("Mock description");
-    newEvent.setLocation("Mock location");
+    public void testHandleAddEvent() throws Exception {
+        // Arrange: Create a mock Event object to add
+        Event newEvent = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
+        newEvent.setDescription("Mock description");
+        newEvent.setLocation("Mock location");
 
-    // Act
-    controller.handleAddEventForTesting();
+        // Act
+        controller.handleAddEventForTesting();
 
-    // Assert
-    verify(mockEventAPIClient, times(1)).addEvent(any(Event.class));
-}
+        // Assert
+        verify(mockEventAPIClient, times(1)).addEvent(any(Event.class));
+    }
 
 
 
@@ -106,6 +100,4 @@ public void testHandleAddEvent() throws Exception {
         assertFalse(controller.calendarListView.getItems().contains(eventToRemove.toString()),
             "ListView should no longer contain the deleted event.");
     }
-
-
 }

@@ -79,14 +79,6 @@ public class TeamSchedulerController {
     public void setCalendarListView(ListView<String> calendarListView) {
         this.calendarListView = calendarListView;
     }
-    
-    public void setDescriptionField(TextField descriptionField) {
-        this.descriptionField = descriptionField;
-    }
-    
-    public void setLocationField(TextField locationField) {
-        this.locationField = locationField;
-    }
 
     public void setDescriptionField(TextField descriptionField) { this.descriptionField = descriptionField; }
 
@@ -205,7 +197,7 @@ void handleRemoveEvent() {
 
 
     @FXML
-    private void handleAddCalendarFromFile() throws IOException, ClassNotFoundException {
+    private void handleAddCalendarFromFile() throws ClassNotFoundException {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load Events");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar Files", "*.json"));
@@ -277,6 +269,7 @@ private void handleLoadEvents() {
             System.out.println("SchedulerManager events after sync: " + schedulerService.getEvents());
         } catch (Exception e) {
             showErrorAlert("Load Error", "Could not load events: " + e.getMessage());
+            // TODO: add proper logger
             e.printStackTrace(); // Log stack trace for debugging
         }
     }
@@ -299,6 +292,7 @@ private void handleClearEvents() {
         System.out.println("Calendar view updated after clearing events.");
     } catch (Exception e) {
         showErrorAlert("Clear Error", "Could not clear events: " + e.getMessage());
+        // TODO: add proper logger
         e.printStackTrace();
     }
 }
