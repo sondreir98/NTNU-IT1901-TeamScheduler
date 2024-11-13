@@ -1,22 +1,13 @@
 package teamscheduler.server.controllers;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import teamscheduler.domain.models.Event;
+import teamscheduler.server.services.EventService;
+
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
-import teamscheduler.domain.models.Event;
-import teamscheduler.server.services.EventService;
 
 @RestController
 @RequestMapping("/api/events")
@@ -74,10 +65,8 @@ public class EventController {
     }
 
     @PutMapping("/{id}")
-public Event updateEvent(@PathVariable String id, @RequestBody Event updatedEvent) {
-    System.out.println("Received update request for ID: " + id + " with body: " + updatedEvent);
-    return eventService.updateEvent(id, updatedEvent);
-}
-
-
+    public Event updateEvent(@PathVariable String id, @RequestBody Event updatedEvent) {
+        System.out.println("Received update request for ID: " + id + " with body: " + updatedEvent);
+        return eventService.updateEvent(id, updatedEvent);
+    }
 }
