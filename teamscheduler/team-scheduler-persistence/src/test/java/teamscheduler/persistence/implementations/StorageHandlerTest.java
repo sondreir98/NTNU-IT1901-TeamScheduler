@@ -1,5 +1,10 @@
 package teamscheduler.persistence.implementations;
 
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import teamscheduler.domain.models.Event;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -7,11 +12,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
-
-import teamscheduler.domain.models.Event;
 
 public class StorageHandlerTest {
 
@@ -33,6 +33,6 @@ public class StorageHandlerTest {
 
         List<Event> loadedEvents = storageHandler.loadEvents(tempFile.getPath());
         assertEquals(events.size(), loadedEvents.size());
-        assertEquals(events.get(0).getEventName(), loadedEvents.get(0).getEventName());
+        assertEquals(events.getFirst().getEventName(), loadedEvents.getFirst().getEventName());
     }
 }

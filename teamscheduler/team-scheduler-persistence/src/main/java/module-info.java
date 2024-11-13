@@ -7,8 +7,6 @@ module teamscheduler.persistence {
     requires spring.beans;
 
     opens teamscheduler.persistence.implementations to com.fasterxml.jackson.databind;
-    opens teamscheduler.persistence.mappers to com.fasterxml.jackson.databind;
 
     exports teamscheduler.persistence.implementations;
-    exports teamscheduler.persistence.mappers;
 }
