@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 /**
  * Provides services to manage events, including adding, updating, deleting,
- * filtering, and saving/loading events. Uses SchedulerManager for event management.
+ * filtering, and saving/loading events. Uses {@link SchedulerManager} for event management.
  */
 @Service
 public class EventService {

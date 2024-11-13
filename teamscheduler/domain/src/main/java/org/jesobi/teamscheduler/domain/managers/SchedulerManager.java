@@ -78,7 +78,7 @@ public class SchedulerManager implements SchedulerService {
      * Saves the events of the session to file at DEFAULT_FILE_PATH.
      * @throws IOException if an error occurs when attempting to save the file.
     */
-     @Override
+    @Override
     public void saveEvents() throws IOException {
         storageService.saveEvents(events);
     }

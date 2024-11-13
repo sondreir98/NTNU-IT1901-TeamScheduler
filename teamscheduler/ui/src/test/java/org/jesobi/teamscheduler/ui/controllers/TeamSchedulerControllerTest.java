@@ -49,12 +49,10 @@ public class TeamSchedulerControllerTest {
         controller.setLocationField(new TextField("Meeting location"));
     }
 
-
-
     @Test
     public void testHandleAddEvent() throws Exception {
         // Arrange: Create a mock Event object to add
-        Event newEvent = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
+        Event newEvent = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusDays(1));
         newEvent.setDescription("Mock description");
         newEvent.setLocation("Mock location");
 
@@ -70,7 +68,7 @@ public class TeamSchedulerControllerTest {
     @Test
     public void testHandleRemoveEvent() throws Exception {
         // Arrange: Create a mock Event to remove
-        Event eventToRemove = new Event("Event 1", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
+        Event eventToRemove = new Event("Event 1", LocalDateTime.now(), LocalDateTime.now().plusDays(1));
         eventToRemove.setId("12345");
         List<Event> mockEvents = new ArrayList<>(List.of(eventToRemove));
 
