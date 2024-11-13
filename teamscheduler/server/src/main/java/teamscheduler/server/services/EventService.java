@@ -1,17 +1,16 @@
 package teamscheduler.server.services;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import teamscheduler.domain.managers.SchedulerManager;
+import teamscheduler.domain.models.Event;
+import teamscheduler.domain.services.StorageService;
+
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import teamscheduler.domain.managers.SchedulerManager;
-import teamscheduler.domain.models.Event;
-import teamscheduler.domain.services.StorageService;
 
 
 @Service
@@ -55,8 +54,6 @@ public class EventService {
         events.removeIf(event -> event.getId().equals(id)); // Match by UUID and remove
     }
     
-
-
     public void clearEvents() {
         schedulerManager.clearEvents();
     }

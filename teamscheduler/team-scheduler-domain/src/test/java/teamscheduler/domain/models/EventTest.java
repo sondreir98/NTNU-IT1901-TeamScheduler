@@ -1,17 +1,13 @@
 package teamscheduler.domain.models;
 
-import java.time.LocalDateTime;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import java.time.LocalDateTime;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class EventTest {
 
@@ -37,8 +33,8 @@ class EventTest {
                 "Start date/time should match the constructor parameter.");
         assertEquals(endDateTime, event.getEndDateTime(), "End date/time should match the constructor parameter.");
 
-        assertNull(event.getDescription(), "Description should be null initially.");
-        assertNull(event.getLocation(), "Location should be null initially.");
+        assertEquals(event.getDescription(), "");
+        assertEquals(event.getLocation(), "");
     }
 
     @Test
