@@ -26,7 +26,9 @@ public class SchedulerManager implements SchedulerService {
 
     @Override
     public void addEvent(Event event) {
+        System.out.println("Adding event to SchedulerManager: " + event);
         events.add(event);
+        System.out.println("Current events in SchedulerManager: " + events);
     }
 
     @Override

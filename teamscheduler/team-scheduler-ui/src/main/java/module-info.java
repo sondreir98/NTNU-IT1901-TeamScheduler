@@ -9,6 +9,7 @@ module teamscheduler.ui {
 
     exports teamscheduler.ui.application;
     exports teamscheduler.ui.controllers;
+    exports teamscheduler.ui.api;
 
     opens teamscheduler.ui.controllers to javafx.fxml; // For FXML injection in controllers
 }

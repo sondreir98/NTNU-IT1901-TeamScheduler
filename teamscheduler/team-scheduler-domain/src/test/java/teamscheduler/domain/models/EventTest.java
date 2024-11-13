@@ -1,17 +1,13 @@
 package teamscheduler.domain.models;
 
-import java.time.LocalDateTime;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import java.time.LocalDateTime;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class EventTest {
 
@@ -19,8 +15,6 @@ class EventTest {
     private String eventName;
     private LocalDateTime startDateTime;
     private LocalDateTime endDateTime;
-    private String description;
-    private String location;
 
     @BeforeEach
     void setUp() {
@@ -51,8 +45,8 @@ class EventTest {
 
     @Test
     void testSetters() {
-        description = "Discuss project milestones.";
-        location = "Realfagsbygget";
+        String description = "Discuss project milestones.";
+        String location = "Realfagsbygget";
 
         event.setDescription(description);
         event.setLocation(location);
