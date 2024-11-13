@@ -1,8 +1,6 @@
 package teamscheduler.domain.managers;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import teamscheduler.domain.models.Event;
 import teamscheduler.domain.services.SchedulerService;
@@ -38,7 +36,7 @@ public class SchedulerManager implements SchedulerService {
      * @param loadFromFile will immediately load from file if true.
      * @throws IllegalArgumentException if storageService is null.
      */
-    public SchedulerManager(StorageService storageService, @Value("${scheduler.loadFromFile:false}") boolean loadFromFile) {
+    public SchedulerManager(StorageService storageService, boolean loadFromFile) {
         if (storageService == null) {
             throw new IllegalArgumentException("storageService cannot be null");
         }
@@ -46,19 +44,14 @@ public class SchedulerManager implements SchedulerService {
         this.events = new ArrayList<>();
 
         if (loadFromFile) {
-            try {
-                loadEvents();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+            loadEvents();
         }
     }
 
     /**
      * Adds events locally to the current state of the SchedulerManager
-     * @param event : the new event to be added, requires NonNull
+     * @param event : the new event to be added
      */
-    @NonNull
     @Override
     public void addEvent(Event event) {
         this.events.add(event);
@@ -66,9 +59,8 @@ public class SchedulerManager implements SchedulerService {
 
     /**
      * Removes an event from the SchedulerMangers list of events
-     * @param event : the event to be removed, requires NonNull
+     * @param event : the event to be removed
      */
-    @NonNull
     @Override
     public void removeEvent(Event event) {
         if (!this.events.contains(event)) {
@@ -116,27 +108,35 @@ public class SchedulerManager implements SchedulerService {
     /**
      * Loads events from the users storage into this SchedulerMangers list of events.
      * Loads the events from default file path
-     * @throws IOException if an error occurs when loading events from file.
      */
     @Override
-    public void loadEvents() throws IOException {
-        storageService.loadEvents()
-            .stream()
-            .filter(e -> !this.events.contains(e))
-            .forEach(e -> this.events.add(e));
+    public void loadEvents() {
+        try {
+            storageService.loadEvents()
+                .stream()
+                .filter(e -> !this.events.contains(e))
+                .forEach(this.events::add);
+        } catch (IOException e) {
+            //TODO: add logger
+            e.printStackTrace();
+        }
     }
 
     /**
      * Loads events from the users storage into this SchedulerMangers list of events.
      * @param filePath the filepath of the file that is loaded.
-     * @throws IOException if an error occurs when loading events from file.
      */
     @Override
-    public void loadEvents(String filePath) throws IOException {
-        List<Event> newEvents = storageService.loadEvents(filePath);
-        newEvents.stream()
-            .filter(e -> !this.events.contains(e))
-            .forEach(e -> this.events.add(e));
+    public void loadEvents(String filePath) {
+        try {
+            List<Event> newEvents = storageService.loadEvents(filePath);
+            newEvents.stream()
+                .filter(e -> !this.events.contains(e))
+                .forEach(this.events::add);
+        } catch (IOException e) {
+            //TODO: add logger
+            e.printStackTrace();
+        }
     }
 
 
