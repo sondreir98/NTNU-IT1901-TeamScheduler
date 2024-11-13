@@ -233,107 +233,107 @@ public class TeamSchedulerController {
     }
 
     @FXML
-private void handleLoadEvents() {
-    FileChooser fileChooser = new FileChooser();
-    fileChooser.setTitle("Load events");
-    fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.json"));
-    File file = fileChooser.showOpenDialog(null);
+    private void handleLoadEvents() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Load events");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.json"));
+        File file = fileChooser.showOpenDialog(null);
 
-    if (file != null) {
-        try {
-            System.out.println("Attempting to load events from: " + file.getAbsolutePath());
+        if (file != null) {
+            try {
+                System.out.println("Attempting to load events from: " + file.getAbsolutePath());
 
-            // Step 1: Clear existing events in the server and SchedulerManager
-            eventAPIClient.clearEvents(); // Clear server events
-            schedulerService.clearEvents(); // Clear local SchedulerManager
-            System.out.println("Cleared all events from the server and local SchedulerManager.");
+                // Step 1: Clear existing events in the server and SchedulerManager
+                eventAPIClient.clearEvents(); // Clear server events
+                schedulerService.clearEvents(); // Clear local SchedulerManager
+                System.out.println("Cleared all events from the server and local SchedulerManager.");
 
-            // Step 2: Load events from the file
-            List<Event> loadedEvents = eventAPIClient.loadEventsFromFile(file);
-            System.out.println("Events loaded from file: " + loadedEvents);
+                // Step 2: Load events from the file
+                List<Event> loadedEvents = eventAPIClient.loadEventsFromFile(file);
+                System.out.println("Events loaded from file: " + loadedEvents);
 
-            // Step 3: Add loaded events to the server and SchedulerManager
-            for (Event event : loadedEvents) {
-                eventAPIClient.addEvent(event); // Add to server
-                schedulerService.addEvent(event); // Add to local SchedulerManager
+                // Step 3: Add loaded events to the server and SchedulerManager
+                for (Event event : loadedEvents) {
+                    eventAPIClient.addEvent(event); // Add to server
+                    schedulerService.addEvent(event); // Add to local SchedulerManager
+                }
+                System.out.println("Loaded events synchronized with server and local SchedulerManager.");
+
+                // Step 4: Refresh the calendar view
+                updateCalendarView();
+                System.out.println("Calendar view updated with loaded events.");
+
+                // Debug: Check local SchedulerManager state
+                System.out.println("SchedulerManager events after sync: " + schedulerService.getEvents());
+            } catch (Exception e) {
+                showErrorAlert("Load Error", "Could not load events: " + e.getMessage());
+                // TODO: add proper logger
+                e.printStackTrace(); // Log stack trace for debugging
             }
-            System.out.println("Loaded events synchronized with server and local SchedulerManager.");
-
-            // Step 4: Refresh the calendar view
-            updateCalendarView();
-            System.out.println("Calendar view updated with loaded events.");
-
-            // Debug: Check local SchedulerManager state
-            System.out.println("SchedulerManager events after sync: " + schedulerService.getEvents());
-        } catch (Exception e) {
-            showErrorAlert("Load Error", "Could not load events: " + e.getMessage());
-            // TODO: add proper logger
-            e.printStackTrace(); // Log stack trace for debugging
         }
     }
-}
 
 
-@FXML
-private void handleClearEvents() {
-    try {
-        // Clear all events from the server
-        eventAPIClient.clearEvents(); 
-        System.out.println("All events cleared from the server.");
-
-        // Clear all events from the local SchedulerManager
-        schedulerService.clearEvents();
-        System.out.println("All events cleared from the local SchedulerManager.");
-
-        // Update the calendar view to reflect the changes
-        updateCalendarView();
-        System.out.println("Calendar view updated after clearing events.");
-    } catch (Exception e) {
-        showErrorAlert("Clear Error", "Could not clear events: " + e.getMessage());
-        // TODO: add proper logger
-        e.printStackTrace();
-    }
-}
-
-@FXML
-void handleUpdateEvent() {
-    int selectedIndex = calendarListView.getSelectionModel().getSelectedIndex();
-    if (selectedIndex >= 0) {
+    @FXML
+    private void handleClearEvents() {
         try {
-            // Fetch the selected event
-            Event selectedEvent = eventAPIClient.getAllEvents().get(selectedIndex);
+            // Clear all events from the server
+            eventAPIClient.clearEvents();
+            System.out.println("All events cleared from the server.");
 
-            // Update fields based on UI input
-            selectedEvent.setEventName(eventNameField.getText());
-            selectedEvent.setStartDateTime(eventStartDatePicker.getValue().atStartOfDay());
-            selectedEvent.setEndDateTime(eventEndDatePicker.getValue().atStartOfDay());
-            selectedEvent.setDescription(descriptionField.getText());
-            selectedEvent.setLocation(locationField.getText());
-
-            // Call the API to update the event
-            eventAPIClient.updateEvent(selectedEvent.getId(), selectedEvent);
-
-            // Sync with server
-            List<Event> updatedEvents = eventAPIClient.getAllEvents();
-
-            // Clear and sync the local scheduler manager
+            // Clear all events from the local SchedulerManager
             schedulerService.clearEvents();
-            for (Event event : updatedEvents) {
-                schedulerService.addEvent(event);
-            }
+            System.out.println("All events cleared from the local SchedulerManager.");
 
-            // Refresh the calendar view
+            // Update the calendar view to reflect the changes
             updateCalendarView();
-
-            // Debug output
-            System.out.println("Event updated successfully: " + selectedEvent);
+            System.out.println("Calendar view updated after clearing events.");
         } catch (Exception e) {
-            showErrorAlert("Update Error", "Could not update event: " + e.getMessage());
+            showErrorAlert("Clear Error", "Could not clear events: " + e.getMessage());
+            // TODO: add proper logger
+            e.printStackTrace();
         }
-    } else {
-        showErrorAlert("No Selection", "Please select an event to update.");
     }
-}
+
+    @FXML
+    void handleUpdateEvent() {
+        int selectedIndex = calendarListView.getSelectionModel().getSelectedIndex();
+        if (selectedIndex >= 0) {
+            try {
+                // Fetch the selected event
+                Event selectedEvent = eventAPIClient.getAllEvents().get(selectedIndex);
+
+                // Update fields based on UI input
+                selectedEvent.setEventName(eventNameField.getText());
+                selectedEvent.setStartDateTime(eventStartDatePicker.getValue().atStartOfDay());
+                selectedEvent.setEndDateTime(eventEndDatePicker.getValue().atStartOfDay());
+                selectedEvent.setDescription(descriptionField.getText());
+                selectedEvent.setLocation(locationField.getText());
+
+                // Call the API to update the event
+                eventAPIClient.updateEvent(selectedEvent.getId(), selectedEvent);
+
+                // Sync with server
+                List<Event> updatedEvents = eventAPIClient.getAllEvents();
+
+                // Clear and sync the local scheduler manager
+                schedulerService.clearEvents();
+                for (Event event : updatedEvents) {
+                    schedulerService.addEvent(event);
+                }
+
+                // Refresh the calendar view
+                updateCalendarView();
+
+                // Debug output
+                System.out.println("Event updated successfully: " + selectedEvent);
+            } catch (Exception e) {
+                showErrorAlert("Update Error", "Could not update event: " + e.getMessage());
+            }
+        } else {
+            showErrorAlert("No Selection", "Please select an event to update.");
+        }
+    }
 
 
 
