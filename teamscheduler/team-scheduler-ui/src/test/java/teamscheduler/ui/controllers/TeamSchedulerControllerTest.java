@@ -3,6 +3,7 @@ package teamscheduler.ui.controllers;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import jesobi.teamscheduler.restapi.EventAPIClient;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -10,7 +11,6 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import teamscheduler.domain.models.Event;
 import teamscheduler.domain.services.SchedulerService;
-import teamscheduler.ui.api.EventAPIClient;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;

@@ -8,9 +8,9 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
+import jesobi.teamscheduler.restapi.EventAPIClient;
 import teamscheduler.domain.models.Event;
 import teamscheduler.domain.services.SchedulerService;
-import teamscheduler.ui.api.EventAPIClient;
 import teamscheduler.ui.application.TeamSchedulerApp;
 
 import java.io.File;
@@ -93,92 +93,52 @@ public class TeamSchedulerController {
     }
 
     public void updateCalendarView() {
-    if (calendarListView != null) {
-        calendarListView.getItems().clear();
-        try {
-            List<Event> events = eventAPIClient.getAllEvents();
-            for (Event event : events) {
-                System.out.println("Adding event to view: " + event.getId()); // Debugging
-                calendarListView.getItems().add(event.toString());
+        if (calendarListView != null) {
+            calendarListView.getItems().clear();
+            try {
+                List<Event> events = eventAPIClient.getAllEvents();
+                for (Event event : events) {
+                    System.out.println("Adding event to view: " + event.getId()); // Debugging
+                    calendarListView.getItems().add(event.toString());
+                }
+            } catch (Exception e) {
+                showErrorAlert("Load Error", "Could not load events: " + e.getMessage());
             }
-        } catch (Exception e) {
-            showErrorAlert("Load Error", "Could not load events: " + e.getMessage());
+        } else {
+            System.out.println("calendarListView is null/empty");
         }
-    } else {
-        System.out.println("calendarListView is null/empty");
-    }
-}
-
-@FXML
-void handleAddEvent() {
-    String eventName = eventNameField.getText();
-    LocalDate startDate = eventStartDatePicker.getValue();
-    LocalDate endDate = eventEndDatePicker.getValue();
-    String description = descriptionField.getText();
-    String location = locationField.getText();
-
-    if (eventName == null || eventName.isEmpty() || startDate == null || endDate == null) {
-        System.out.println("Please fill all the fields.");
-        return;
     }
 
-    LocalDateTime startDateTime = startDate.atStartOfDay();
-    LocalDateTime endDateTime = endDate.atStartOfDay();
-    Event newEvent = new Event(eventName, startDateTime, endDateTime);
-    newEvent.setDescription(description);
-    newEvent.setLocation(location);
+    @FXML
+    void handleAddEvent() {
+        String eventName = eventNameField.getText();
+        LocalDate startDate = eventStartDatePicker.getValue();
+        LocalDate endDate = eventEndDatePicker.getValue();
+        String description = descriptionField.getText();
+        String location = locationField.getText();
 
-    try {
-        // Add event via API
-        eventAPIClient.addEvent(newEvent);
-
-        // Fetch updated events from the server to ensure sync
-        List<Event> updatedEvents = eventAPIClient.getAllEvents();
-
-        // Sync with local SchedulerManager
-        schedulerService.clearEvents();
-        for (Event event : updatedEvents) {
-            schedulerService.addEvent(event);
+        if (eventName == null || eventName.isEmpty() || startDate == null || endDate == null) {
+            System.out.println("Please fill all the fields.");
+            return;
         }
 
-        // Refresh the calendar view
-        updateCalendarView();
+        LocalDateTime startDateTime = startDate.atStartOfDay();
+        LocalDateTime endDateTime = endDate.atStartOfDay();
+        Event newEvent = new Event(eventName, startDateTime, endDateTime);
+        newEvent.setDescription(description);
+        newEvent.setLocation(location);
 
-        // Debug: Check local SchedulerManager state
-        System.out.println("SchedulerManager events after sync: " + schedulerService.getEvents());
-    } catch (Exception e) {
-        showErrorAlert("Add Error", "Could not add event: " + e.getMessage());
-    }
-
-    // Clear fields
-    eventNameField.clear();
-    eventStartDatePicker.setValue(null);
-    eventEndDatePicker.setValue(null);
-    descriptionField.clear();
-    locationField.clear();
-}
-
-
-
-        @FXML
-void handleRemoveEvent() {
-    int selectedIndex = calendarListView.getSelectionModel().getSelectedIndex();
-    if (selectedIndex >= 0) {
         try {
-            // Get event to delete
-            Event event = eventAPIClient.getAllEvents().get(selectedIndex);
-            System.out.println("Deleting event with ID: " + event.getId());
-
-            // Remove from server
-            eventAPIClient.deleteEvent(event.getId());
+            // Add event via API
+            eventAPIClient.addEvent(newEvent);
 
             // Fetch updated events from the server to ensure sync
             List<Event> updatedEvents = eventAPIClient.getAllEvents();
 
             // Sync with local SchedulerManager
             schedulerService.clearEvents();
-            for (Event updatedEvent : updatedEvents) {
-                schedulerService.addEvent(updatedEvent);
+            for (Event event : updatedEvents) {
+                schedulerService.addEvent(event);
             }
 
             // Refresh the calendar view
@@ -187,14 +147,52 @@ void handleRemoveEvent() {
             // Debug: Check local SchedulerManager state
             System.out.println("SchedulerManager events after sync: " + schedulerService.getEvents());
         } catch (Exception e) {
-            showErrorAlert("Delete Error", "Could not delete event: " + e.getMessage());
+            showErrorAlert("Add Error", "Could not add event: " + e.getMessage());
         }
-    } else {
-        System.out.println("Choose an event to remove");
+
+        // Clear fields
+        eventNameField.clear();
+        eventStartDatePicker.setValue(null);
+        eventEndDatePicker.setValue(null);
+        descriptionField.clear();
+        locationField.clear();
     }
-}
 
 
+
+    @FXML
+    void handleRemoveEvent() {
+        int selectedIndex = calendarListView.getSelectionModel().getSelectedIndex();
+        if (selectedIndex >= 0) {
+            try {
+                // Get event to delete
+                Event event = eventAPIClient.getAllEvents().get(selectedIndex);
+                System.out.println("Deleting event with ID: " + event.getId());
+
+                // Remove from server
+                eventAPIClient.deleteEvent(event.getId());
+
+                // Fetch updated events from the server to ensure sync
+                List<Event> updatedEvents = eventAPIClient.getAllEvents();
+
+                // Sync with local SchedulerManager
+                schedulerService.clearEvents();
+                for (Event updatedEvent : updatedEvents) {
+                    schedulerService.addEvent(updatedEvent);
+                }
+
+                // Refresh the calendar view
+                updateCalendarView();
+
+                // Debug: Check local SchedulerManager state
+                System.out.println("SchedulerManager events after sync: " + schedulerService.getEvents());
+            } catch (Exception e) {
+                showErrorAlert("Delete Error", "Could not delete event: " + e.getMessage());
+            }
+        } else {
+            System.out.println("Choose an event to remove");
+        }
+    }
 
     @FXML
     private void handleAddCalendarFromFile() throws ClassNotFoundException {
