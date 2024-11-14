@@ -3,6 +3,7 @@ package org.jesobi.teamscheduler.domain.models;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.jesobi.teamscheduler.domain.utils.EventFormatter;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -156,6 +157,17 @@ public class Event implements Serializable {
      */
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    /**
+     * Generates a formatted string representation of this event instance, including details
+     * such as the event name, start and end dates, and optional description and location.
+     * The format is handled by {@link EventFormatter#prettyPrint(Event)}.
+     *
+     * @return a formatted string representing the event details
+     */
+    public String prettyPrint() {
+        return EventFormatter.prettyPrint(this);
     }
 
     /**
