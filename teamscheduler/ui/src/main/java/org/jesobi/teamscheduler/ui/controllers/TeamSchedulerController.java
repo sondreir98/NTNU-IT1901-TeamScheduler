@@ -1,20 +1,21 @@
 package org.jesobi.teamscheduler.ui.controllers;
 
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.jesobi.teamscheduler.domain.models.Event;
+import org.jesobi.teamscheduler.domain.services.SchedulerService;
+import org.jesobi.teamscheduler.restapi.client.EventAPIClient;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
-import org.jesobi.teamscheduler.domain.models.Event;
-import org.jesobi.teamscheduler.domain.services.SchedulerService;
-import org.jesobi.teamscheduler.restapi.client.EventAPIClient;
-
-import java.io.File;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 
 public class TeamSchedulerController {
 
@@ -166,7 +167,7 @@ public class TeamSchedulerController {
     }
 
     @FXML
-    private void handleAddCalendarFromFile() throws ClassNotFoundException {
+    void handleAddCalendarFromFile() throws ClassNotFoundException {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load Events");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar Files", "*.json"));
@@ -183,7 +184,7 @@ public class TeamSchedulerController {
     }
 
     @FXML
-    private void handleSaveEvents() {
+    void handleSaveEvents() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Save Events");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar Files", "*.json"));
@@ -203,7 +204,7 @@ public class TeamSchedulerController {
     }
 
     @FXML
-    private void handleLoadEvents() {
+    void handleLoadEvents() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Load events");
         fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Calendar files", "*.json"));
@@ -240,7 +241,7 @@ public class TeamSchedulerController {
 
 
     @FXML
-    private void handleClearEvents() {
+    void handleClearEvents() {
         try {
             eventAPIClient.clearEvents();
             System.out.println("All events cleared from the server.");
@@ -308,7 +309,7 @@ public class TeamSchedulerController {
         }
     }
 
-    private void showErrorAlert(String title, String message) {
+    void showErrorAlert(String title, String message) {
         System.out.println(title + ": " + message);
     }
 }
