@@ -27,6 +27,13 @@ To build the project with test:
 cd teamscheduler
 mvn clean install
 ```
+If this shouldn't work when running you can run 
+
+```Bash
+cd teamscheduler
+mvn package
+```
+
 
 - To build the project with tests disabled, run:
 ```Bash
