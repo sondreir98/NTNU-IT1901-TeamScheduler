@@ -40,9 +40,10 @@ The TeamScheduler service exposes the following REST API endpoints under `api/ev
 - URL: `/api/events`
 - Method: `GET`
 - Query Parameters:
-    - `location` (optional): Filter events by location.
-    - `startDate` (optional): Filter events by start date.
-    - `sort` (optional): Sort results by a specified field.
+
+  - `location` (optional): Filter events by location.
+  - `startDate` (optional): Filter events by start date.
+  - `sort` (optional): Sort results by a specified field.
 
 - Response: Returns a list of all events, optionally filtered by query parameters.
 
@@ -79,23 +80,25 @@ The TeamScheduler service exposes the following REST API endpoints under `api/ev
 - Response: No content; returns HTTP status `204` if successful.
 
 6. Clear All Events
+
 - URL: `/api/events`
 - Method: `DELETE`
 - Response: Clears all events; returns HTTP status `204` if successful.
+
 7. Save Events to File
+
 - URL: `/api/events/save`
 - Method: `POST`
 - Response: Saves all events to file; returns HTTP status `200` if successful.
+
 8. Load Events from File
+
 - URL: `/api/events/load`
 - Method: `POST`
 - Response: Loads events from file; returns HTTP status `200` if successful.
 
 ## Running the service
 
-Run the service using the following command:
-
-`./mvnw spring-boot:run
+Go into ServerApplication and run it.
+`\teamscheduler\server\src\main\java\org\jesobi\teamscheduler\server\ServerApplication.java`
 `
-
-
