@@ -66,6 +66,8 @@
                         style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-background-radius: 5;"/>
                 <Button text="Clear Events" onAction="#handleClearEvents" prefWidth="120"
                         style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                <Button text="Refresh" onAction="#handleRefreshEvents" prefWidth="120"
+                        style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-background-radius: 5;"/>
             </children>
         </HBox>
 
