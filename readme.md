@@ -12,7 +12,9 @@ To build and run this project, ensure you have the following installed:
 - **Java**: OpenJDK 21 or higher
 - **Maven**: Version 3.9 or higher
 
-**Note**: _Maven version is automatically set via `Maven Wrapper Plugin` (see plugins section)_
+**Additional Notes**: 
+- _Maven version is automatically set via `Maven Wrapper Plugin` (see [plugins section](#maven-plugins))_
+- By viewing this readme in an IDE (i.e. Intellij) you can run the `Bash` Commands below directly from _this_ file.
 
 ## Installation and Running
 
@@ -32,7 +34,14 @@ cd teamscheduler
 mvn clean install -DskipTests=false
 ```
 ### Running
-To run the application locally, follow instruction above, then:
+To run the application locally, follow instruction above, then start by running the server, by either starting the running `ServerApplication` in your IDE, or:
+```Bash
+cd server
+mvn spring-boot:run
+```
+You can view the server in browser at: http://localhost:8080/api/events
+
+Once the server is running, run `cd ..` back to `teamscheduler`, then enter the following command to run TeamScheduler: 
 ```Bash
 cd teamscheduler-ui
 mvn javafx:run
@@ -50,6 +59,7 @@ These commands are configured to support a consistent development workflow, ensu
 
 - **Run Tests**: Executes all tests in the project using the Maven Surefire Plugin.
   ```bash
+  cd teamscheduler
   mvn test
   ```
 
@@ -57,16 +67,19 @@ These commands are configured to support a consistent development workflow, ensu
 
 - **Checkstyle**: Runs Checkstyle analysis to enforce coding standards. Configured with Google’s style guide.
   ```bash
+  cd teamscheduler
   mvn checkstyle:check
   ```
 
 - **PMD**: Runs PMD analysis to find common code issues like unused variables or empty catch blocks.
   ```bash
+  cd teamscheduler
   mvn pmd:check
   ```
 
 - **SpotBugs**: Runs SpotBugs for static analysis to identify potential bugs in the code.
   ```bash
+  cd teamscheduler
   mvn spotbugs:check
   ```
 
@@ -74,6 +87,7 @@ These commands are configured to support a consistent development workflow, ensu
 
 - **Generate Jacoco Coverage Report**: Runs tests and generates a code coverage report using JaCoCo.
   ```bash
+  cd teamscheduler
   mvn test jacoco:report
   ```
 
@@ -81,6 +95,7 @@ These commands are configured to support a consistent development workflow, ensu
 
 - **Run Enforcer Rules**: Checks for Java version compatibility and dependency convergence.
   ```bash
+  cd teamscheduler
   mvn enforcer:enforce
   ```
 
@@ -88,9 +103,9 @@ These commands are configured to support a consistent development workflow, ensu
 
 - **Using the Maven Wrapper**: To ensure that everyone uses the correct Maven version specified in the project, use the Maven Wrapper script:
   ```bash
+  cd teamscheduler
   ./mvnw clean install
   ```
-
 ---
 
 ## Key Dependencies and Tools
@@ -103,8 +118,13 @@ These commands are configured to support a consistent development workflow, ensu
   - Used for building the user interface of the application.
 
 ### Persistence
-- **Jackson**: Used for JSON serialization/deserialization in the persistence layer.
--
+- **Jackson version**: 2.17.2
+  - Used for JSON serialization/deserialization in the persistence layer.
+
+### Spring Boot
+- **Spring Boot Framework version**: 6.1.14
+- **Spring Boot Starter version**: 3.3.5
+  - Provides core server functionalities and dependency management.
 
 ### Testing Frameworks
 - **JUnit version**: 5.11.2
@@ -113,8 +133,9 @@ These commands are configured to support a consistent development workflow, ensu
   - Used for mocking during testing.
 
 ### Maven Plugins
+
 - **Maven Compiler Plugin**: 3.8.1
-  - Ensures that the project is compiled with Java 17.
+  - Ensures that the project is compiled with Java 21.
 
 - **JavaFX Maven Plugin**: 0.0.8
   - Simplifies the execution of JavaFX applications within Maven.
@@ -125,16 +146,24 @@ These commands are configured to support a consistent development workflow, ensu
 - **SpotBugs Maven Plugin**: 4.4.2.2
   - A static analysis tool used to find bugs in Java code.
 
-- **PMD Maven Plugin**: 3.14.0
+- **PMD Maven Plugin**: 3.26.0
   - Used for source code analysis (e.g., unused variables, empty catch blocks).
 
-- **Maven Toolchains Plugin**: 3.2.0
-  - Used for configuring specific JDK versions or other tools for the build environment, ensuring consistent tool versions across different environments.
+- **Maven Enforcer Plugin**: 3.5.0
+  - Enforces build rules, such as Java version compatibility and dependency convergence.
 
+- **Checkstyle Maven Plugin**: 3.6.0
+  - Ensures adherence to code style guidelines.
+
+- **Maven Surefire Plugin**: 3.5.2
+  - Used to execute unit tests within Maven.
+
+- **Maven Toolchains Plugin**: 3.2.0
+  - Ensures the project uses the specified JDK version across environments.
 
 - **Maven Wrapper Plugin**: 3.2.0
-  - Used to generate the Maven Wrapper, allowing the project to enforce a specific Maven version across all contributors, ensuring build consistency regardless of the local Maven installation.
-
+  - Generates the Maven Wrapper, allowing the project to enforce a specific Maven version across all contributors.
+---
 
 ## Folder Structure and Project Setup
 
@@ -155,97 +184,54 @@ The project is contained within the `teamscheduler` directory inside the reposit
 ### Folder Structure:
 For further details about the architecture, see [Layered Architecture Overview](#layered-architecture-overview) later in this document, or see [Architecture Documentation](./teamscheduler/architecture.md) section in the teamscheduler directory.
 
-```
-teamscheduler/
-├── team-scheduler-domain/
-│   ├── pom.xml <-- UI-module's pom
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/teamscheduler
-│   │   │   │   └── domain/
-│   │   │   │       ├── managers/
-│   │   │   │       │   └── SchedulerManager.java
-│   │   │   │       ├── models/
-│   │   │   │       │   └── Event.java
-│   │   │   │       ├── services/
-│   │   │   │       │   ├── SchedulerService.java
-│   │   │   │       │   └── StorageService.java
-│   │   └── test/
-│   │       └── java/teamscheduler
-│   │           └── domain/
-├── team-scheduler-persistence/
-│   ├── events.json
-│   ├── pom.xml <-- persistence-module's pom
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/teamscheduler
-│   │   │   │   └── persistence/
-│   │   │   │       ├── implementations/
-│   │   │   │       │   └── StorageHandler.java
-│   │   │   │       └── mappers/
-│   │   │   │           └── EventMapper.java
-│   │   └── test/
-│   │       └── java/teamscheduler
-│   │           └── persistence/
-│   │               ├── implementations/
-│   │               │   └── StorageHandlerTest.java
-│   │               └── mappers/
-│   │                   └── EventMapperTest.java
-├── team-scheduler-ui/
-│   ├── pom.xml <-- UI-module's pom
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/teamscheduler
-│   │   │   │   └── ui/
-│   │   │   │       ├── application/
-│   │   │   │       │   └── TeamSchedulerApp.java
-│   │   │   │       └── controllers/
-│   │   │   │           ├── AboutController.java
-│   │   │   │           └── TeamSchedulerController.java
-│   │   └── test/
-│   │       └── java/teamscheduler
-│   │           └── ui/
-│   │               ├── application/
-│   │               │   └── TeamSchedulerAppTest.java
-│   │               └── controllers/
-│   │                   ├── AboutControllerTest.java
-│   │                   └── TeamSchedulerControllerTest.java
-├── pom.xml <-- Parent Pom responsible for DependencyManagement and PluginManagement
-└── mvnw <-- Ensures appropriate maven version
-```
-
 
 ---
 
 ## Layered Architecture Overview
 
-The TeamScheduler application follows a multi-module Maven structure with clearly defined layers for better modularity. Each layer has its own purpose:
+The TeamScheduler application follows a multi-module Maven structure with distinct layers to enhance modularity. Each layer serves a specific purpose, maintaining separation between the business logic, data persistence, user interface, and external API communication.
 
 1. **Domain Layer (Domain Logic)**
 
-The domain module encapsulates the essential business logic and models of the application. It is independent of any UI or persistence logic, providing reusable services that are leveraged by the other layers.
+   The `domain` module encapsulates core business logic and models. It is independent of the UI, persistence, and server logic, providing reusable services for other layers.
 
-- SchedulerManager.java: Acts as the entry point for the UI and persistence layers to interact with the business logic. It orchestrates calls to the SchedulerService and StorageService.
-- SchedulerService.java: Handles scheduling-related logic, such as finding available times in multiple calendars.
-- StorageService.java: Provides an interface for saving and loading event-related data, abstracting away persistence specifics.
-- Event.java: Represents the core model of the application (an event with properties like name, time, and description).
+  - **SchedulerManager.java**: Manages the state of events and coordinates interactions between services. This class acts as an entry point for business logic and is used by the UI and persistence layers to handle event-related actions.
+  - **SchedulerService.java**: Defines scheduling-related operations, like adding, removing, and loading events.
+  - **StorageService.java**: Interface for saving and loading event data, abstracting persistence details.
+  - **Event.java**: Represents the core model (event), with attributes such as name, time, and location.
 
 2. **Persistence Layer (Data Storage)**
 
-The persistence module handles all aspects of saving and loading data, using Jackson for JSON serialization/deserialization. This layer communicates with the core layer through the StorageService in the core.
+   The `persistence` module manages data storage and retrieval, using Jackson for JSON serialization/deserialization. It operates independently, connecting to the core domain through the `StorageService` interface.
 
-- StorageHandler.java: Implements the core's StorageService and uses Jackson for reading and writing events to/from JSON files.
-- EventMapper.java: Maps between the Event model and JSON, ensuring that the data is correctly serialized and deserialized.
+  - **StorageHandler.java**: Implements `StorageService`, handling file-based storage operations using Jackson to serialize and deserialize `Event` objects.
+  - **EventMapper.java**: Maps between the `Event` model and JSON format, ensuring accurate data representation in storage.
 
 3. **UI Layer (User Interface)**
 
-The ui module is responsible for the JavaFX-based user interface. It interacts with the core layer through SchedulerManager to perform business operations.
+   The `ui` module provides a JavaFX-based interface for user interactions. It interacts with the `domain` layer to perform operations through `SchedulerManager`.
 
-- TeamSchedulerApp.java: The main entry point for the JavaFX application.
-- Controllers: Handle the interaction between the UI and the business logic. The controllers communicate with SchedulerManager to perform tasks such as creating events or loading existing ones.
+  - **TeamSchedulerApp.java**: The main entry point for the JavaFX application, managing the UI lifecycle.
+  - **TeamSchedulerController.java**: Handles user interactions within the UI, such as adding and removing events. The controller communicates with `SchedulerManager` to perform business operations and uses `EventAPIClient` to synchronize data with the server.
 
-Interaction Between Layers
+4. **REST API Layer (External API Communication)**
 
-1. The UI layer uses the SchedulerManager from the core layer to access the application's logic and handle user actions.
-2. The persistence layer implements the storage functionality, which is accessed through the StorageService interface provided by the core layer.
-3. This clear separation allows for easier maintenance, testing, and potential future enhancements. However, we still use Jackson Annotations in the core/models, among other things, so some classes from different modules are still tightly coupled.
+   The `restapi` module provides client-side functionality to interact with the server. It uses HTTP to perform CRUD operations on `Event` objects by sending requests to the backend.
+
+  - **EventAPIClient.java**: Manages API requests for event data, allowing the UI layer to fetch, add, delete, and update events on the server.
+
+5. **Server Layer (Backend Services)**
+
+   The `server` module contains the backend services and configurations, implementing REST endpoints to manage event data. It communicates with the domain layer through `SchedulerManager`.
+
+  - **ServerApplication.java**: The main entry point for the backend server, configured with Spring Boot.
+  - **EventController.java**: Exposes REST endpoints for handling event-related operations, allowing CRUD access to `Event` data.
+  - **EventService.java**: Provides business logic for server-side event management and coordinates data access with the persistence layer.
+
+### Interaction Between Layers
+
+1. The **UI layer** leverages `SchedulerManager` from the **domain layer** for business logic and synchronizes data with the server through `EventAPIClient`.
+2. The **persistence layer** implements data storage functionality accessed via `StorageService` in the **domain layer**.
+3. The **REST API layer** provides client methods for the UI to communicate with the **server layer**, allowing for remote event management.
+4. The **server layer** provides the RESTful backend, interacting with `SchedulerManager` to fetch or update data as needed.
+
