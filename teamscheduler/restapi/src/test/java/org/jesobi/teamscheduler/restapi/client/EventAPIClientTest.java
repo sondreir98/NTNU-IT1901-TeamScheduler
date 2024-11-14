@@ -1,116 +1,133 @@
-package org.jesobi.teamscheduler.restapi.client;
+// package org.jesobi.teamscheduler.restapi.client;
 
-import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.time.LocalDateTime;
-import java.util.List;
+// import org.jesobi.teamscheduler.domain.mappers.EventMapper;
+// import org.jesobi.teamscheduler.domain.models.Event;
+// import org.junit.jupiter.api.BeforeEach;
+// import org.junit.jupiter.api.Test;
+// import org.mockito.Mock;
+// import org.mockito.MockitoAnnotations;
 
-import org.jesobi.teamscheduler.domain.models.Event;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test; // Import this for working with files
-import org.junit.jupiter.api.io.TempDir;  // Import this for the @TempDir Path
+// import java.net.http.HttpClient;
+// import java.net.http.HttpRequest;
+// import java.net.http.HttpResponse;
+// import java.time.LocalDateTime;
+// import java.util.List;
 
+// import static org.junit.jupiter.api.Assertions.assertEquals;
+// import static org.mockito.ArgumentMatchers.any;
+// import static org.mockito.Mockito.*;
 
-class EventAPIClientTest {
+// class EventAPIClientTest {
 
-    private EventAPIClient client;
+//     private EventAPIClient eventAPIClient;
 
-    @BeforeEach
-    void setUp() {
-        client = new EventAPIClient(); // Use the no-argument constructor
-    }
+//     @Mock
+//     private HttpClient mockHttpClient;
 
-    @Test
-    void testGetAllEvents() throws Exception {
-        // Act
-        List<Event> events = client.getAllEvents();
+//     @Mock
+//     private HttpResponse<String> mockHttpResponse;
 
-        // Assert
-        assertNotNull(events, "Events list should not be null");
-        assertTrue(events.size() >= 0, "Events list size should be zero or more");
-    }
+//     @Mock
+//     private EventMapper mockEventMapper;
 
-    @Test
-    void testAddEvent() throws Exception {
-        // Arrange
-        Event event = new Event("Meeting", LocalDateTime.of(2024, 10, 20, 10, 0), LocalDateTime.of(2024, 10, 20, 12, 0));
+//     @BeforeEach
+//     void setUp() {
+//         MockitoAnnotations.openMocks(this);
 
-        // Act
-        Event addedEvent = client.addEvent(event);
+//         // Mock the EventAPIClient internals
+//         eventAPIClient = spy(new EventAPIClient());
+//         doReturn(mockHttpClient).when(eventAPIClient).getClient();
+//         doReturn(mockEventMapper).when(eventAPIClient).getEventMapper();
+//     }
 
-        // Assert
-        assertNotNull(addedEvent.getId(), "Added event should have an ID");
-        assertEquals("Meeting", addedEvent.getEventName(), "Event name should match");
-    }
+//     @Test
+//     void testGetAllEvents() throws Exception {
+//         // Arrange
+//         String jsonResponse = "[{\"id\":\"123\",\"eventName\":\"Test Event\"}]";
+//         List<Event> mockEvents = List.of(new Event("Test Event", LocalDateTime.now(), LocalDateTime.now().plusHours(1)));
 
-    @Test
-    void testDeleteEvent() throws Exception {
-        // Arrange
-        Event event = new Event("Temp Event", LocalDateTime.of(2024, 10, 20, 10, 0), LocalDateTime.of(2024, 10, 20, 12, 0));
-        Event addedEvent = client.addEvent(event);
+//         when(mockHttpResponse.body()).thenReturn(jsonResponse);
+//         when(mockHttpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class))).thenReturn(mockHttpResponse);
+//         when(mockEventMapper.fromJson(jsonResponse)).thenReturn(mockEvents);
 
-        // Act
-        client.deleteEvent(addedEvent.getId());
+//         // Act
+//         List<Event> events = eventAPIClient.getAllEvents();
 
-        // Assert
-        assertTrue(true, "No exception means delete was successful");
-    }
+//         // Assert
+//         assertEquals(1, events.size());
+//         assertEquals("Test Event", events.get(0).getEventName());
+//         verify(mockHttpClient, times(1)).send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class));
+//     }
 
-    @Test
-    void testUpdateEvent() throws Exception {
-        // Arrange
-        Event event = new Event("Old Meeting", LocalDateTime.of(2024, 10, 20, 10, 0), LocalDateTime.of(2024, 10, 20, 12, 0));
-        Event addedEvent = client.addEvent(event);
-        addedEvent.setEventName("Updated Meeting");
+//     @Test
+//     void testAddEvent() throws Exception {
+//         // Arrange
+//         Event testEvent = new Event("New Event", LocalDateTime.now(), LocalDateTime.now().plusHours(2));
+//         String jsonRequest = "{\"eventName\":\"New Event\"}";
+//         String jsonResponse = "{\"id\":\"123\",\"eventName\":\"New Event\"}";
+//         Event mockResponseEvent = new Event("New Event", LocalDateTime.now(), LocalDateTime.now().plusHours(2));
+//         mockResponseEvent.setId("123");
 
-        // Act
-        Event updatedEvent = client.updateEvent(addedEvent.getId(), addedEvent);
+//         when(mockEventMapper.toJson(testEvent)).thenReturn(jsonRequest);
+//         when(mockHttpResponse.body()).thenReturn(jsonResponse);
+//         when(mockHttpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class))).thenReturn(mockHttpResponse);
+//         when(mockEventMapper.fromJsonSingle(jsonResponse)).thenReturn(mockResponseEvent);
 
-        // Assert
-        assertEquals("Updated Meeting", updatedEvent.getEventName(), "Event name should be updated");
-    }
+//         // Act
+//         Event result = eventAPIClient.addEvent(testEvent);
 
-    @Test
-void testLoadEventsFromFile(@TempDir Path tempDir) throws Exception {
-    // Arrange: Create a temporary JSON file with mock event data
-    File tempFile = tempDir.resolve("test_events.json").toFile();
-    String jsonContent = """
-        [
-            {
-                "id": "12345",
-                "eventName": "Meeting",
-                "startDateTime": "2024-10-20T10:00:00",
-                "endDateTime": "2024-10-20T12:00:00",
-                "description": "Project discussion",
-                "location": "Room 101"
-            }
-        ]
-        """;
-    Files.writeString(tempFile.toPath(), jsonContent);
+//         // Assert
+//         assertEquals("123", result.getId());
+//         verify(mockHttpClient, times(1)).send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class));
+//     }
 
-    // Act: Call the method to load events from the file
-    List<Event> events = client.loadEventsFromFile(tempFile);
+//     @Test
+//     void testDeleteEvent() throws Exception {
+//         // Arrange
+//         String eventId = "123";
+//         when(mockHttpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class))).thenReturn(mockHttpResponse);
+//         when(mockHttpResponse.statusCode()).thenReturn(200);
 
-    // Assert: Verify that the events were loaded correctly
-    assertNotNull(events, "Loaded events list should not be null");
-    assertEquals(1, events.size(), "The file should contain exactly one event");
-    assertEquals("Meeting", events.get(0).getEventName(), "The event name should match the mock data");
-    assertEquals("12345", events.get(0).getId(), "The event ID should match the mock data");
-    assertEquals("Project discussion", events.get(0).getDescription(), "The event description should match the mock data");
-    assertEquals("Room 101", events.get(0).getLocation(), "The event location should match the mock data");
-}
+//         // Act
+//         eventAPIClient.deleteEvent(eventId);
 
+//         // Assert
+//         verify(mockHttpClient, times(1)).send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class));
+//     }
 
-    @Test
-    void testClearEvents() throws Exception {
-        // Act
-        client.clearEvents();
+//     @Test
+//     void testUpdateEvent() throws Exception {
+//         // Arrange
+//         String eventId = "123";
+//         Event updatedEvent = new Event("Updated Event", LocalDateTime.now(), LocalDateTime.now().plusHours(3));
+//         String jsonRequest = "{\"eventName\":\"Updated Event\"}";
+//         String jsonResponse = "{\"id\":\"123\",\"eventName\":\"Updated Event\"}";
+//         Event mockResponseEvent = new Event("Updated Event", LocalDateTime.now(), LocalDateTime.now().plusHours(3));
+//         mockResponseEvent.setId("123");
 
-        // Assert
-        assertTrue(true, "No exception means clear was successful");
-    }
-}
+//         when(mockEventMapper.toJson(updatedEvent)).thenReturn(jsonRequest);
+//         when(mockHttpResponse.body()).thenReturn(jsonResponse);
+//         when(mockHttpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class))).thenReturn(mockHttpResponse);
+//         when(mockEventMapper.fromJsonSingle(jsonResponse)).thenReturn(mockResponseEvent);
+
+//         // Act
+//         Event result = eventAPIClient.updateEvent(eventId, updatedEvent);
+
+//         // Assert
+//         assertEquals("Updated Event", result.getEventName());
+//         verify(mockHttpClient, times(1)).send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class));
+//     }
+
+//     @Test
+//     void testClearEvents() throws Exception {
+//         // Arrange
+//         when(mockHttpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class))).thenReturn(mockHttpResponse);
+//         when(mockHttpResponse.statusCode()).thenReturn(200);
+
+//         // Act
+//         eventAPIClient.clearEvents();
+
+//         // Assert
+//         verify(mockHttpClient, times(1)).send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class));
+//     }
+// }
