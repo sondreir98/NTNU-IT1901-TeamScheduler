@@ -107,6 +107,12 @@
         </dependency>
 
         <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-loader</artifactId>
+            <version>2.6.0</version>
+        </dependency>
+
+        <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
             <scope>test</scope>
@@ -170,6 +176,23 @@
                 </configuration>
             </plugin>
 
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>2.6.0</version>
+                <configuration>
+                    <mainClass>org.jesobi.teamscheduler.ui.application.TeamSchedulerApp</mainClass>
+                    <layout>ZIP</layout>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
             <!-- JavaFX Maven Plugin -->
             <plugin>
                 <groupId>org.openjfx</groupId>
@@ -199,12 +222,14 @@
                 <version>1.4.0</version>
                 <!-- https://mvnrepository.com/artifact/org.panteleyev/jpackage-maven-plugin -->
                 <configuration>
+                    <input>target/</input>
+                    <mainJar>teamscheduler.ui-0.0.1-SNAPSHOT.jar</mainJar>
+                    <mainClass>org.springframework.boot.loader.PropertiesLauncher</mainClass>
                     <name>TeamScheduler</name>
                     <appVersion>1.0.0</appVersion>
                     <vendor>it1901</vendor>
                     <destination>target/dist</destination>
-                    <module>teamscheduler.ui/teamscheduler.ui.application.TeamSchedulerApp</module>
-                    <runtimeImage>target/teamscheduler</runtimeImage>
+
                     <javaOptions>
                         <option>-Dfile.encoding=UTF-8</option>
                     </javaOptions>
