@@ -1,13 +1,21 @@
 package org.jesobi.teamscheduler.server.controllers;
 
-import org.jesobi.teamscheduler.domain.models.Event;
-import org.jesobi.teamscheduler.server.services.EventService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
+
+import org.jesobi.teamscheduler.domain.models.Event;
+import org.jesobi.teamscheduler.server.services.EventService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * REST controller for handling CRUD operations on events.
@@ -18,7 +26,7 @@ import java.util.List;
 public class EventController {
 
     @Autowired
-    private EventService eventService;
+    EventService eventService;
 
     /**
      * Retrieves all events, optionally filtered by location, start date, or sorted by specified criteria.

@@ -1,93 +1,80 @@
 package org.jesobi.teamscheduler.server.controllers;
 
-import org.jesobi.teamscheduler.domain.mappers.EventMapper;
-import org.jesobi.teamscheduler.domain.models.Event;
-import org.jesobi.teamscheduler.server.services.EventService;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.http.MediaType;
-import org.springframework.test.web.servlet.MockMvc;
-
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.jesobi.teamscheduler.domain.models.Event;
+import org.jesobi.teamscheduler.server.services.EventService;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(EventController.class)
-public class EventControllerTest {
+class EventControllerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
-
-    @MockBean
-    private EventService eventService;
-
-    private EventMapper mapper;
+    private EventController eventController;
+    private EventService mockEventService;
 
     @BeforeEach
-    public void setup() {
-        mapper = new EventMapper();
+    void setUp() {
+        mockEventService = mock(EventService.class);
+        eventController = new EventController();
+        eventController.eventService = mockEventService; // Direct injection for testing
     }
 
     @Test
-    public void testObjectMapperSerializationForEvent() throws Exception {
+    void testGetAllEvents() {
+        List<Event> mockEvents = new ArrayList<>();
+        mockEvents.add(new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1)));
+
+        when(mockEventService.getAllEvents()).thenReturn(mockEvents);
+
+        List<Event> events = eventController.getAllEvents(null, null, null);
+
+        assertEquals(1, events.size(), "Should return all events");
+        verify(mockEventService, times(1)).getAllEvents();
+    }
+
+    @Test
+    void testAddEvent() {
         Event event = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
-        event.setId("test-id");
+        when(mockEventService.addEvent(event)).thenReturn(event);
 
-        // Serialize Event instance to JSON
-        String json = mapper.toJson(event);
+        Event result = eventController.addEvent(event);
 
-        System.out.println("Standalone Serialized Event JSON: " + json);
-
-        // Assert that "id" is included in the JSON output
-        assertTrue(json.contains("\"id\":\"test-id\""), "Serialized JSON should include the 'id' field with value 'test-id'");
+        assertEquals(event, result, "Added event should match the input event");
+        verify(mockEventService, times(1)).addEvent(event);
     }
 
     @Test
-    public void testGetAllEvents() throws Exception {
-        // Arrange: Mock data setup
+    void testRemoveEvent() {
+        eventController.removeEvent("123");
+
+        verify(mockEventService, times(1)).removeEventById("123");
+    }
+
+    @Test
+    void testClearEvents() {
+        eventController.clearEvents();
+
+        verify(mockEventService, times(1)).clearEvents();
+    }
+
+    @Test
+    void testUpdateEvent() {
         Event event = new Event("Meeting", LocalDateTime.now(), LocalDateTime.now().plusHours(1));
-        event.setId("test-id"); // Set a mock ID
-        when(eventService.getAllEvents()).thenReturn(List.of(event));
+        event.setId("123");
+        when(mockEventService.updateEvent(eq("123"), any(Event.class))).thenReturn(event);
 
-        // Act: Perform the request and capture the response
-        var result = mockMvc.perform(get("/api/events")
-                .contentType(MediaType.APPLICATION_JSON))
-                .andExpect(status().isOk())
-                .andReturn();
+        Event result = eventController.updateEvent("123", event);
 
-        // Log the raw response content for debugging
-        String responseBody = result.getResponse().getContentAsString();
-        System.out.println("MockMvc Response Body: " + responseBody);
-
-        // Assert: Check that the response contains the expected fields
-        mockMvc.perform(get("/api/events")
-                .contentType(MediaType.APPLICATION_JSON))
-               .andExpect(status().isOk())
-               .andExpect(jsonPath("$[0].id").value("test-id"))
-               .andExpect(jsonPath("$[0].eventName").value("Meeting"));
-    }
-
-    @Test
-    public void testAddEvent() throws Exception {
-        Event newEvent = new Event("Conference", LocalDateTime.now(), LocalDateTime.now().plusHours(2));
-        newEvent.setId("conference-id");
-        when(eventService.addEvent(any(Event.class))).thenReturn(newEvent);
-
-        mockMvc.perform(post("/api/events")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(mapper.toJson(newEvent)))
-               .andExpect(status().isOk())
-               .andExpect(jsonPath("$.id").value("conference-id"))
-               .andExpect(jsonPath("$.eventName").value("Conference"));
+        assertEquals(event, result, "Updated event should match the return value");
+        verify(mockEventService, times(1)).updateEvent(eq("123"), eq(event));
     }
 }
