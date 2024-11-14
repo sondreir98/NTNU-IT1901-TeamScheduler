@@ -2,10 +2,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>jesobi</groupId>
+    <groupId>org.jesobi</groupId>
     <artifactId>teamscheduler</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>team-scheduler</name>
+    <name>teamscheduler-parent</name>
     <description>A tool to find time available times in multiple calendars</description>
     <packaging>pom</packaging>
 
@@ -33,11 +33,11 @@
     </scm>
 
     <modules>
-        <module>team-scheduler-domain</module>
-        <module>team-scheduler-persistence</module>
-        <module>server</module>
-        <module>team-scheduler-ui</module>
+        <module>domain</module>
+        <module>persistence</module>
         <module>restapi</module>
+        <module>ui</module>
+        <module>server</module>
     </modules>
 
     <properties>

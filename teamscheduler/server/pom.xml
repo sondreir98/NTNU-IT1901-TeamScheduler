@@ -17,13 +17,26 @@
         <relativePath/>
     </parent>
 
-    <groupId>jesobi</groupId>
-    <artifactId>server</artifactId>
+    <groupId>org.jesobi</groupId>
+    <artifactId>teamscheduler.server</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>server</name>
+    <name>server-module</name>
 
 
     <dependencies>
+        <!-- Core and Persistence Modules -->
+        <dependency>
+            <groupId>org.jesobi</groupId>
+            <artifactId>teamscheduler.domain</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jesobi</groupId>
+            <artifactId>teamscheduler.persistence</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+
         <!-- Spring Boot Starter for Testing (includes JUnit, Mockito, and MockMvc) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -76,19 +89,6 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-context</artifactId>
-        </dependency>
-
-        <!-- Core and Persistence Modules -->
-        <dependency>
-            <groupId>jesobi</groupId>
-            <artifactId>teamscheduler.domain</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>jesobi</groupId>
-            <artifactId>teamscheduler.persistence</artifactId>
-            <version>${project.version}</version>
         </dependency>
     </dependencies>
 
