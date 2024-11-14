@@ -99,7 +99,7 @@ public class TeamSchedulerController {
                 List<Event> events = eventAPIClient.getAllEvents();
                 for (Event event : events) {
                     System.out.println("Adding event to view: " + event.getId()); // Debugging
-                    calendarListView.getItems().add(event.toString());
+                    calendarListView.getItems().add(event.prettyPrint());
                 }
             } catch (Exception e) {
                 showErrorAlert("Load Error", "Could not load events: " + e.getMessage());
@@ -108,6 +108,7 @@ public class TeamSchedulerController {
             System.out.println("calendarListView is null/empty");
         }
     }
+
 
     @FXML
     void handleAddEvent() {
@@ -221,7 +222,7 @@ public class TeamSchedulerController {
                 System.out.println("Attempting to load events from: " + file.getAbsolutePath());
 
                 eventAPIClient.clearEvents();
-                schedulerService.clearEvents();
+                //schedulerService.clearEvents();
                 System.out.println("Cleared all events from the server and local SchedulerManager.");
 
                 List<Event> loadedEvents = eventAPIClient.loadEventsFromFile(file);
