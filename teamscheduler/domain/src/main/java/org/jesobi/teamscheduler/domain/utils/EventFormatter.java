@@ -28,7 +28,7 @@ public class EventFormatter {
     if (event.getDescription() != null && !event.getDescription().isBlank()) {
       sb.append("Description: ").append(event.getDescription()).append("\n");
     }
-    if (event.getDescription() != null && !event.getLocation().isBlank()) {
+    if (event.getLocation() != null && !event.getLocation().isBlank()) {
       sb.append("Location: ").append(event.getLocation()).append("\n");
     }
     return sb.append("\n").toString();

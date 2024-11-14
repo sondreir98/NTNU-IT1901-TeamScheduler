@@ -1,16 +1,16 @@
 package org.jesobi.teamscheduler.server.services;
 
-import org.jesobi.teamscheduler.domain.managers.SchedulerManager;
-import org.jesobi.teamscheduler.domain.models.Event;
-import org.jesobi.teamscheduler.domain.services.StorageService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import org.jesobi.teamscheduler.domain.managers.SchedulerManager;
+import org.jesobi.teamscheduler.domain.models.Event;
+import org.jesobi.teamscheduler.domain.services.StorageService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 /**
  * Provides services to manage events, including adding, updating, deleting,
@@ -29,6 +29,11 @@ public class EventService {
     @Autowired
     public EventService(StorageService storageService) {
         this.schedulerManager = new SchedulerManager(storageService);
+    }
+
+     // Additional constructor for testing
+     public EventService(SchedulerManager schedulerManager) {
+        this.schedulerManager = schedulerManager;
     }
 
     /**
