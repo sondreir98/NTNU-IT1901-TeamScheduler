@@ -2,22 +2,23 @@
 
 package org.jesobi.teamscheduler.ui.controllers;
 
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.jesobi.teamscheduler.domain.models.Event;
+import org.jesobi.teamscheduler.domain.services.SchedulerService;
+import org.jesobi.teamscheduler.restapi.client.EventAPIClient;
+import org.jesobi.teamscheduler.ui.application.TeamSchedulerApp;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
-import org.jesobi.teamscheduler.domain.models.Event;
-import org.jesobi.teamscheduler.domain.services.SchedulerService;
-import org.jesobi.teamscheduler.restapi.client.EventAPIClient;
-import org.jesobi.teamscheduler.ui.application.TeamSchedulerApp;
-
-import java.io.File;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 
 public class TeamSchedulerController {
 
@@ -291,6 +292,28 @@ public class TeamSchedulerController {
             }
         } else {
             showErrorAlert("No Selection", "Please select an event to update.");
+        }
+    }
+
+    @FXML
+    void handleRefreshEvents() {
+        try {
+            // Fetch the latest events from the server
+            List<Event> updatedEvents = eventAPIClient.getAllEvents();
+
+            // Sync with the local SchedulerManager
+            schedulerService.clearEvents();
+            for (Event event : updatedEvents) {
+                schedulerService.addEvent(event);
+            }
+
+            // Update the calendar view
+            updateCalendarView();
+
+            // Debugging logs
+            System.out.println("SchedulerManager events after refresh: " + schedulerService.getEvents());
+        } catch (Exception e) {
+            showErrorAlert("Refresh Error", "Could not refresh events: " + e.getMessage());
         }
     }
 
