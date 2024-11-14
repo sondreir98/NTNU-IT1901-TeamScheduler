@@ -222,7 +222,7 @@ public class TeamSchedulerController {
             try {
                 System.out.println("Attempting to load events from: " + file.getAbsolutePath());
 
-                eventAPIClient.clearEvents();
+                //eventAPIClient.clearEvents();
                 //schedulerService.clearEvents();
                 System.out.println("Cleared all events from the server and local SchedulerManager.");
 
