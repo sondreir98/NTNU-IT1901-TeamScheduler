@@ -49,7 +49,7 @@ mvn javafx:run
 
 exit by terminating via OS or enter `ctrl + c` in your terminal
 
-## Using testing & build consitency tools
+## Using testing & build consistency tools
 
 The following Maven commands are configured to support various tasks in this project. Run these commands from the `teamscheduler` directory.
 

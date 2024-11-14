@@ -10,6 +10,7 @@ import org.jesobi.teamscheduler.domain.services.IStorageServiceFactory;
 import org.jesobi.teamscheduler.domain.services.SchedulerService;
 import org.jesobi.teamscheduler.domain.services.StorageService;
 import org.jesobi.teamscheduler.persistence.factories.StorageServiceFactoryImpl;
+import org.jesobi.teamscheduler.restapi.client.EventAPIClient;
 import org.jesobi.teamscheduler.ui.controllers.TeamSchedulerController;
 
 import java.io.IOException;
@@ -33,15 +34,18 @@ public class TeamSchedulerApp extends Application {
      */
     @Override
     public void start(Stage primaryStage) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/teamscheduler/ui/TeamScheduler.fxml"));
+        Parent root = loader.load();
+
         IStorageServiceFactory storageFactory = new StorageServiceFactoryImpl();
         StorageService storageService = storageFactory.createStorageService();
         scheduler = new SchedulerManager(storageService);
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/teamscheduler/ui/TeamScheduler.fxml"));
-        Parent root = loader.load();
-
         TeamSchedulerController controller = loader.getController();
         controller.setSchedulerService(scheduler);
+        controller.setEventAPIClient(new EventAPIClient());
+
+
 
         scene = new Scene(root);
         primaryStage.setScene(scene);

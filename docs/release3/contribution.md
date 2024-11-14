@@ -1,0 +1,2 @@
+## Jespese
+Jesper defined the project's architectural framework and outlined a clear module breakdown across the Domain Layer, Persistence Layer, UI Layer, REST API Layer, and Server Layer. He ensured that the Domain Layer remained independent of other modules to maintain core business logic integrity. Jesper also created the readme.md, architecture.md and PlantUML package diagrams that visually represent module structure and dependencies, simplifying system architecture understanding.

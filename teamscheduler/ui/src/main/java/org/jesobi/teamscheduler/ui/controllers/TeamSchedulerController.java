@@ -1,17 +1,4 @@
-/*team-scheduler/ui/src/main/java/org/teamscheduler/PrimaryController.java */
-
 package org.jesobi.teamscheduler.ui.controllers;
-
-import java.io.File;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
-
-import org.jesobi.teamscheduler.domain.models.Event;
-import org.jesobi.teamscheduler.domain.services.SchedulerService;
-import org.jesobi.teamscheduler.restapi.client.EventAPIClient;
-import org.jesobi.teamscheduler.ui.application.TeamSchedulerApp;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -19,11 +6,20 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
+import org.jesobi.teamscheduler.domain.models.Event;
+import org.jesobi.teamscheduler.domain.services.SchedulerService;
+import org.jesobi.teamscheduler.restapi.client.EventAPIClient;
+
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
 
 public class TeamSchedulerController {
 
-    private SchedulerService schedulerService;
-    EventAPIClient eventAPIClient = new EventAPIClient();
+    SchedulerService schedulerService;
+    EventAPIClient eventAPIClient;
 
     public void setSchedulerService(SchedulerService schedulerService) {
         if (schedulerService == null) {
@@ -36,11 +32,6 @@ public class TeamSchedulerController {
 
     public void setEventAPIClient(EventAPIClient eventAPIClient) {
         this.eventAPIClient = eventAPIClient;
-    }
-
-    @FXML
-    void switchToAbout() throws IOException {
-        TeamSchedulerApp.setRoot("ui/About");
     }
 
     @FXML
