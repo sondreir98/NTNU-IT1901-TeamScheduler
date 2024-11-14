@@ -1,12 +1,12 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>jesobi</groupId>
+    <groupId>org.jesobi</groupId>
     <artifactId>teamscheduler</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>team-scheduler</name>
-    <description>A tool to find time available times in multible calendars</description>
+    <name>teamscheduler-parent</name>
+    <description>A tool to find time available times in multiple calendars</description>
     <packaging>pom</packaging>
 
     <developers>
@@ -33,45 +33,78 @@
     </scm>
 
     <modules>
-        <module>core</module>
-        <module>ui</module>
+        <module>domain</module>
         <module>persistence</module>
+        <module>restapi</module>
+        <module>ui</module>
+        <module>server</module>
     </modules>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>17</java.version>
-
-        <!-- For ui dependecies-->
-        <javafx.version>17.0.12</javafx.version>
+        <java.version>21</java.version>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <javafx.version>${java.version}</javafx.version>
         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
 
-        <!-- For core dependencies: prev 5.8.1 -->
-        <junit.version>5.10.0</junit.version>
-        <mockito.version>5.14.1</mockito.version>
-        
-        <!-- Plugin versions -->
-        <maven.compiler.plugin.version>3.8.1</maven.compiler.plugin.version>
-        <maven.pmd.plugin.version>3.14.0</maven.pmd.plugin.version>
-        <maven.checkstyle.plugin.version>3.1.2</maven.checkstyle.plugin.version>
-        <maven.surefire.plugin.version>3.1.2</maven.surefire.plugin.version>
-        <maven.spotbugs.plugin.version>4.4.2.2</maven.spotbugs.plugin.version>
-        <maven.jacoco.plugin.version>0.8.7</maven.jacoco.plugin.version>
+        <!-- Jackson version -->
+        <jackson.version>2.17.2</jackson.version>
 
-        
-        <!-- Set to false to run tests -->
+        <!-- Springboot versions -->
+        <springboot.framework.verion>6.1.14</springboot.framework.verion>
+        <springboot.starter.version>3.3.5</springboot.starter.version>
+
+        <!-- For domain dependencies: prev 5.8.1 -->
+        <junit.version>5.11.2</junit.version>
+        <mockito.version>5.14.1</mockito.version>
+
+        <!-- Plugin versions -->
+        <maven.compiler.plugin.version>3.9.0</maven.compiler.plugin.version>
+        <maven.pmd.plugin.version>3.26.0</maven.pmd.plugin.version>
+        <maven.enforcer.plugin.version>3.5.0</maven.enforcer.plugin.version>
+        <maven.checkstyle.plugin.version>3.6.0</maven.checkstyle.plugin.version>
+        <maven.surefire.plugin.version>3.5.2</maven.surefire.plugin.version>
+        <maven.spotbugs.plugin.version>4.4.2.2</maven.spotbugs.plugin.version>
+        <maven.jacoco.plugin.version>0.8.12</maven.jacoco.plugin.version>
+        <maven.toolchains.plugin.version>3.2.0</maven.toolchains.plugin.version>
+        <maven.wrapper.plugin.version>3.2.0</maven.wrapper.plugin.version>
+
+        <!-- To disable test add flag: -DskipTests=true -->
         <skipTests>false</skipTests>
     </properties>
 
     <dependencyManagement>
-        
+
         <dependencies>
+            <!-- Spring Boot dependencies -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter</artifactId>
+                <version>${springboot.starter.version}</version>
+                <scope>import</scope>
+                <type>pom</type>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-beans</artifactId>
+                <version>${springboot.framework.verion}</version>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/org.springframework/spring-context -->
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-context</artifactId>
+                <version>${springboot.framework.verion}</version>
+            </dependency>
+
             <dependency>
                 <groupId>com.puppycrawl.tools</groupId>
                 <artifactId>checkstyle</artifactId>
                 <version>6.4.1</version>
             </dependency>
-            
+
             <dependency>
                 <groupId>org.junit.jupiter</groupId>
                 <artifactId>junit-jupiter-api</artifactId>
@@ -90,8 +123,28 @@
                 <version>${junit.version}</version>
                 <scope>test</scope>
             </dependency>
+
+            <!-- Jackson -->
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson.datatype</groupId>
+                <artifactId>jackson-datatype-jsr310</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
             <!-- Mockito -->
-                    
             <!-- https://mvnrepository.com/artifact/org.mockito/mockito-core -->
             <dependency>
                 <groupId>org.mockito</groupId>
@@ -99,10 +152,8 @@
                 <version>${mockito.version}</version>
                 <scope>test</scope>
             </dependency>
-
         </dependencies>
     </dependencyManagement>
-    
     <build>
         <pluginManagement>
 
@@ -129,7 +180,45 @@
                     </configuration>
                 </plugin>
 
-                
+
+                <!-- Maven ToolChains: This plugin enforces the JDK version across all developers’ environments,
+                making Maven fail if the specified JDK is not available. -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-toolchains-plugin</artifactId>
+                    <version>${maven.toolchains.plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>toolchain</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                    <configuration>
+                        <toolchains>
+                            <jdk>
+                                <version>${java.version}</version>
+                                <vendor>oracle</vendor>
+                            </jdk>
+                        </toolchains>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-wrapper-plugin</artifactId>
+                    <version>${maven.wrapper.plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>wrapper</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+
+
+
                 <!-- Maven PMD Plugin -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
@@ -144,7 +233,8 @@
                         </execution>
                     </executions>
                     <configuration>
-                        <failOnViolation>false</failOnViolation> <!-- Gir fleksibilitet, ingen build-feil -->
+                        <linkXRef>false</linkXRef>
+                        <failOnViolation>false</failOnViolation>
                     </configuration>
                 </plugin>
 
@@ -152,7 +242,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-enforcer-plugin</artifactId>
-                    <version>3.3.0</version> <!-- Use the latest stable version -->
+                    <version>${maven.enforcer.plugin.version}</version>
                     <executions>
                         <execution>
                             <id>enforce-rules</id>
@@ -163,9 +253,8 @@
                                 <rules>
                                     <!-- Enforce Java version compatibility -->
                                     <requireJavaVersion>
-                                        <version>[17,18)</version>
+                                        <version>[17,23)</version>
                                     </requireJavaVersion>
-                                    <!-- Check for dependency convergence -->
                                     <dependencyConvergence />
                                 </rules>
                                 <failFast>true</failFast>
@@ -189,8 +278,6 @@
                     </executions>
                     <configuration>
                         <configLocation>google_checks.xml</configLocation>
-                        
-                        <encoding>UTF-8</encoding>
                         <consoleOutput>true</consoleOutput>
                         <failOnViolation>false</failOnViolation>
                     </configuration>
@@ -211,7 +298,8 @@
                     </executions>
                     <configuration>
                         <effort>min</effort>
-                        <threshold>High</threshold> <!-- Only high priority issues are flagged -->
+                        <!-- Adjust threshold to determine when to fail -->
+                        <threshold>High</threshold>
                         <failOnError>false</failOnError>
                     </configuration>
                 </plugin>

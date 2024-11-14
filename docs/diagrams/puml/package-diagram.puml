@@ -1,0 +1,40 @@
+@startuml
+skinparam packageStyle rect
+
+package "Domain Layer" as Domain {
+   [models]
+   [services]
+   [managers]
+   [validators]
+   [utils]
+}
+
+package "Persistence Layer" as Persistence {
+   [implementations]
+   [mappers]
+}
+
+package "UI Layer" as UI {
+   [application]
+   [controllers]
+}
+
+package "REST API Layer" as RestAPI {
+   [client]
+}
+
+package "Server Layer" as Server {
+   [ServerApplication.java]
+   [controllers]
+   [services]
+}
+
+Domain <.. Persistence : depends on
+Domain <.. UI : uses
+Domain <.. Server : interacts with
+Persistence <.. Server : uses
+
+UI ..> RestAPI : communicates
+RestAPI ..> Server : sends requests
+
+@enduml

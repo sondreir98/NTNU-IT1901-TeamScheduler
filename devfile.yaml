@@ -44,3 +44,6 @@ commands:
       component: team-scheduler
       commandLine: cd teamscheduler/ui && mvn javafx:run
       label: Run JavaFX Application
+
+
+

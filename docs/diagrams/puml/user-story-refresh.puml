@@ -1,0 +1,53 @@
+@startuml
+actor User as U
+participant "TeamSchedulerController" as Controller
+participant "EventAPIClient" as APIClient
+participant "ServerApplication" as Server
+participant "EventController" as ControllerBackend
+participant "EventService" as BackendService
+participant "SchedulerManager" as BackendManager
+participant "EventMapper" as Mapper
+
+U -> Controller : Click "Refresh"
+Controller -> APIClient : getAllEvents()
+activate APIClient
+
+APIClient -> Server : HTTP GET /api/events
+activate Server
+Server -> ControllerBackend : Route request to EventController
+activate ControllerBackend
+
+ControllerBackend -> BackendService : getAllEvents()
+activate BackendService
+BackendService -> BackendManager : Retrieve events from SchedulerManager
+BackendManager --> BackendService : Return events list
+BackendService --> ControllerBackend : Return events list
+deactivate BackendService
+
+ControllerBackend -> Mapper : toJson(events list)
+activate Mapper
+Mapper --> ControllerBackend : JSON string
+deactivate Mapper
+
+ControllerBackend --> Server : Return JSON string to APIClient
+deactivate ControllerBackend
+Server --> APIClient : Return JSON response with events list
+deactivate Server
+
+APIClient -> Mapper : fromJson(JSON response)
+activate Mapper
+Mapper --> APIClient : List of Events
+deactivate Mapper
+
+APIClient --> Controller : Return events list
+deactivate APIClient
+
+Controller -> Service : clearEvents()
+activate Service
+Service -> Service : Clears current events list
+
+Controller -> Service : addEvent(events list)
+deactivate Service
+
+Controller -> Controller : updateCalendarView()
+@enduml

@@ -5,36 +5,48 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>jesobi</groupId>
+        <groupId>org.jesobi</groupId>
         <artifactId>teamscheduler</artifactId>
         <version>0.0.1-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <groupId>jesobi</groupId>
-    <artifactId>ui-module</artifactId>
+    <artifactId>teamscheduler.ui</artifactId>
     <packaging>jar</packaging>
     <name>ui-module</name>
 
-    
     <properties>
-        <javafx.version>17.0.12</javafx.version>
+        <javafx.version>21</javafx.version>
         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
+        <testfx.version>4.0.16-alpha</testfx.version>
     </properties>
 
-    <dependencies>    
-        <!-- core dependency -->
+    <dependencies>
+
+        <!-- domain dependency -->
         <dependency>
-            <groupId>jesobi</groupId>
-            <artifactId>core-module</artifactId>
+            <groupId>org.jesobi</groupId>
+            <artifactId>teamscheduler.domain</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
 
         <!-- Persistence Module Dependency -->
         <dependency>
-            <groupId>jesobi</groupId>
-            <artifactId>persistence-module</artifactId>
+            <groupId>org.jesobi</groupId>
+            <artifactId>teamscheduler.persistence</artifactId>
             <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jesobi</groupId>
+            <artifactId>teamscheduler.restapi</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/org.springframework/spring-context -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
         </dependency>
 
         <dependency>
@@ -42,6 +54,7 @@
             <artifactId>javafx-controls</artifactId>
             <version>${javafx.version}</version>
         </dependency>
+
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
@@ -51,6 +64,10 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
             <version>${javafx.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
         </dependency>
 
         <!-- junit testing with jupiter -->
@@ -71,13 +88,13 @@
         <dependency>
             <groupId>org.testfx</groupId>
             <artifactId>testfx-core</artifactId>
-            <version>4.0.16-alpha</version>
+            <version>${testfx.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.testfx</groupId>
             <artifactId>testfx-junit5</artifactId>
-            <version>4.0.16-alpha</version>
+            <version>${testfx.version}</version>
             <scope>test</scope>
         </dependency>
 
@@ -90,15 +107,38 @@
         </dependency>
 
         <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-loader</artifactId>
+            <version>2.6.0</version>
+        </dependency>
+
+        <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
@@ -119,7 +159,7 @@
             </plugin>
 
             <!-- Compiler Plugin -->
-            
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -129,9 +169,28 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <argLine>
-                        --add-opens teamscheduler.ui.application/ui=ALL-UNNAMED --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
+                        -javaagent:"${settings.localRepository}/org/jacoco/org.jacoco.agent/${maven.jacoco.plugin.version}/org.jacoco.agent-${maven.jacoco.plugin.version}-runtime.jar=destfile=${project.build.directory}/jacoco.exec"
+                        --add-opens teamscheduler.ui.application/ui=ALL-UNNAMED
+                        --add-exports javafx.graphics/com.sun.javafx.application=ALL-UNNAMED
                     </argLine>
                 </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>2.6.0</version>
+                <configuration>
+                    <mainClass>org.jesobi.teamscheduler.ui.application.TeamSchedulerApp</mainClass>
+                    <layout>ZIP</layout>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
 
             <!-- JavaFX Maven Plugin -->
@@ -142,11 +201,48 @@
                 <!-- Default configuration for running -->
                 <!-- Usage: mvn javafx:run -->
                 <configuration>
+                    <!-- <mainClass>teamscheduler.ui/teamscheduler.ui.application.TeamSchedulerApp</mainClass> -->
+                    <mainClass>org.jesobi.teamscheduler.ui.application.TeamSchedulerApp</mainClass>
                     <!-- syntax: module-name/full-app-class-name -->
-                    <mainClass>ui.application.TeamSchedulerApp</mainClass>
+                    <!-- rest of options are for jlink -->
+                    <compress>2</compress>
+                    <noHeaderFiles>true</noHeaderFiles>
+                    <stripDebug>true</stripDebug>
+                    <noManPages>true</noManPages>
+                    <launcher>teamscheduler</launcher>
+                    <jlinkImageName>teamscheduler</jlinkImageName>
+                    <jlinkZipName>teamscheduler</jlinkZipName>
+                </configuration>
+            </plugin>
+
+            <!-- config above and below taken from https://dev.to/cherrychain/javafx-jlink-and-jpackage-h9 -->
+            <plugin>
+                <groupId>org.panteleyev</groupId>
+                <artifactId>jpackage-maven-plugin</artifactId>
+                <version>1.4.0</version>
+                <!-- https://mvnrepository.com/artifact/org.panteleyev/jpackage-maven-plugin -->
+                <configuration>
+                    <input>target/</input>
+                    <mainJar>teamscheduler.ui-0.0.1-SNAPSHOT.jar</mainJar>
+                    <mainClass>org.springframework.boot.loader.PropertiesLauncher</mainClass>
+                    <name>TeamScheduler</name>
+                    <appVersion>1.0.0</appVersion>
+                    <vendor>it1901</vendor>
+                    <destination>target/dist</destination>
+
+                    <javaOptions>
+                        <option>-Dfile.encoding=UTF-8</option>
+                    </javaOptions>
+                    <!-- linux options -->
+                    <linuxShortcut>true</linuxShortcut>
+                    <linuxMenuGroup>TeamScheduler</linuxMenuGroup>
+                    <!-- Windows-specific settings -->
+                    <winShortcut>true</winShortcut>  <!-- Create shortcut on Windows -->
+                    <winDirChooser>true</winDirChooser>
+                    <winMenu>true</winMenu>
+                    <winMenuGroup>TeamScheduler</winMenuGroup> <!-- Menu group for Windows start menu -->
                 </configuration>
             </plugin>
         </plugins>
     </build>
-
 </project>

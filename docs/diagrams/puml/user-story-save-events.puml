@@ -1,0 +1,32 @@
+@startuml
+actor User as U
+participant "TeamSchedulerController" as Controller
+participant "SchedulerManager" as Manager
+participant "StorageHandler" as Storage
+participant "EventMapper" as Mapper
+participant "File System" as FileSystem
+
+U -> Controller : Click "Save Events"
+Controller -> Controller : Open file dialog
+U --> Controller : Select save location
+
+Controller -> Manager : saveEvents(filePath)
+activate Manager
+
+Manager -> Storage : saveEvents(events, filePath)
+activate Storage
+
+Storage -> Mapper : toJson(events)
+activate Mapper
+Mapper --> Storage : JSON string
+deactivate Mapper
+
+Storage -> FileSystem : Write JSON to user-selected file path
+deactivate Storage
+
+FileSystem --> Storage : Confirmation of write operation
+Storage --> Manager : Confirmation of save operation
+deactivate Manager
+
+Manager --> Controller : Save successful
+@enduml

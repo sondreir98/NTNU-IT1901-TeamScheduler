@@ -1,79 +1,87 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "type": "java",
-            "name": "TeamSchedulerApp",
-            "request": "launch",
-            "mainClass": "teamscheduler.ui/ui.TeamSchedulerApp",
-            "projectName": "ui-module"
-        },
-        {
-            "type": "java",
-            "name": "TeamScheduler",
-            "request": "launch",
-            "mainClass": "org.teamscheduler.core/org.teamscheduler.core.TeamScheduler",
-            "projectName": "core"
-        },
-        {
-            "type": "java",
-            "name": "Launch JavaFX",
-            "request": "launch",
-            "mainClass": "org.teamscheduler.TeamSchedulerApp",
-            "vmArgs": "--module-path ${env:PATH_TO_FX} --add-modules javafx.controls,javafx.fxml",
-            "env": {
-                "PATH_TO_FX": "${env:HOME}/.m2/repository/org/openjfx/javafx-sdk/${javafx.version}/lib"
-            }
-        },
-        {
-            "name": "Java",
-            "type": "java",
-            "request": "launch",
-            "stopOnEntry": true,
-            "jdkPath": "${env:JAVA_HOME}/bin",
-            "cwd": "${fileDirname}",
-            "startupClass": "${fileBasenameNoExtension}",
-            "classpath": [
-                ".",
-                "${fileDirname}"
-            ]
-        },
-        {
-            "name": "Java Console App",
-            "type": "java",
-            "request": "launch",
-            "stopOnEntry": true,
-            "jdkPath": "${env:JAVA_HOME}/bin",
-            "cwd": "${fileDirname}",
-            "startupClass": "${fileBasenameNoExtension}",
-            "classpath": [
-                ".",
-                "${fileDirname}"
-            ],
-            "externalConsole": true
-        },
-        {
-            "type": "java",
-            "name": "Current File",
-            "request": "launch",
-            "mainClass": "${file}"
-        },
-        {
-            "type": "java",
-            "name": "TeamScheduler",
-            "request": "launch",
-            "mainClass": "org.teamscheduler/org.teamscheduler.TeamScheduler",
-            "projectName": "team-scheduler"
-        },
-        {
-            "type": "java",
-            "name": "TeamSchedulerApp",
-            "request": "launch",
-            "mainClass": "org.teamscheduler/org.teamscheduler.TeamSchedulerApp",
-            "projectName": "team-scheduler"
-        }
-    ]
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "ServerApplication",
+      "request": "launch",
+      "mainClass": "org.jesobi.teamscheduler.server.ServerApplication",
+      "projectName": "server"
+    },
+    {
+      "type": "java",
+      "name": "ServerApplication",
+      "request": "launch",
+      "mainClass": "teamscheduler.server.ServerApplication",
+      "projectName": "server"
+    },
+    {
+      "type": "java",
+      "name": "TeamSchedulerApp",
+      "request": "launch",
+      "mainClass": "teamscheduler.ui/ui.TeamSchedulerApp",
+      "projectName": "ui-module"
+    },
+    {
+      "type": "java",
+      "name": "TeamScheduler",
+      "request": "launch",
+      "mainClass": "org.teamscheduler.core/org.teamscheduler.core.TeamScheduler",
+      "projectName": "core"
+    },
+    {
+      "type": "java",
+      "name": "Launch JavaFX",
+      "request": "launch",
+      "mainClass": "org.teamscheduler.TeamSchedulerApp",
+      "vmArgs": "--module-path ${env:PATH_TO_FX} --add-modules javafx.controls,javafx.fxml",
+      "env": {
+        "PATH_TO_FX": "${env:HOME}/.m2/repository/org/openjfx/javafx-sdk/${javafx.version}/lib"
+      }
+    },
+    {
+      "name": "Java",
+      "type": "java",
+      "request": "launch",
+      "stopOnEntry": true,
+      "jdkPath": "${env:JAVA_HOME}/bin",
+      "cwd": "${fileDirname}",
+      "startupClass": "${fileBasenameNoExtension}",
+      "classpath": [".", "${fileDirname}"]
+    },
+    {
+      "name": "Java Console App",
+      "type": "java",
+      "request": "launch",
+      "stopOnEntry": true,
+      "jdkPath": "${env:JAVA_HOME}/bin",
+      "cwd": "${fileDirname}",
+      "startupClass": "${fileBasenameNoExtension}",
+      "classpath": [".", "${fileDirname}"],
+      "externalConsole": true
+    },
+    {
+      "type": "java",
+      "name": "Current File",
+      "request": "launch",
+      "mainClass": "${file}"
+    },
+    {
+      "type": "java",
+      "name": "TeamScheduler",
+      "request": "launch",
+      "mainClass": "org.teamscheduler/org.teamscheduler.TeamScheduler",
+      "projectName": "team-scheduler"
+    },
+    {
+      "type": "java",
+      "name": "TeamSchedulerApp",
+      "request": "launch",
+      "mainClass": "org.teamscheduler/org.teamscheduler.TeamSchedulerApp",
+      "projectName": "team-scheduler"
+    }
+  ]
 }

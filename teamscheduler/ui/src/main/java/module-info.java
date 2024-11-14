@@ -1,12 +1,14 @@
 module teamscheduler.ui {
-    requires teamscheduler.core;
+    requires teamscheduler.domain;
     requires teamscheduler.persistence;
+    requires teamscheduler.restapi;
+
     requires javafx.controls;
     requires javafx.fxml;
 
-    exports ui.application;
-    exports ui.controllers;
+    exports org.jesobi.teamscheduler.ui.application;
+    exports org.jesobi.teamscheduler.ui.controllers;
 
-    opens ui.controllers to javafx.graphics, javafx.fxml;
-
+    opens org.jesobi.teamscheduler.ui.controllers to javafx.fxml; // For FXML injection in controllers
 }
+

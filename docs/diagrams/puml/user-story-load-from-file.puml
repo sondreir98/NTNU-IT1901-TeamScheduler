@@ -1,0 +1,33 @@
+@startuml
+actor User as U
+participant "TeamSchedulerController" as Controller
+participant "SchedulerManager" as Manager
+participant "StorageHandler" as Storage
+participant "EventMapper" as Mapper
+participant "File System" as FileSystem
+
+U -> Controller : Click "Load Events"
+Controller -> Controller : Open file dialog
+U --> Controller : Select file to load
+
+Controller -> Manager : loadEvents(filePath)
+activate Manager
+
+Manager -> Storage : loadEvents(filePath)
+activate Storage
+
+Storage -> FileSystem : Read file at user-selected path
+FileSystem --> Storage : JSON string
+deactivate FileSystem
+
+Storage -> Mapper : fromJson(JSON string)
+activate Mapper
+Mapper --> Storage : List<Event>
+deactivate Mapper
+
+Storage --> Manager : List<Event>
+deactivate Storage
+
+Manager --> Controller : List<Event>
+Controller -> Controller : Update UI with loaded events
+@enduml

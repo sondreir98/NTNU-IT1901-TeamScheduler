@@ -1,0 +1,100 @@
+@startuml
+
+' Domain Layer
+package "Domain Layer" {
+    class SchedulerManager {
+        + addEvent(event: Event)
+        + removeEvent(event: Event)
+        + getEvents(): List<Event>
+        + saveEvents(filePath: String)
+        + loadEvents(filePath: String)
+    }
+
+    interface SchedulerService {
+        + addEvent(event: Event)
+        + removeEvent(event: Event)
+        + getEvents(): List<Event>
+        + saveEvents(filePath: String)
+        + loadEvents(filePath: String)
+    }
+
+    interface StorageService {
+        + saveEvents(events: List<Event>, filePath: String)
+        + loadEvents(filePath: String): List<Event>
+    }
+
+    class Event {
+        + eventName: String
+        + startDateTime: LocalDateTime
+        + endDateTime: LocalDateTime
+        + description: String
+        + location: String
+    }
+
+    SchedulerManager --> SchedulerService
+    SchedulerManager --> StorageService
+}
+
+' Persistence Layer
+package "Persistence Layer" {
+    class StorageHandler {
+        + saveEvents(events: List<Event>, filePath: String)
+        + loadEvents(filePath: String): List<Event>
+    }
+
+    class EventMapper {
+        + toJson(event: Event): String
+        + fromJson(json: String): Event
+    }
+
+    StorageHandler --> StorageService
+    StorageHandler --> EventMapper
+}
+
+' UI Layer
+package "UI Layer" {
+    class TeamSchedulerApp {
+        + main(args: String[])
+    }
+
+    class TeamSchedulerController {
+        + handleAddEvent()
+        + handleRemoveEvent()
+        + updateCalendarView()
+    }
+
+    TeamSchedulerController --> SchedulerService
+    TeamSchedulerController --> EventAPIClient
+}
+
+' REST API Layer
+package "REST API Layer" {
+    class EventAPIClient {
+        + getAllEvents(): List<Event>
+        + addEvent(event: Event)
+        + deleteEvent(eventId: String)
+    }
+
+    EventAPIClient --> EventMapper
+    EventAPIClient --> "calls" EventController
+}
+
+' Server Layer
+package "Server Layer" {
+    class EventController {
+        + getAllEvents()
+        + addEvent(event: Event)
+        + removeEvent(eventId: String)
+    }
+
+    class EventService {
+        + getAllEvents(): List<Event>
+        + addEvent(event: Event)
+        + removeEvent(eventId: String)
+    }
+
+    EventController --> EventService
+    EventService --> StorageService
+}
+
+@enduml
