@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox alignment="CENTER" spacing="15.0"
+      xmlns="http://javafx.com/javafx/8.0.171"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.jesobi.teamscheduler.ui.controllers.TeamSchedulerController"
+      style="-fx-background-color: linear-gradient(to bottom, #f3f3f3, #e2e2e2); -fx-padding: 20; -fx-spacing: 10;">
+    <children> <!-- Add this line -->
+
+        <!-- Header -->
+        <Label text="Calendar"
+               style="-fx-font-size: 24px; -fx-text-fill: #2c3e50; -fx-font-weight: bold;"/>
+
+        <!-- Add Event Form -->
+        <VBox spacing="10.0" alignment="CENTER" style="-fx-padding: 10; -fx-background-color: #ffffff; -fx-border-color: #cccccc; -fx-border-radius: 10; -fx-background-radius: 10;">
+            <children>
+                <Label text="Add / Update / Remove Event" style="-fx-font-size: 18px; -fx-text-fill: #34495e; -fx-font-weight: bold;"/>
+                <HBox spacing="10.0" alignment="CENTER">
+                    <children>
+                        <TextField fx:id="eventNameField" promptText="Event Name" prefWidth="150"
+                                   style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                        <DatePicker fx:id="eventStartDatePicker" promptText="Start Date" prefWidth="120"
+                                    style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                        <DatePicker fx:id="eventEndDatePicker" promptText="End Date" prefWidth="120"
+                                    style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                    </children>
+                </HBox>
+                <HBox spacing="10.0" alignment="CENTER">
+                    <children>
+                        <TextField fx:id="descriptionField" promptText="Description" prefWidth="150"
+                                   style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                        <TextField fx:id="locationField" promptText="Location" prefWidth="150"
+                                   style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+                    </children>
+                </HBox>
+                <HBox spacing="10.0" alignment="CENTER">
+                    <children>
+                        <Button text="Add Event" onAction="#handleAddEvent" prefWidth="100"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                        <Button text="Update Event" onAction="#handleUpdateEvent" prefWidth="100"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                        <Button text="Remove Event" onAction="#handleRemoveEvent" prefWidth="120"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <!-- Event List -->
+        <VBox spacing="10.0" style="-fx-padding: 10; -fx-background-color: #ffffff; -fx-border-color: #cccccc; -fx-border-radius: 10; -fx-background-radius: 10;">
+            <children>
+                <Label text="Event List" style="-fx-font-size: 18px; -fx-text-fill: #34495e; -fx-font-weight: bold;"/>
+                <ListView fx:id="calendarListView" prefHeight="200.0" prefWidth="400.0"
+                          style="-fx-background-color: #f9f9f9; -fx-border-color: #bdc3c7; -fx-border-radius: 5;"/>
+            </children>
+        </VBox>
+
+        <!-- File Handling Buttons -->
+        <HBox spacing="10.0" alignment="CENTER">
+            <children>
+                <Button text="Save Events" onAction="#handleSaveEvents" prefWidth="120"
+                        style="-fx-background-color: #34495e; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                <Button text="Load Events" onAction="#handleLoadEvents" prefWidth="120"
+                        style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                <Button text="Clear Events" onAction="#handleClearEvents" prefWidth="120"
+                        style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                <Button text="Refresh" onAction="#handleRefreshEvents" prefWidth="120"
+                        style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-background-radius: 5;"/>
+            </children>
+        </HBox>
+
+    </children> <!-- Closing tag for the root VBox children -->
+</VBox>
+

@@ -1,36 +1,59 @@
 ## Architectural Choices
 
-Our architectural approach is centered around loosely coupling individual modules to ensure flexibility, maintainability, and scalability. We aim to structure the project following the **Hexagonal Architecture** (Ports and Adapters), where dependencies point inward towards the core domain logic, keeping external layers decoupled from one another as much as possible.
+Our architectural approach centers dependency inversion between layers (individual modules) to ensure loose coupling between modules. We aim to follow **Clean Architecture** principles, organizing the project with clear boundaries to keep core business logic independent from external concerns like persistence and user interface. Although it does not strictly implement Hexagonal Architecture, the structure promotes clean code and separation of concerns.
 
 ---
 
 ### Module Breakdown
 
 1. **Domain Layer (Core Logic)**:
-    - The **domain** module contains the business logic and core models (e.g., `SchedulerManager`, `Event`, `SchedulerService`, and `StorageService`).
-    - **Key Feature**: This module **does not depend on any other module**, ensuring that the business logic remains independent of external concerns like persistence or user interface.
-    - **Structure**:
-        - `models`: Contains core entities like `Event`.
-        - `services`: Defines interfaces, such as `SchedulerService` and `StorageService`, which establish clear contracts for external modules to interact with the core.
-        - `managers`: Implements business logic, like `SchedulerManager`.
-        - `validators`, `utils`: Support components for core operations.
+   - The **domain** module contains the essential business logic and core models (e.g., `SchedulerManager`, `Event`, `SchedulerService`, and `StorageService`).
+   - **Key Feature**: This module **does not depend on any other module**, ensuring the business logic remains independent of persistence and UI concerns.
+   - **Structure**:
+      - `models`: Contains core entities like `Event`.
+      - `services`: Defines interfaces like `SchedulerService` and `StorageService`, establishing clear contracts for other modules to interact with the core.
+      - `managers`: Implements the primary business logic, including `SchedulerManager`, which coordinates core operations.
+      - `validators` and `utils`: Support components that aid in core operations without external dependencies.
 
 2. **Persistence Layer**:
-    - The **persistence** module is responsible for handling data storage. It relies on **Jackson** for JSON serialization and deserialization and depends on the **domain** module for accessing core models and services.
-    - **Current State**: The persistence module uses `EventMapper` to map between storage representations and core models like `Event`.
-    - **Goal**: By maintaining a unidirectional dependency on the core, we aim to keep data storage concerns separate from the business logic.
-    - **Structure**:
-        - `implementations`: Includes classes like `StorageHandler`, which handle data storage and retrieval.
-        - `mappers`: Maps between JSON and core domain models (e.g., `EventMapper`).
+   - The **persistence** module handles data storage and retrieval, relying on **Jackson** for JSON serialization and deserialization. It depends on the **domain** module for accessing core models and services.
+   - **Role**: The persistence module is an adapter that interacts with core entities (e.g., `Event`) through interfaces defined in the domain, maintaining separation between data storage and business logic.
+   - **Structure**:
+      - `implementations`: Contains classes like `StorageHandler`, which manage file storage and retrieval of events.
+      - `mappers`: Maps between JSON data and core models, like `EventMapper`.
 
 3. **UI Layer**:
-    - The **UI** module is responsible for the JavaFX-based user interface. It currently interacts with the **domain** module and indirectly uses **persistence** through the core interfaces.
-    - **Current Focus**: We are working to **remove any direct dependencies on the persistence module** so that the UI interacts only with the domain layer, aligning with Hexagonal Architecture principles.
-    - **Structure**:
-        - `application`: Main entry point for JavaFX (e.g., `TeamSchedulerApp`).
-        - `controllers`: Handles UI interactions, such as `TeamSchedulerController`, which communicates with the domain layer for business operations.
+   - The **UI** module provides a JavaFX-based user interface, interacting with the **domain** module for business operations. The UI relies on the **domain** layer, avoiding direct dependencies on persistence.
+   - **Current Goal**: The UI is designed to remain independent of persistence by interacting exclusively with services defined in the core, promoting a clean separation of concerns.
+   - **Structure**:
+      - `application`: Contains the main entry point for JavaFX (e.g., `TeamSchedulerApp`).
+      - `controllers`: Manages UI interactions, such as `TeamSchedulerController`, which communicates with core services (e.g., `SchedulerManager`) for event management.
+
+4. **REST API Layer**:
+   - The **restapi** module enables client-side communication with the server, using HTTP requests to interact with backend services. It provides CRUD operations for event data, allowing the UI to synchronize data with the server.
+   - **Structure**:
+      - `client`: Contains classes like `EventAPIClient`, which manages API requests to retrieve, add, update, or delete event data on the server.
+
+5. **Server Layer**:
+   - The **server** module provides backend services for data management, built with Spring Boot. It exposes RESTful endpoints for CRUD operations, interacting with the **domain** layer to process and store event data.
+   - **Structure**:
+      - `ServerApplication.java`: Main entry point for the Spring Boot server.
+      - `controllers`: Defines REST endpoints (e.g., `EventController`) for handling requests related to event management.
+      - `services`: Implements server-side business logic (e.g., `EventService`), coordinating with persistence and domain layers.
 
 ---
+
+### Architectural Approach
+
+We follow a **Clean Architecture** approach with the following key principles:
+
+- **Core Independence**: The domain module contains all business logic, models, and interfaces, remaining independent of external modules.
+- **Adapters for Persistence and UI**: Persistence and UI modules act as adapters, depending on the core without direct dependencies on each other.
+
+The persistence module implements `StorageService`, accessed by the domain layer. The UI layer interacts with core services through the domain, ensuring that data handling remains abstracted by core interfaces.
+
+This layered structure fosters a clean separation of concerns, promoting modularity, maintainability, and scalability.
+
 
 ### Architectural Approach
 
@@ -45,63 +68,106 @@ Our layered approach is mostly clean but still in progress. Decoupling the UI fr
 
 ---
 
-### Key Dependencies and Plugins
-
-The following dependencies and plugins support the architecture and maintain consistency:
-
-- **JavaFX**: Used in the UI module for building the user interface.
-- **Jackson**: Used in the persistence module for JSON serialization and deserialization.
-- **JUnit and Mockito**: Used in all modules for testing.
-
-### Maven Plugins
-
-Several Maven plugins facilitate the build and management of the project:
-
-- **Maven Compiler Plugin**: Ensures compatibility with Java 17.
-- **JavaFX Maven Plugin**: Simplifies JavaFX application execution.
-- **SpotBugs and PMD Plugins**: Perform static code analysis to find bugs and enforce coding standards.
-- **Jacoco Maven Plugin**: Measures test coverage.
-- **Maven Toolchains Plugin**: Configures specific JDK versions, ensuring all team members use the correct environment.
-- **Maven Wrapper Plugin**: Enforces a specific Maven version for build consistency across environments.
-
----
-
 ### Folder Structure
 
 The project’s folder structure reflects its layered architecture, with clear boundaries between modules:
 
 ```
 teamscheduler/
-├── team-scheduler-domain/
-│   ├── pom.xml
+├── CONTRIBUTE.md
+├── architecture.md
+├── checkstyle.xml
+├── devfile.yaml
+├── domain/
+│   ├── pom.xml <-- Domain module's POM
 │   ├── src/
 │   │   ├── main/
-│   │   │   ├── java/teamscheduler
-│   │   │   │   └── domain/
-│   │   │   │       ├── managers/
-│   │   │   │       ├── models/
-│   │   │   │       └── services/
+│   │   │   ├── java/org/jesobi/teamscheduler/domain/
+│   │   │   │   ├── managers/
+│   │   │   │   │   └── SchedulerManager.java
+│   │   │   │   ├── mappers/
+│   │   │   │   │   └── EventMapper.java
+│   │   │   │   ├── models/
+│   │   │   │   │   └── Event.java
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── IStorageServiceFactory.java
+│   │   │   │   │   ├── SchedulerService.java
+│   │   │   │   │   └── StorageService.java
+│   │   │   │   └── utils/
+│   │   │   │       ├── EventDateFormatter.java
+│   │   │   │       └── EventFormatter.java
 │   │   └── test/
-│   │       └── java/teamscheduler
-├── team-scheduler-persistence/
-│   ├── pom.xml
+│   │       └── java/org/jesobi/teamscheduler/domain/
+│   │           ├── managers/
+│   │           │   └── SchedulerManagerTest.java
+│   │           ├── mappers/
+│   │           │   └── EventMapperTest.java
+│   │           └── models/
+│   │               └── EventTest.java
+├── persistence/
+│   ├── events.json
+│   ├── pom.xml <-- Persistence module's POM
 │   ├── src/
 │   │   ├── main/
-│   │   │   ├── java/teamscheduler
-│   │   │   │   └── persistence/
-│   │   │   │       ├── implementations/
-│   │   │   │       └── mappers/
+│   │   │   ├── java/org/jesobi/teamscheduler/persistence/
+│   │   │   │   ├── factories/
+│   │   │   │   │   └── StorageServiceFactoryImpl.java
+│   │   │   │   └── implementations/
+│   │   │   │       └── StorageHandler.java
 │   │   └── test/
-├── team-scheduler-ui/
-│   ├── pom.xml
+│   │       └── java/org/jesobi/teamscheduler/persistence/
+│   │           ├── factories/
+│   │           │   └── StorageServiceFactoryImplTest.java
+│   │           └── implementations/
+│   │               └── StorageHandlerTest.java
+├── restapi/
+│   ├── pom.xml <-- REST API module's POM
 │   ├── src/
 │   │   ├── main/
-│   │   │   ├── java/teamscheduler
-│   │   │   │   └── ui/
-│   │   │   │       ├── application/
-│   │   │   │       └── controllers/
+│   │   │   ├── java/org/jesobi/teamscheduler/restapi/
+│   │   │   │   └── client/
+│   │   │   │       └── EventAPIClient.java
 │   │   └── test/
-└── pom.xml
+│   │       └── java/org/jesobi/teamscheduler/restapi/
+│   │           └── client/
+│   │               └── EventAPIClientTest.java
+├── server/
+│   ├── pom.xml <-- Server module's POM
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/org/jesobi/teamscheduler/server/
+│   │   │   │   ├── ServerApplication.java
+│   │   │   │   ├── config/
+│   │   │   │   │   └── AppConfig.java
+│   │   │   │   ├── controllers/
+│   │   │   │   │   └── EventController.java
+│   │   │   │   └── services/
+│   │   │   │       └── EventService.java
+│   │   └── test/
+│   │       └── java/org/jesobi/teamscheduler/server/
+│   │           ├── controllers/
+│   │           │   └── EventControllerTest.java
+│   │           └── services/
+│   │               └── EventServiceTest.java
+├── ui/
+│   ├── pom.xml <-- UI module's POM
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/org/jesobi/teamscheduler/ui/
+│   │   │   │   ├── application/
+│   │   │   │   │   └── TeamSchedulerApp.java
+│   │   │   │   └── controllers/
+│   │   │   │       ├── AboutController.java
+│   │   │   │       └── TeamSchedulerController.java
+│   │   └── test/
+│   │       └── java/org/jesobi/teamscheduler/ui/
+│   │           ├── application/
+│   │           │   └── TeamSchedulerAppTest.java
+│   │           └── controllers/
+│   │               ├── AboutControllerTest.java
+│   │               └── TeamSchedulerControllerTest.java
+├── pom.xml <-- Parent POM for DependencyManagement and PluginManagement
+└── mvnw <-- Ensures the appropriate Maven version
 ```
 
 ---
