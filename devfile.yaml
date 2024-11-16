@@ -1,10 +1,11 @@
 schemaVersion: 2.1.0
 metadata:
-  name: team-scheduler
+  name: teamscheduler
 components:
-  - name: team-scheduler
+  - name: teamscheduler
     container:
-      image: adrianstoica/it1901:latest
+      image: eclipse-temurin:21-jdk
+      #image: adrianstoica/it1901:latest
       memoryLimit: 3Gi
       mountSources: true
       endpoints:
@@ -36,12 +37,17 @@ components:
 commands:
   - id: build
     exec:
-      component: team-scheduler
+      component: teamscheduler
       commandLine: cd teamscheduler && mvn clean install
       label: Build Project
-  - id: run
+  - id: run-server
     exec:
-      component: team-scheduler
+      component: teamscheduler
+      commandLine: cd teamscheduler/server && ./mvnw spring-boot:run
+      label: Run Server Application
+  - id: run-ui
+    exec:
+      component: teamscheduler
       commandLine: cd teamscheduler/ui && mvn javafx:run
       label: Run JavaFX Application
 
