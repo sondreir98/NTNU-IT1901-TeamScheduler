@@ -1,5 +1,19 @@
 # TeamScheduler Project
 
+TeamScheduler is a calendar and scheduling system built in Java, featuring a layered architecture that combines backend, persistence, and user interface.
+The project allows users to create, modify, and manage events through a REST API (Spring Boot) and a JavaFX-based GUI.
+The architecture follows a clear modular structure (domain, persistence, UI, REST API, server), with testing and quality assurance integrated via JUnit, Mockito, Checkstyle, PMD, SpotBugs, and JaCoCo.
+
+Key features:
+
+Create, edit, and delete events
+
+JavaFX interface for intuitive interaction
+
+REST API for external communication and CRUD operations
+
+Persistence layer with JSON (Jackson) for data storage
+
 [Open in Eclipse Che](https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2457/gr2457?new)
 
 ---
